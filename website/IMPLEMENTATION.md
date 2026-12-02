@@ -13,7 +13,7 @@ Base inspecionada: `90d5f091c2eceaf93c8903d95c0919d064bf0dc2` (main em 02/12/202
 - [x] Implementar lógica didática com testes antes da implementação.
 - [x] Integrar componentes, manual, documentação técnica e recursos com procedência.
 - [x] Validar tipos, testes, produção, navegação, mobile e temas; revisar escopo.
-- [ ] Criar commits e enviar exclusivamente doc-site.
+- [x] Criar commits e enviar exclusivamente doc-site.
 
 Implementação e revisão nesta conversa, sem agentes. Configuração e apresentação seguem Infima e CSS mobile first, sem testes unitários de apresentação. A lógica das demonstrações vive em src/core e possui testes com o runner nativo do Node. Revisão considera conteúdo, acessibilidade, limites da simulação e diff contra a main.
 
@@ -46,3 +46,9 @@ Versão Docusaurus 3.10.2 verificada nas fontes oficiais (https://docusaurus.io/
 ## Pendências e próxima etapa
 
 Aprovação visual do autor, eventual revisão editorial e configuração de publicação ficam para outra tarefa. Modelo 3D web depende de exportação manual para GLB. Não há validação em dispositivos físicos, em todas as combinações de browser, ou medição de acessibilidade com leitor de tela. Os componentes didáticos não executam Godot e explicitam suas simplificações.
+
+## Entrega
+
+Implementação registrada em `216dc0e` e enviada para `origin/doc-site`, criada de `90d5f09`. Link: https://github.com/limaalan/TCC/tree/doc-site. Este registro de encerramento acompanha um segundo commit documental. O diff contra a base contém somente website/. Nenhum merge ou PR foi realizado; o link sugerido automaticamente pelo servidor GitHub no push não foi utilizado.
+
+O checkout original foi mantido na branch anterior com suas alterações locais. O worktree de implementação está em `tmp/doc-site`; após a entrega, fica em HEAD destacado para liberar `git switch doc-site` no checkout principal. Arquivos gerados e dependências permanecem ignorados. Os processos de prévia usados na validação foram encerrados.
