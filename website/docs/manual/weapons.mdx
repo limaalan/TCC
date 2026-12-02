@@ -1,0 +1,33 @@
+---
+title: Armas e granadas
+---
+
+import {WeaponStats, AudioPreview, Source} from '@site/src/components/Media';
+
+# Escolha como disputar a arena
+
+As três armas usam disparos por traços de colisão. Seus valores base vêm do catálogo compartilhado do jogo; as fichas abaixo são geradas diretamente das definições atuais.
+
+<WeaponStats />
+
+O dano listado é **por traço**, antes de distância, região atingida e melhorias. Os seis traços da espingarda não garantem seis acertos no mesmo alvo. Cada disparo consome uma unidade de munição, inclusive na espingarda.
+
+## Qual arma experimentar?
+
+- **Pistola:** disparos individuais, com dano base maior por traço que a SMG. Boa para experimentar o ritmo de mirar e clicar.
+- **SMG:** mantém o disparo enquanto o botão está pressionado. O intervalo de 0,1 s pode consumir a reserva rapidamente.
+- **Espingarda:** lança seis traços com dispersão em um disparo; o intervalo entre acionamentos é maior.
+
+Você recebe munição inicial para a **arma escolhida no nascimento**. As outras reservas começam zeradas. É possível trocar de arma pelos slots; acompanhe o saldo e use coletáveis para abastecer a arma equipada. Não existe ação de recarga de pente: o sistema usa uma reserva por arma.
+
+## Granadas
+
+O personagem começa com **duas granadas**. Use Q ou LB/B para lançar. A granada possui física e explode após aproximadamente **2 segundos**, com raio de dano configurado em **4 unidades** e dano máximo de **150**, reduzido pela distância.
+
+Não permaneça perto da explosão. A verificação de dano de granadas não possui o mesmo filtro de equipe dos tiros; ela pode atingir o lançador e aliados. Os indicadores na tela ajudam a perceber granadas próximas.
+
+<AudioPreview src="/audio/pistol_sound.ogg" title="Som da pistola" description="Uma amostra do efeito utilizado no cliente. Acione o player para ouvir." />
+
+[Veja como recuperar vida, munição e granadas](./resources.mdx).
+
+<Source paths={['initial_project/shared/weapons/data', 'initial_project/shared/weapons/weapon_ammo_inventory.gd', 'initial_project/Server/player/grenade/grenade.gd', 'initial_project/Server/server/lobby.gd']} />

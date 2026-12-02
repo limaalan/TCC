@@ -1,0 +1,48 @@
+---
+title: Snapshots e interpolação
+---
+
+import {InterpolationDemo} from '@site/src/components/NetworkDemos';
+import {Source} from '@site/src/components/Media';
+
+# Entre dois estados recebidos
+
+Snapshots chegam em momentos discretos. Exibir sempre a última posição recebida produz pequenos saltos. A interpolação apresenta uma posição intermediária entre dois estados que envolvem um instante de apresentação.
+
+<InterpolationDemo />
+
+## Experimente
+
+1. Inicie a simulação com **20 Hz**, trânsito de ida de **60 ms** e buffer de **150 ms**.
+2. Compare o movimento em degraus do último snapshot com a posição interpolada.
+3. Reduza a frequência para **5 Hz**. Há mais distância temporal entre amostras.
+4. Reduza o buffer para **0 ms** ou aumente a latência. Observe a falta de um par que envolva o instante alvo.
+5. Reinicie para observar o aquecimento antes de chegar o primeiro snapshot.
+
+O padrão de 150 ms da demonstração facilita observar um par disponível com 60 ms de trânsito e snapshots a cada 50 ms. **No jogo, o buffer fixo é 100 ms.** Experimente esse valor e observe que ele nem sempre garante um par válido com qualquer atraso.
+
+## O cálculo
+
+Todos os tempos abaixo usam a referência do servidor:
+
+```text
+instante_alvo = agora_convertido − buffer_de_apresentação
+α = (instante_alvo − tempo_A) / (tempo_B − tempo_A)
+posição = posição_A + (posição_B − posição_A) × α
+```
+
+O buffer é um atraso intencional de **apresentação**. Ele oferece margem para já ter recebido um estado posterior ao instante alvo. A latência de transporte determina quando cada estado chega; não é somada automaticamente ao buffer na expressão do jogo.
+
+## O que o cliente faz
+
+`Client/server/lobby.gd` mantém `world_state_buffer`, exige pelo menos dois estados e remove estados antigos enquanto avança a apresentação. Calcula o fator com `remap` e atualiza as geometrias dos jogadores remotos.
+
+A implementação atual **não limita explicitamente α entre 0 e 1**. Quando o alvo fica fora do intervalo disponível, o fator pode sair desse intervalo e a apresentação pode extrapolar. Ter dois elementos no buffer não garante que o instante alvo esteja entre eles.
+
+Nesta demonstração, a decisão é mais explícita para fins didáticos: o marcador interpolado fica oculto quando não existe um par que envolva o alvo, e uma mensagem informa o motivo. Essa diferença é intencional e não representa uma correção já aplicada ao jogo.
+
+## Escopo da simulação
+
+São produzidas posições amostradas, cada uma com timestamp e horário de recepção. Apenas estados já recebidos entram no cálculo. O movimento do servidor segue uma função sintética e não há perda, jitter, deriva de relógio, física, colisão ou jogadores reais.
+
+<Source paths={['initial_project/Client/server/lobby.gd', 'initial_project/Client/player/remote/player_remote.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Client/server/server.gd']} />

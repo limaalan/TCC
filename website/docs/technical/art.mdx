@@ -1,0 +1,53 @@
+---
+title: Arte, personagens e interface
+---
+
+import {ImageGallery, GameImage, Source} from '@site/src/components/Media';
+
+# Uma arena leve e colorida
+
+O projeto combina geometria low-poly, cores vivas e personagens estilizados. Lovely Planet é uma referência visual e de combinação entre saltos e tiros documentada no trabalho acadêmico; os modelos e regras do Jump’n’Shoot possuem sua implementação própria.
+
+## Da exploração à arena atual
+
+<GameImage src="/img/concept-map.png" alt="Estudo antigo de mapa com ilhas, torres e conexões entre plataformas" caption="Estudo histórico preservado no repositório. Esta imagem não representa o Highrise atual." />
+
+<GameImage src="/img/mapa_vertical.png" alt="Vista da estrutura do mapa Highrise com diferentes pavimentos" caption="Highrise: arena urbana vertical usada nas predefinições atuais. Não é uma comparação controlada de versões do mesmo mapa." />
+
+## Modelagem e organização
+
+Blender é usado para autoria de modelos e animações. As fontes de autoria também existem em `assets/` na raiz; os recursos consumidos pelo cliente ficam principalmente em `Client/assets/`, incluindo `meus_assets/`, e nos pacotes dos mapas.
+
+Cenas wrapper `.tscn` combinam modelos, materiais, colisores e scripts. Antes de substituir um recurso importado, confira materiais e referências das cenas. Os detalhes de manutenção estão no [guia canônico](./reference/maintenance.md).
+
+## Personagens e cores dos times
+
+Os personagens flutuam, não possuem pernas e usam anéis abaixo do corpo. O visual diferencia os times por azul e vermelho. Os materiais atuais de referência usam aproximadamente **#86AFFF** e **#F06763**; outras variações de apresentação podem aparecer nos recursos do personagem.
+
+O portal usa esses materiais como referência, com tons escuros próprios para manter contraste de texto. Não redefine a paleta do jogo.
+
+## Animação e expressões
+
+A representação visual combina animações corporais, orientação do corpo, inclinação da cabeça e reações a eventos. A animação de movimento é selecionada pelo jogador local e o estado é enviado aos demais clientes.
+
+As expressões faciais usam texturas e um controlador de material. Reações temporárias a dano convivem com uma expressão base dependente da vida; o limiar de vida baixa definido no controlador é **40%**.
+
+<ImageGallery images={[
+{src: '/img/face-normal.png', alt: 'Textura de expressão normal', caption: 'Textura normal do personagem.'},
+{src: '/img/face-pain.png', alt: 'Textura de reação à dor', caption: 'Reação visual a dano.'},
+{src: '/img/face-healed.png', alt: 'Textura de reação à cura', caption: 'Expressão de cura.'},
+{src: '/img/face-cry.png', alt: 'Textura de expressão de choro', caption: 'Variação expressiva disponível no projeto.'},
+{src: '/img/face-angry.png', alt: 'Textura de expressão de raiva', caption: 'Reação expressiva do personagem.'}
+]} />
+
+## Armas e interface
+
+As armas têm cenas e dados de apresentação próprios: recuo, efeito de boca de cano, ícone e som. Alterar o visual não exige alterar o dano compartilhado.
+
+Menus, HUD e resultado ficam em `Client/ui/`. Grupos como `PlayerLocal`, `WeaponSelectionUI` e `MatchInfoUi` conectam telas e fluxo. Os nomes centralizados devem permanecer compatíveis com os consumidores.
+
+## Modelos web em uma etapa futura
+
+MDX e React permitem adicionar visualizadores depois. Esta entrega não inclui modelos, exportações do Blender ou bibliotecas 3D. A preparação e exportação manual de futuros arquivos `.glb` fica para a próxima etapa.
+
+<Source paths={['docs/report/capitulos/cap-produtos-similares.tex', 'initial_project/Client/assets/materials/blue_team_material.tres', 'initial_project/Client/assets/materials/red_team_material.tres', 'initial_project/Client/player/character/face_controller.gd', 'initial_project/Client/player/character/character_visual.tscn', 'initial_project/Client/player/weapons/weapon_presentation_data.gd', 'initial_project/Client/game/client_names.gd']} />

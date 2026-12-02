@@ -1,0 +1,35 @@
+---
+title: Limitações e possibilidades de evolução
+---
+
+import {Source} from '@site/src/components/Media';
+
+# O que a implementação ainda não garante
+
+A arquitetura possui decisões práticas para uma demonstração acadêmica multijogador. Conhecer essas fronteiras evita tratar o protótipo como uma simulação competitiva já validada contra clientes modificados.
+
+## Limitações confirmadas
+
+- **Movimentação no cliente:** o servidor usa posições enviadas; não reexecuta entradas para validar integralmente o deslocamento.
+- **Cadência local:** há consumo autoritativo de munição, mas o RPC do tiro não impõe o mesmo cooldown local.
+- **Timestamp do disparo:** vem do cliente; a consulta histórica não possui validação antitrapaça completa.
+- **Interpolação:** o fator não é explicitamente limitado entre zero e um.
+- **Histórico:** consulta discreta e limitada; não interpola estados e pode não encontrar amostra adequada.
+- **Formação de salas:** só permite entrada em IDLE; não oferece entrada em partidas em andamento.
+- **Mapa e lotação:** pontos de nascimento devem comportar a predefinição. Limites de conexões e salas não medem capacidade.
+- **Ensaios:** o estudo local não isola processos nem prova capacidade da VPS ou fluidez gráfica.
+- **Testes headless:** não substituem controles, imagem, áudio e observação de gameplay.
+
+## Caminhos de evolução
+
+Estas são possibilidades, **não funcionalidades implementadas**: validação de movimento e timestamps, aplicação autoritativa de cadência, tratamento explícito para falta de par de snapshots, testes com jitter/perda, rodadas repetidas em hosts separados, revisão de entrada tardia e novos mapas/modos.
+
+Qualquer mudança de autoridade ou protocolo precisa preservar a compatibilidade entre projetos e ser testada com clientes reais e exportados.
+
+## Limites desta versão do portal
+
+As simulações são sintéticas e estáticas no navegador, sem conexão com o jogo. O vídeo depende do YouTube e tem link alternativo. Arquivos executáveis permanecem no GitHub Releases.
+
+Não foram configurados hospedagem, GitHub Pages, deploy ou workflows. Modelos 3D interativos dependem de preparação manual futura em GLB. O conteúdo representa a base inspecionada; mudanças futuras no jogo exigem revisão editorial, além da sincronização dos seis guias e das armas.
+
+<Source paths={['initial_project/Server/server/lobby.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/local_weapon_holder.gd', 'docs/report/capitulos/cap-desenvolvimento-resultados.tex']} />

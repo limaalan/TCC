@@ -1,0 +1,59 @@
+---
+title: Ambiente e execução local
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Abra os dois projetos
+
+O jogo usa **Godot 4.5.1 standard**. Cliente e servidor possuem seus próprios `project.godot`, cenas e caches `.godot/`. Importe cada um separadamente no editor.
+
+## Preparação no Windows
+
+Clone o repositório e, na raiz, execute o script que prepara as junções do código compartilhado:
+
+```powershell
+.\initial_project\setup_shared_links.ps1
+```
+
+Edite sempre `initial_project/shared/`, que é a origem dos arquivos. As pastas `Client/shared` e `Server/shared` são junções locais, não cópias para manter manualmente.
+
+## Inicie o servidor primeiro
+
+Com Godot no PATH:
+
+```powershell
+godot --path initial_project/Server --headless -- --port=7777
+```
+
+Em outros dois terminais, abra dois clientes:
+
+```powershell
+godot --path initial_project/Client
+```
+
+Configure **127.0.0.1** e porta **7777** nas configurações de cada cliente. Informe nomes, selecione o mesmo modo e acione Quickplay. As predefinições normais exigem dois participantes; abrir só um cliente não inicia a partida.
+
+## Preferências do cliente
+
+`Client/game/settings_manager.gd` administra `user://settings.cfg`. Na primeira execução, copia `default_settings.cfg`; perfis já salvos não são sobrescritos. O endereço inicial é vazio. Nome do jogador, rede, volumes e tela cheia são persistidos.
+
+Não renomeie os títulos Godot sem avaliar o efeito sobre `user://`.
+
+## Exportar sem Godot instalado no host
+
+O builder Docker prepara Godot e os templates fixados. No Windows, use o terminal WSL2 com Docker e Compose funcionando:
+
+```bash
+mkdir -p build/releases build/smoke build/diagnostics
+docker compose --profile tools build build
+docker compose --profile tools run --rm build
+```
+
+O processo gera os quatro alvos em `build/releases/local/`. Não sobrescreve uma saída existente; use outra versão conforme o [guia canônico de build](./reference/build.md).
+
+## Verificação mínima de uma alteração
+
+Conecte dois clientes, aguarde carregamento e seleção de armas, teste movimento, disparos, coleta, morte e retorno. Repita TDM e KOTH. O smoke headless não verifica imagem, áudio ou a experiência de controle.
+
+<Source paths={['initial_project/setup_shared_links.ps1', 'initial_project/Client/default_settings.cfg', 'docs/build.md', 'docs/configuration.md']} />

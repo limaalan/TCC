@@ -1,0 +1,29 @@
+---
+title: Interface durante a partida
+---
+
+import {GameImage, Source} from '@site/src/components/Media';
+
+# Leia a arena
+
+A interface reúne sua condição atual e o andamento da partida. A mira fica no centro; os elementos de sobrevivência e recursos ficam na parte inferior.
+
+<GameImage src="/img/hud-geral-anotada.png" alt="HUD anotada: vida embaixo à esquerda, placar e relógio no topo, granadas e munição embaixo à direita e meta no alto à esquerda" caption="Captura anotada do jogo: 1 — vida; 2 — placar e tempo; 3 — granadas e munição; 4 — meta de pontos." />
+
+| Elemento | Como usar |
+| --- | --- |
+| Barra de vida | Acompanhe quanto dano ainda pode receber. |
+| Placar azul/vermelho | Compare a pontuação dos times. |
+| Relógio | Confira o tempo restante da partida. |
+| Munição | Mostra o saldo da arma equipada; muda ao trocar de arma. |
+| Granadas | Mostra quantas você ainda pode lançar. |
+| Melhorias | Ícones e contagem regressiva indicam efeitos temporários ativos. |
+| Indicadores de granada | Alertam sobre granadas próximas. |
+
+## No King of the Hill
+
+Além do placar, o HUD informa a situação da zona. Uma área vazia ou disputada **não gera pontos**. O controle por uma única equipe é o que faz a pontuação avançar.
+
+<GameImage src="/img/hud-koth-anotada.png" alt="Interface KOTH com indicação do estado da zona de controle" caption="Informações específicas do modo King of the Hill." />
+
+<Source paths={['initial_project/Client/ui/hud', 'initial_project/Client/ui/match_info', 'initial_project/Client/player/local/player_local.gd']} />

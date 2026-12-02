@@ -1,0 +1,33 @@
+---
+title: Movimentação e plataformas
+---
+
+import {Source} from '@site/src/components/Media';
+
+# O caminho também é parte da disputa
+
+Highrise tem pavimentos, passagens e plataformas de impulso. Antes de disparar, observe de onde você pode atacar e por onde pode escapar.
+
+## Movimentação e corrida
+
+Use WASD ou o analógico esquerdo para se deslocar e mouse ou analógico direito para olhar. Segurar Shift ou pressionar L3 solicita corrida.
+
+Os valores padrão do script local são **3 unidades por segundo** para movimento e **5** para corrida. A condição de corrida é atualizada quando o personagem está no chão; a implementação mantém esse estado no ar até uma nova atualização no solo.
+
+## Salto duplo
+
+Você dispõe de até **dois saltos antes de restaurar a contagem**. Use o primeiro para sair do chão e o segundo para corrigir a trajetória ou alcançar outra plataforma. A contagem é restaurada ao pousar.
+
+Os saltos são comandos separados. Segurar o botão não consome automaticamente o segundo salto.
+
+## Plataformas de impulso
+
+Ao entrar em uma plataforma de impulso, o personagem recebe velocidade vertical e, conforme a plataforma, uma direção horizontal. A contagem de saltos é restaurada, abrindo espaço para ajustes no ar após o lançamento.
+
+Experimente as rotas antes de disputar uma posição. O impulso pode levar você a outro pavimento rapidamente, mas também torna importante planejar a aterrissagem.
+
+## Uma dica para Highrise
+
+Procure conectar uma plataforma de impulso, um ponto de coleta e uma posição de tiro. A verticalidade permite trocar de rota sem depender apenas das passagens no mesmo andar.
+
+<Source paths={['initial_project/Client/player/local/player_local.gd', 'initial_project/Client/platforms/jump_pad.gd']} />

@@ -1,0 +1,50 @@
+---
+title: Compensação de latência dos disparos
+---
+
+import {LagCompensationDemo} from '@site/src/components/NetworkDemos';
+import {Source} from '@site/src/components/Media';
+
+# Consultar o que estava sendo visto
+
+Ao receber um disparo, o servidor já está em um instante posterior ao clique. Além disso, os personagens remotos apresentados ao atirador usam um buffer temporal. Comparar o tiro apenas com a posição corrente do alvo pode divergir do que aparecia na mira.
+
+<LagCompensationDemo />
+
+## A referência temporal correta
+
+| Evento ilustrativo | Tempo na referência do servidor |
+| --- | --- |
+| Disparo no cliente | 10,000 s |
+| Buffer de apresentação | 0,100 s |
+| Instante alvo da consulta | 9,900 s |
+| Trânsito de ida | 0,060 s |
+| Recepção no servidor | 10,060 s |
+
+A consulta usa **10,000 − 0,100 = 9,900 s**. O horário de recepção não é o ponto de partida dessa subtração. Mudar a latência na demonstração altera a recepção e a posição corrente, preservando o instante alvo se o disparo e o buffer forem mantidos.
+
+## Caminho do disparo na implementação
+
+1. O cliente envia o timestamp do clique ajustado por `clock_deviation_ms`, junto do estado de mira.
+2. O servidor identifica o remetente, valida o formato e tenta consumir munição.
+3. `calculate_shot_results` calcula `target_time = time_stamp - 100`.
+4. Percorre o histórico do mais recente para o mais antigo e escolhe o primeiro estado cujo timestamp seja **estritamente anterior** ao alvo.
+5. Reposiciona representações auxiliares de colisão, os **dummies**, com os dados históricos dos alvos e a mira informada pelo atirador.
+6. Aguarda um ciclo de física para atualizar os modelos e realiza os raycasts.
+7. Aplica dano e efeitos conforme o resultado.
+
+A implementação guarda até **60 estados** do mundo. A lista é alimentada em ciclos de física, mas o timestamp do mundo é atualizado no envio a cada três ciclos; os registros podem compartilhar timestamps. A consulta não interpola o histórico.
+
+## Compensação localizada
+
+Esse mecanismo reposiciona representações auxiliares dos jogadores para verificar disparos. Não reexecuta toda a partida, não retrocede a física completa e não faz rollback geral do mapa.
+
+A demonstração usa marcas históricas de 50 ms e seleciona a amostra estritamente anterior. Por isso, o timestamp selecionado pode anteceder um pouco os 9,900 s do exemplo. O estado corrente é mostrado no instante de recepção; no jogo, ainda existe a espera de física antes do raycast.
+
+## Limitações
+
+O timestamp é fornecido pelo cliente, e o servidor não possui validação antitrapaça completa desse instante nem da movimentação. Se não encontrar um estado histórico utilizável, a consulta retorna sem calcular o acerto. O consumo de munição acontece antes dessa busca.
+
+A comparação de acerto na visualização usa uma tolerância geométrica simplificada. Ela serve para explicar o tempo e não reproduz hitboxes, dispersão, animação ou dano da Godot.
+
+<Source paths={['initial_project/Client/server/lobby.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Server/player/player_server_dummy.gd']} />

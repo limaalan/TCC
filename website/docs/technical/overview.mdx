@@ -1,0 +1,44 @@
+---
+title: Visão geral do projeto
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Um jogo para jogar e estudar
+
+Jump’n’Shoot é um FPS multijogador 3D desenvolvido como TCC do Bacharelado em Ciência da Computação da UTFPR, campus Campo Mourão. Combina combate em equipes com deslocamento por plataformas e uma linguagem visual low-poly colorida, com Lovely Planet entre as referências históricas.
+
+Este portal complementa o relatório acadêmico. O foco aqui é **encontrar o sistema, entender seu comportamento e experimentar os conceitos**. As fontes do relatório continuam em `docs/report/main.tex` e seus arquivos incluídos.
+
+## Comece pelo seu objetivo
+
+| Objetivo | Leitura |
+| --- | --- |
+| Rodar uma partida local | [Ambiente de desenvolvimento](./environment.mdx) |
+| Localizar o código | [Arquitetura e repositório](./architecture.mdx) |
+| Entender o transporte e os contratos | [Comunicação em rede](./network.mdx) |
+| Experimentar snapshots | [Interpolação interativa](./interpolation.mdx) |
+| Entender a consulta histórica | [Compensação de latência](./lag-compensation.mdx) |
+| Expandir o projeto | [Manutenção e contribuição](./contributing.mdx) |
+
+## Ferramentas e tecnologias
+
+| Tecnologia | Papel no projeto |
+| --- | --- |
+| Godot 4.5.1 standard | Dois projetos independentes: cliente e servidor dedicado |
+| GDScript | Scripts de jogo, cenas, rede e interface |
+| Blender | Autoria de modelos e animações; fontes preservadas no repositório |
+| Git e GitHub | Código, revisão e distribuição |
+| Python e PowerShell | Build, smoke, ensaios e manutenção de recursos |
+| GitHub Actions | Validação e publicação das versões do jogo |
+| Docker e GHCR | Builder e distribuição do servidor Linux |
+| VPS | Execução remota do servidor dedicado |
+| Docusaurus, React e MDX | Este portal estático |
+
+## Sobre a precisão desta documentação
+
+A primeira versão foi confrontada com a `main` no commit `90d5f09`. Cada página indica os arquivos relacionados. Os seis guias operacionais originais são incorporados automaticamente em **Guias do repositório**, sem cópias versionadas. As fichas de armas são extraídas dos recursos compartilhados antes de iniciar ou compilar o portal.
+
+Os exemplos interativos são simulações didáticas. Eles explicam mecanismos e limites; não executam o código Godot nem medem o servidor real.
+
+<Source paths={['README.md', 'docs/architecture.md', 'docs/report/main.tex']} />

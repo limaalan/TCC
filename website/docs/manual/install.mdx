@@ -1,0 +1,36 @@
+---
+title: Download e instalação
+---
+
+# Prepare sua entrada
+
+O jogo possui builds de **cliente e servidor dedicado para Windows e Linux x86_64**. Para jogar, baixe o pacote cujo nome começa com `jumpnshoot-client`.
+
+## Baixar e executar
+
+1. Abra o [GitHub Releases](https://github.com/limaalan/TCC/releases).
+2. Expanda **Assets** na versão escolhida.
+3. No Windows, escolha `jumpnshoot-client-windows-x86_64-….zip`. No Linux, escolha `jumpnshoot-client-linux-x86_64-….tar.gz`.
+4. Extraia o pacote inteiro em uma pasta.
+5. Execute o cliente extraído. No Linux, pode ser necessário conceder permissão de execução:
+
+```bash
+chmod +x ./jumpnshoot-client.x86_64
+./jumpnshoot-client.x86_64
+```
+
+Mantenha os arquivos do pacote juntos. Não é necessário instalar Godot para abrir uma build exportada.
+
+## Preciso baixar o servidor?
+
+O cliente precisa de um servidor ativo. Se alguém já hospeda a partida, peça o endereço e a porta. O portal não faz descoberta de servidores nem informa disponibilidade de uma VPS em tempo real.
+
+Para hospedar na sua própria máquina, baixe também o pacote `jumpnshoot-server`, inicie-o **antes dos clientes** e use `127.0.0.1` como endereço apenas nos clientes que executam nessa mesma máquina. Outras pessoas precisam de um endereço alcançável a partir da rede delas.
+
+A porta padrão do jogo é **7777/UDP**. Para configuração detalhada e execução do servidor, veja o [guia de build e execução](../technical/reference/build.md).
+
+## Se o jogo não conectar
+
+Confira se o servidor está aberto, se o endereço foi preenchido e se a porta coincide nos dois lados. Rede local, firewall e roteamento precisam permitir o tráfego UDP. Um cliente aberto não inicia um servidor automaticamente.
+
+Continue em [Entrando em uma partida](./join.mdx).

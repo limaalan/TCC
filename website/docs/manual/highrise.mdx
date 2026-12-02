@@ -1,0 +1,28 @@
+---
+title: Highrise
+---
+
+import {GameImage, Source} from '@site/src/components/Media';
+
+# A arena cresce para cima
+
+**Highrise** é o mapa usado pelos dois modos atuais. Sua estrutura urbana em construção combina pavimentos, passagens, plataformas de impulso, pontos de coleta e uma zona de controle para KOTH.
+
+<GameImage src="/img/mapa_vertical.png" alt="Estrutura de Highrise vista de cima em perspectiva, com pavimentos em diferentes alturas" caption="Vista da estrutura vertical do Highrise, reutilizada do material do projeto. As cores destacam os pavimentos." />
+
+## Explore por camadas
+
+As passagens em altura criam outras linhas de visão e aproximações. Plataformas de impulso conectam níveis, e o salto duplo permite corrigir movimentos durante o percurso. Observe a rota e a aterrissagem antes de atravessar um vão.
+
+## Pontos de interesse
+
+- **Pavimentos:** permitem alternar posições e procurar novas linhas de tiro.
+- **Plataformas de impulso:** oferecem deslocamento rápido entre alturas.
+- **Coletáveis:** repõem vida, munição e granadas ou oferecem efeitos temporários.
+- **Zona de controle:** concentra o objetivo do KOTH.
+
+## Um mapa, duas representações
+
+Para quem joga, Highrise é uma arena visual única. Na implementação, cliente e servidor possuem cenas próprias para apresentação e simulação. A documentação técnica explica [como manter essas cenas sincronizadas](../technical/maps.mdx).
+
+<Source paths={['initial_project/Client/maps/highrise/map_highrise.tscn', 'initial_project/Server/maps/highrise/server_map_highrise.tscn']} />

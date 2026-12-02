@@ -1,0 +1,49 @@
+---
+title: Jogador, combate e recursos
+---
+
+import {WeaponStats, Source} from '@site/src/components/Media';
+
+# Da entrada ao resultado
+
+## Movimentação e ciclo de vida
+
+`PlayerLocal` calcula deslocamento, corrida, salto duplo e câmera. O servidor recebe os estados e os usa em suas representações. A plataforma de impulso altera a velocidade local e restaura a contagem de saltos.
+
+O personagem no servidor começa com **100 de vida**, **duas granadas** e munição da arma escolhida. Dano é limitado ao intervalo de vida válido. A morte inicia um intervalo de **5 segundos** antes de reabrir a seleção de arma, se a partida continuar. A escolha solicita o retorno; a sala escolhe uma transformação de nascimento do time, considerando distâncias de jogadores.
+
+## Catálogo e apresentação das armas
+
+As regras estão em `shared/weapons/data/`; o catálogo carrega os recursos `WeaponDefinition`. O cliente associa os mesmos identificadores a cenas, ícones, efeitos e sons por `WeaponRegistry`.
+
+<WeaponStats />
+
+Os tiros são hitscan: cada traço faz um raycast com alcance de **100 unidades**, e a precisão influencia a dispersão. O cálculo de dano combina dano base, multiplicador da melhoria, região atingida e redução pela distância.
+
+A redução começa em **10 unidades**, chega a **0,4 do dano em 20 unidades** e é limitada ao intervalo de 0,4 a 1. Não existe dano de fogo amigo nesse caminho de tiro: o servidor ignora hitboxes do mesmo time.
+
+## Inventário e munição
+
+`WeaponAmmoInventory` guarda saldo por identificador, limita cada reserva ao máximo e consome uma unidade por disparo. Ao nascer, zera as reservas e preenche apenas a arma selecionada.
+
+O cliente pode antecipar o gasto para feedback imediato, mas confirmações e snapshots de inventário vêm do servidor. O servidor recusa disparos sem saldo. O cooldown entre tiros é aplicado pelo cliente; não há uma validação autoritativa equivalente de cadência no RPC do disparo.
+
+## Granadas
+
+O servidor instancia um `RigidBody3D`, aplica impulso, simula a física e explode após o tempo de vida. Defaults: **2 s**, impulso **20**, dano máximo **150**, raio **4**. A distância para o dano considera um deslocamento vertical de 0,8 na posição do personagem.
+
+A exceção de colisão com o lançador dura inicialmente **1 s**. O identificador do lançador é preservado para atribuição do dano após morte ou troca da instância do personagem. A explosão percorre jogadores sobrepostos e não usa o filtro de equipe dos tiros.
+
+## Coletáveis e melhorias
+
+Cada coletável possui identidade de rede, dados e cooldown. O servidor verifica a entrada do jogador, aplica o efeito e replica indisponibilidade e reaparecimento. Vida e munição só consomem o recurso quando há ganho.
+
+As melhorias de dano e cadência usam **10 s** e cooldown do item de **15 s**. Dano multiplica por **1,5**; cadência multiplica o intervalo por **0,6**. O controlador usa tokens para impedir que uma expiração antiga remova uma ativação mais recente.
+
+## Modos de jogo
+
+`BaseGameMode` oferece operações de início, atualização, morte e encerramento. TDM calcula pontos pelas mortes adversárias. KOTH acumula um ponto por segundo de controle exclusivo e distribui o estado da zona. As regras são escolhidas pela sala a partir de `MatchConfig`.
+
+[Veja como expandir esses sistemas](./contributing.mdx).
+
+<Source paths={['initial_project/Client/player/local/player_local.gd', 'initial_project/shared/weapons/weapon_ammo_inventory.gd', 'initial_project/Client/player/weapons/weapon_registry.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Server/player/grenade/grenade.gd', 'initial_project/Server/player/powerups/player_powerup_controller.gd', 'initial_project/Server/game_modes']} />

@@ -1,0 +1,56 @@
+---
+title: Métricas, ensaios e limitações
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Medir com contexto
+
+O servidor pode registrar indicadores de rede, processamento parcial das salas e FPS informados pelos clientes. A coleta é **opcional** e fica desligada sem flags ou variáveis habilitadoras.
+
+## Habilitar CSV
+
+Exemplo para um executável Linux exportado:
+
+```bash
+./jumpnshoot-server.x86_64 --headless -- --port=7777 \
+  --record-metrics --metrics-interval=1.0 \
+  --metrics-output-dir=/caminho/gravavel/metrics-logs
+```
+
+Use um diretório absoluto gravável. Caminhos relativos têm resolução própria no logger. Os Compose atuais não encaminham automaticamente as variáveis de métricas nem oferecem volume específico de coleta; o runtime possui restrições de escrita.
+
+O [guia original de métricas](./reference/metrics.md) documenta opções, aliases e precedência.
+
+## O que cada indicador significa
+
+| Indicador | Interpretação |
+| --- | --- |
+| RTT | Ida e volta observada pelo transporte |
+| Perda estimada | Indicador ENet; não contagem direta de snapshots perdidos |
+| Tempo parcial da sala | Trecho instrumentado; não todo o tick nem CPU total |
+| FPS informado | Medida do cliente; headless não comprova fluidez gráfica |
+
+## Ensaio exploratório do relatório
+
+Servidor e clientes automatizados executaram **na mesma máquina, sem isolamento de processos**, com uma execução por quantidade. As três rodadas abaixo completaram **300 segundos de observação**:
+
+| Participantes totais | RTT médio (ms) | Perda estimada (%) | Tempo parcial da sala (ms) |
+| --- | --- | --- | --- |
+| 8 | 18,73 | 0,108 | 0,376 |
+| 16 | 18,69 | 0,095 | 0,698 |
+| 32 | 18,42 | 0,324 | 2,302 |
+
+A tentativa com **64 participantes foi interrompida durante o aquecimento** após degradação de desempenho e desconexão. Não completou a janela de observação e não é uma quarta rodada comparável.
+
+Esses resultados são observações exploratórias locais. **32 participantes não representam uma capacidade máxima comprovada**, nem uma recomendação de lotação da VPS. Também não demonstram jogabilidade gráfica sob carga.
+
+## Reproduzir com o piloto
+
+`scripts/run_loadtest.py` organiza o piloto de uma sala. `--players` conta todos os slots; `--human` reserva um deles para participação humana. Sem essa opção, todos são automatizados.
+
+As flags experimentais optam por 2–64 participantes, ajustes de duração, pontuação e munição; acima de oito, âncoras de nascimento podem ser reutilizadas. Esses parâmetros não alteram os defaults normais sem a ativação experimental.
+
+Consulte o [guia do piloto no repositório](https://github.com/limaalan/TCC/blob/doc-site/docs/how_to/run-load-pilot.md) antes de executar. Registre hardware, versão, flags, aquecimento e janela analisada para comparar novas rodadas.
+
+<Source paths={['docs/report/capitulos/cap-desenvolvimento-resultados.tex', 'docs/metrics.md', 'docs/how_to/run-load-pilot.md', 'scripts/run_loadtest.py', 'initial_project/Server/server/server_metrics_collector.gd']} />

@@ -1,0 +1,48 @@
+---
+title: Manutenção e contribuição
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Comece por uma mudança verificável
+
+Execute uma partida local antes de alterar o projeto. Identifique a responsabilidade do cliente, do servidor e dos contratos compartilhados. Preserve os dois projetos e confirme payloads e nomes de RPC nos dois lados.
+
+## Adicionar uma arma
+
+1. Crie um identificador consistente nos enums e uma definição `WeaponDefinition` em `shared/weapons/data/`, com slot único, dano, traços, precisão, intervalo e munição.
+2. Registre o recurso em `WeaponCatalog.WEAPON_DEFINITION_PATHS`. IDs e slots duplicados são rejeitados na carga.
+3. Crie a cena e os dados de apresentação no cliente, incluindo som, ícone e efeito; registre em `Client/player/weapons/weapon_registry.gd`.
+4. Confira seleção inicial, troca por teclado/controle e consumidores dos identificadores.
+5. Verifique no servidor o acesso à definição, gasto, limite de munição, hitboxes e dano.
+6. Teste nascimento, coleta, disparo sem saldo, troca e retorno após morte em dois clientes.
+
+As fichas do portal são sincronizadas por uma lista explícita no script `website/scripts/sync-sources.mjs`. Adicione a nova arma ali quando quiser documentá-la; o script não descobre recursos automaticamente.
+
+## Adicionar um mapa
+
+Crie a cena visual no cliente e a cena funcional do servidor. Registre ambas nos respectivos `MapRegistry`, defina nascimentos suficientes por equipe e configure coletáveis, plataformas e objetivos.
+
+Adicione a escolha ao registro de predefinições. Um mapa KOTH precisa de zona de controle válida. O script de geração existente é específico de **Highrise**; não assuma que ele serve sem adaptação para qualquer mapa.
+
+Teste colisão, queda, retorno, identidades de rede e término nos modos suportados. Consulte o [guia de manutenção](./reference/maintenance.md).
+
+## Expandir modos de jogo
+
+Use `Server/game_modes/base_game_mode.gd` como contrato. Implemente início, pontuação, mortes, atualização e resultado. Atualize enums, configuração e seleção da regra na sala, além dos metadados e telas no cliente.
+
+TDM e KOTH são exemplos implementados. Um modo novo também precisa definir como encerrar por tempo, meta e desconexão. Reduzir o número de jogadores não cria suporte a entrada em andamento.
+
+## Grupos e contratos
+
+Use `ClientNames` para grupos e métodos do cliente. A sala libera o jogador por `METHOD_UNFREEZE`; o processamento é administrado por `PlayerLocal.set_processing_enabled`. Notas antigas sobre `set_procecess` descrevem uma API obsoleta.
+
+Edite os arquivos compartilhados na origem, nunca mantendo cópias divergentes por projeto. Valide alterações de mensagens em ambos os consumidores.
+
+## Validação e contribuição
+
+Os testes Python de `scripts/tests/` cobrem ferramentas. Smoke e `scripts/test_exports.py` verificam fluxos reais exportados em headless. Complementam a revisão manual de imagem, áudio, entrada, combate e objetivos.
+
+Siga o fluxo de contribuição do repositório. O README registra commits com número de tarefa, como `2. Criação do modelo de personagem`. Esta entrega do portal não abriu PR e não fez merge.
+
+<Source paths={['initial_project/shared/game_enums.gd', 'initial_project/shared/weapons/weapon_catalog.gd', 'initial_project/Client/player/weapons/weapon_registry.gd', 'initial_project/Server/game_modes/base_game_mode.gd', 'initial_project/Client/game/client_names.gd', 'docs/maintenance.md', 'README.md']} />

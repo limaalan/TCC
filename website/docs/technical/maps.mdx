@@ -1,0 +1,42 @@
+---
+title: Mapas e representação da arena
+---
+
+import {GameImage, Source} from '@site/src/components/Media';
+
+# Um mapa visual e um mapa de servidor
+
+Highrise usa cenas distintas:
+
+| Projeto | Cena registrada |
+| --- | --- |
+| Cliente | `res://maps/highrise/map_highrise.tscn` |
+| Servidor | `res://maps/highrise/server_map_highrise.tscn` |
+
+Os caminhos são relativos aos projetos Godot correspondentes. Cada lado tem seu próprio `maps/map_registry.gd`, e ambas as predefinições atuais selecionam `highrise`.
+
+<GameImage src="/img/mapa_vertical.png" alt="Pavimentos e estrutura vertical de Highrise" caption="Organização espacial da arena Highrise." />
+
+## O que o servidor precisa
+
+O servidor depende da geometria de colisão, dos pontos de nascimento, dos coletáveis, das plataformas e dos objetivos. Recursos visuais não substituem esses elementos funcionais.
+
+A cena padrão possui **quatro pontos iniciais de nascimento por equipe**. `spawn_players()` precisa de pontos suficientes para os participantes admitidos. Subir o limite da predefinição exige revisar o mapa e o fluxo; não habilita entrada em partida em andamento.
+
+O piloto de carga pode reutilizar âncoras em cenários experimentais acima de oito participantes. Essa opção não descreve a configuração normal do mapa.
+
+## Sincronizar Highrise
+
+Após alterar geometria e fechar cenas que possam regravar o arquivo, execute da raiz:
+
+```powershell
+.\initial_project\generate_highrise_server_map.ps1
+```
+
+Reabra a cena do servidor e confira colisões, nascimentos, plataformas, coletáveis e a zona KOTH. Teste nos dois modos. Consulte o [guia de manutenção](./reference/maintenance.md) antes de alterar o processo.
+
+## Expandir a estrutura
+
+Um novo mapa precisa de cenas próprias nos dois projetos, registros correspondentes e uma predefinição que o selecione. Identificadores de entidades devem ser estáveis e coincidir entre as representações quando usados em mensagens de rede.
+
+<Source paths={['initial_project/Client/maps/map_registry.gd', 'initial_project/Server/maps/map_registry.gd', 'initial_project/generate_highrise_server_map.ps1', 'initial_project/Server/maps/highrise/server_map_highrise.tscn', 'initial_project/shared/network_entity.gd']} />

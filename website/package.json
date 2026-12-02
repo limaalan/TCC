@@ -1,0 +1,37 @@
+{
+  "name": "jumpnshoot-docs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-sources.mjs",
+    "prestart": "npm run sync",
+    "start": "docusaurus start --no-open",
+    "prebuild": "npm run sync",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve --no-open",
+    "pretypecheck": "npm run sync",
+    "typecheck": "tsc --noEmit",
+    "verify:build": "node scripts/verify-build.mjs",
+    "test": "node --experimental-strip-types --test src/core/*.test.ts"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
+    "@mdx-js/react": "^3.1.1",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {"node": ">=22.18.0"},
+  "browserslist": {"production": [">0.5%", "not dead", "not op_mini all"], "development": ["last 2 chrome versions", "last 2 firefox versions", "last 3 safari versions"]}
+}

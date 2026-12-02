@@ -1,0 +1,33 @@
+---
+title: Team Deathmatch
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Some pontos para o seu time
+
+No **Team Deathmatch (TDM)**, duas equipes disputam eliminações. Vence quem alcança a meta de pontos antes do limite ou termina com o maior placar quando o tempo se esgota.
+
+| Predefinição atual | Valor |
+| --- | --- |
+| Identificador | `tdm_highrise` |
+| Mapa | Highrise |
+| Participantes totais | 2 |
+| Tempo máximo | 300 s |
+| Meta | 20 pontos |
+
+## Como o placar funciona
+
+O placar do time é calculado a partir das **mortes da equipe adversária**. Assim, uma morte causada por si próprio também pode pontuar para o outro time. O contador individual de eliminações tem tratamento próprio e não aumenta no suicídio.
+
+Essa distinção ajuda a interpretar o resultado: as eliminações individuais não são a única origem possível do placar coletivo.
+
+## Como começar
+
+Escolha Team Deathmatch no seletor do menu, use Quickplay e aguarde a outra pessoa. A sala fecha ao completar a lotação. Não há entrada tardia durante o confronto.
+
+## Durante a disputa
+
+Use os diferentes pavimentos para variar sua rota. Coletar vida e munição pode sustentar sua presença na arena, mas cair ou ficar perto da própria granada pode entregar pontos ao adversário.
+
+<Source paths={['initial_project/Server/game_modes/team_deathmatch_mode.gd', 'initial_project/shared/match_preset_registry.gd']} />
