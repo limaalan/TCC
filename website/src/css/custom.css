@@ -61,50 +61,6 @@ h1,h2,h3,h4 {letter-spacing: -.035em;}
 .network-demo .button.button--secondary {color: var(--site-ink); --ifm-button-color: var(--site-ink);}
 .button--outline.button--secondary {color: var(--site-ink);}
 .eyebrow {font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--site-muted);}
-.home-hero {display: grid; gap: 2rem; padding-top: 2.5rem; padding-bottom: 3rem;}
-.hero-copy h1 {font-size: clamp(3.8rem, 9vw, 6.4rem); line-height: .97; margin: 1.8rem 0; letter-spacing: -.065em;}
-.hero-copy h1 span {color: var(--ifm-color-primary);}
-.hero-copy>.eyebrow {display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .7rem;}
-.team-tab {padding: .18rem .55rem; border-radius: .35rem; letter-spacing: .04em;}
-.team-tab.blue {background: var(--site-blue-surface); color: var(--ifm-color-primary);}
-.team-tab.red {background: var(--site-red-surface); color: var(--site-red-text);}
-.hero-lead {max-width: 34rem; font-size: 1.08rem; color: var(--site-muted);}
-.hero-lead b {color: var(--site-ink);}
-.hero-actions {display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.8rem;}
-.hero-meta {font-size: .78rem; margin-top: 1rem; color: var(--site-muted);}
-.hero-scene {margin: 0; background: var(--site-blue-surface); border: 1px solid var(--site-border); border-radius: var(--site-radius); overflow: hidden; align-self: center; transform: rotate(-1deg);}
-.hero-scene img {display: block; width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: 50% 43%;}
-.scene-label {display: flex; justify-content: space-between; padding: .7rem 1rem; font-size: .8rem; font-weight: 650;}
-.scene-label span {color: var(--ifm-color-primary);}
-.hero-scene figcaption {padding: .8rem 1rem; font-size: .8rem; color: var(--site-muted);}
-.home-paths {padding-top: 2rem; padding-bottom: 4rem;}
-.section-heading {margin-bottom: 1.8rem;}
-.section-heading h2,.about-project h2,.home-lab h2 {font-size: clamp(1.9rem, 4vw, 2.8rem);}
-.section-heading p {color: var(--site-muted);}
-.path-grid {display: grid; gap: 1rem;}
-.path-card {display: flex; gap: 1rem; padding: 1.8rem; border-radius: var(--site-radius); color: var(--site-ink); border: 1px solid var(--site-border);}
-.path-card:hover {text-decoration: none; color: var(--site-ink); border-color: var(--ifm-color-primary);}
-.player-path {background: var(--site-blue-surface);}
-.developer-path {background: var(--site-red-surface);}
-.path-card h3 {font-size: 1.5rem; margin-top: .5rem;}
-.path-card p {color: var(--site-muted); font-size: .94rem;}
-.path-icon {font-size: 2.4rem; font-weight: 400; line-height: 1; color: var(--ifm-color-primary);}
-.developer-path .path-icon {color: var(--site-red-text);}
-.path-link {font-weight: 700; font-size: .9rem; text-decoration: underline; text-underline-offset: .25em;}
-.home-lab {background: var(--site-surface); border-block: 1px solid var(--site-border); padding: 3.5rem 0;}
-.lab-content {display: grid; gap: 2rem;}
-.lab-content p {max-width: 33rem; color: var(--site-muted);}
-.lab-links {display: grid; gap: .8rem; font-weight: 650;}
-.network-illustration {padding: 2rem; background: var(--ifm-background-color); border-radius: var(--site-radius); border: 1px solid var(--site-border); align-self: center;}
-.network-illustration>div {display: flex; align-items: center; gap: .8rem; border-bottom: 1px dashed var(--site-border); padding: 1rem 0;}
-.network-illustration span {font-size: .8rem; min-width: 5rem;}
-.network-illustration i,.network-illustration b,.network-illustration em {width: .8rem; height: .8rem; border-radius: 100%; background: var(--team-blue);}
-.network-illustration b {background: var(--team-red); border-radius: 15%;}
-.network-illustration em {background: var(--ifm-color-primary); transform: rotate(45deg); border-radius: 15%;}
-.network-illustration p {font-size: .75rem; margin: 1rem 0 0;}
-.about-project {padding-top: 3.5rem; padding-bottom: 3.5rem; display: grid; gap: 1rem; align-items: center;}
-.about-project p {max-width: 49rem; color: var(--site-muted);}
-.about-project>.button {justify-self: start;}
 .footer {border-top: 1px solid var(--site-border); font-size: .9rem;}
 .footer__copyright {color: var(--site-muted); font-size: .8rem;}
 .menu__link {font-size: .88rem; border-radius: .45rem;}
@@ -170,10 +126,6 @@ h1,h2,h3,h4 {letter-spacing: -.035em;}
   .image-gallery {grid-template-columns: repeat(2,minmax(0,1fr));}
 }
 @media (min-width: 996px) {
-  .home-hero {grid-template-columns: 1fr 1fr; gap: 3.5rem; padding-block: 4.5rem; align-items: center;}
-  .path-grid,.lab-content {grid-template-columns: repeat(2,minmax(0,1fr));}
-  .lab-content {gap: 4rem;}
-  .about-project {grid-template-columns: 1fr auto; gap: 3rem;}
   .network-demo {padding: 1.7rem;}
   .weapon-grid {grid-template-columns: repeat(3,minmax(0,1fr));}
   .weapon-card {padding: 1rem;}

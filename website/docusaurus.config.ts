@@ -34,9 +34,9 @@ const config: Config = {
     footer: {
       style: 'light',
       links: [
-        {title: 'Entre na arena', items: [{label: 'Manual do jogador', to: '/manual/overview'}, {label: 'Downloads', href: 'https://github.com/limaalan/TCC/releases'}]},
-        {title: 'Por dentro do jogo', items: [{label: 'Documentação técnica', to: '/technical/overview'}, {label: 'Código-fonte', href: 'https://github.com/limaalan/TCC'}]},
-        {title: 'Sobre o projeto', items: [{label: 'Créditos e recursos', to: '/technical/credits'}, {label: 'Vídeos de demonstração', href: 'https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY'}]},
+        {title: 'Jogo', items: [{label: 'Manual do jogador', to: '/manual/overview'}, {label: 'Downloads', href: 'https://github.com/limaalan/TCC/releases'}]},
+        {title: 'Documentação', items: [{label: 'Documentação técnica', to: '/technical/overview'}, {label: 'Código-fonte', href: 'https://github.com/limaalan/TCC'}]},
+        {title: 'Projeto', items: [{label: 'Créditos e recursos', to: '/technical/credits'}, {label: 'Vídeos de demonstração', href: 'https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY'}]},
       ],
       copyright: 'Alan Lima Marques · Bacharelado em Ciência da Computação · UTFPR, Campo Mourão',
     },
