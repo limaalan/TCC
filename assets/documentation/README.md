@@ -14,6 +14,7 @@ Materiais produzidos a partir dos recursos reais de Jump’n’Shoot, mantidos s
 | `scripts/` | Processo reproduzível de exportação, renderização e preparação das imagens |
 | `icon-study/` | Render aprovado da cabeça, comparação de câmeras e tamanhos de avaliação; origem do ícone usado no site |
 | `animations/` | GIF do personagem em idle com câmera orbital, poster e metadados; versão WebP no portal |
+| `controls/` | Diagrama do controle em SVG e PNG, adaptado do desenho do autor no Google Slides; referência e procedência preservadas |
 
 Os PNGs das pranchas e dos diagramas registram 300 dpi. Para o relatório, ajuste a largura de inserção; a quantidade de pixels determina o detalhe disponível. Os renders individuais mantêm transparência para composição em fundo claro ou escuro.
 
@@ -26,7 +27,7 @@ Os PNGs das pranchas e dos diagramas registram 300 dpi. Para o relatório, ajust
 - **Fluxo da partida:** “Etapas de preparação de uma partida, do menu à arena, com responsabilidades de cliente e servidor.”
 - **Fluxo do disparo:** “Caminho de um disparo, da resposta local à consulta histórica e aplicação do dano no servidor.”
 
-Sugestão de fonte para avaliação do autor: “Elaboração própria a partir dos recursos e da implementação do projeto.” As imagens não são capturas da execução da Godot: possuem câmera e iluminação de estúdio. Não foram geradas por IA nem reutilizadas de slides anteriores.
+Sugestão de fonte para avaliação do autor: “Elaboração própria a partir dos recursos e da implementação do projeto.” Os renders não são capturas da execução da Godot: possuem câmera e iluminação de estúdio. Não foram gerados por IA nem reutilizados de slides anteriores. O diagrama em `controls/` adapta o desenho do autor no Google Slides; sua origem e as atualizações estão documentadas nessa pasta.
 
 ## Procedência e limites
 
