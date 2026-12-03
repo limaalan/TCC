@@ -97,7 +97,7 @@ import {CharacterPreview} from '@site/src/components/CharacterPreview';
 <Source paths={['initial_project/Client/server/lobby.gd']} />
 ```
 
-`VideoPlayer` incorpora o vídeo real indicado no README somente após clique; oferece link externo. Áudios não iniciam automaticamente. As demonstrações funcionam sem servidor do jogo. Interpolação tem Iniciar/Pausar/Reiniciar, amostras discretas, latência de ida, frequência e buffer; sem par válido, oculta o marcador e explica o estado. Compensação fixa o disparo em 10 s, permite variar ida e buffer e compara posição corrente e histórico discreto. Suas simplificações são explicitadas na interface.
+`VideoPlayer` incorpora diretamente o vídeo real indicado no README, com miniatura e controles do YouTube, sem reprodução automática; oferece também link externo. Áudios não iniciam automaticamente. As demonstrações funcionam sem servidor do jogo. Interpolação tem Iniciar/Pausar/Reiniciar, amostras discretas, latência de ida, frequência e buffer; sem par válido, oculta o marcador e explica o estado. Compensação fixa o disparo em 10 s, permite variar ida e buffer e compara posição corrente e histórico discreto. Suas simplificações são explicitadas na interface.
 
 ## Modelos 3D e materiais de relatório
 

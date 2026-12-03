@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import weapons from '../../data/weapons.json';
@@ -22,9 +22,10 @@ export function AudioPreview({src, title, description}: {src: string; title: str
 }
 
 export function VideoPlayer() {
-  const [active, setActive] = useState(false);
-  if (active) return <div className="video-frame"><iframe title="Jump’n’Shoot — demonstração do projeto" src="https://www.youtube-nocookie.com/embed/zsKubjGAzS4" allow="fullscreen; picture-in-picture" allowFullScreen/></div>;
-  return <div className="video-placeholder"><p className="eyebrow">Veja o jogo em movimento</p><h3>Uma volta pela arena</h3><p>Vídeo de demonstração indicado pelo autor no README do projeto.</p><button className="button button--primary" onClick={() => setActive(true)}>Carregar vídeo do YouTube</button><p><a href="https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY">Assistir no YouTube</a></p><small>O player externo só é carregado ao clicar.</small></div>;
+  return <figure className="video-preview">
+    <div className="video-frame"><iframe title="Jump’n’Shoot — demonstração do projeto" src="https://www.youtube-nocookie.com/embed/zsKubjGAzS4" referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" allowFullScreen/></div>
+    <figcaption><a href="https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY">Assistir no YouTube</a></figcaption>
+  </figure>;
 }
 
 function AutomaticLabel({automatic}: {automatic: boolean}) {
