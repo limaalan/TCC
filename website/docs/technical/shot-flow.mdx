@@ -2,13 +2,14 @@
 title: Processamento e replicação dos disparos
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
+import {Source} from '@site/src/components/Media';
+import ShotFlow from '@site/src/components/ShotFlow';
 
 # Processamento e replicação dos disparos
 
 O cliente detecta o disparo, apresenta os efeitos da arma e envia o pedido ao servidor. O servidor verifica a munição, calcula as colisões e aplica o dano. As alterações são comunicadas aos clientes. A replicação de movimento, orientação e animação é descrita em [Replicação das ações dos jogadores](./movement-flow.mdx).
 
-<GameImage src="/img/produced/shot-flow.svg" alt="Fluxo do disparo: resposta local, validação e munição, consulta histórica, colisão e dano, atualização dos clientes" caption="Etapas do processamento de um disparo. A movimentação e o intervalo entre disparos continuam sob responsabilidade do cliente." />
+<ShotFlow />
 
 ## 1. Entrada e efeitos locais
 

@@ -38,6 +38,7 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 - `src/components/NetworkDemos/`: interface das demonstrações.
 - `src/components/CharacterPreview/`: apresentação compacta de um personagem em idle e câmera orbital, com pausa e imagem para movimento reduzido.
 - `src/components/PickupGallery/`: cinco imagens individuais transparentes de coletáveis, em cartões que acompanham os temas claro/escuro e permitem ampliação.
+- `src/components/ShotFlow/`: fluxo do disparo em cartões HTML, usado apenas em `technical/shot-flow.mdx`. O SVG e o PNG originais continuam preservados para o relatório; os demais diagramas seguem como imagens.
 - `src/components/ModelExplorer/`: visualizador 3D sob demanda, com imagem inicial e download.
 - `src/core/`: cálculo testado, formatação e relógio da demonstração.
 - `src/css/custom.css`: tokens de tema, layout mobile first e estilos Infima.
