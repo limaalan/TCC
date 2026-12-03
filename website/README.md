@@ -36,6 +36,7 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 - `src/pages/index.tsx`: página inicial personalizada.
 - `src/components/Media/`: fichas de armas, imagens, galeria, áudio, vídeo e referências.
 - `src/components/NetworkDemos/`: interface das demonstrações.
+- `src/components/CharacterPreview/`: apresentação compacta de um personagem em idle e câmera orbital, com pausa e imagem para movimento reduzido.
 - `src/components/ModelExplorer/`: visualizador 3D sob demanda, com imagem inicial e download.
 - `src/core/`: cálculo testado, formatação e relógio da demonstração.
 - `src/css/custom.css`: tokens de tema, layout mobile first e estilos Infima.
@@ -83,9 +84,11 @@ Copie apenas recursos necessários para `static/img` ou `static/audio` e registr
 import {WeaponStats, ImageGallery, AudioPreview, VideoPlayer, Source} from '@site/src/components/Media';
 import {InterpolationDemo, LagCompensationDemo} from '@site/src/components/NetworkDemos';
 import {ModelExplorer} from '@site/src/components/ModelExplorer';
+import {CharacterPreview} from '@site/src/components/CharacterPreview';
 
 <WeaponStats />
 <ModelExplorer group="weapons" />
+<CharacterPreview />
 <ImageGallery images={[{src: '/img/mapa_vertical.png', alt: 'Pavimentos de Highrise', caption: 'Vista da arena.'}]} />
 <AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito de disparo do cliente." />
 <VideoPlayer />

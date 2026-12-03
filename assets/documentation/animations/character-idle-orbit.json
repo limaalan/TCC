@@ -1,0 +1,196 @@
+{
+  "previewOnly": false,
+  "blender": "5.0.1",
+  "frames": 75,
+  "frameDurationMs": 80,
+  "durationSeconds": 6,
+  "size": 384,
+  "camera": "orthographic, 360-degree orbit, 14-degree elevation",
+  "bodyAction": "Idle",
+  "ringAction": "idle",
+  "sourceActionFrames": [
+    1,
+    49
+  ],
+  "idleCyclesPerOrbit": 3,
+  "poseSamples": [
+    {
+      "sourceFrame": 1,
+      "hover": [
+        0.0,
+        1.732692211930953e-08,
+        0.021504342555999756
+      ],
+      "head": [
+        -9.17816817812832e-23,
+        4.1907590286882623e-08,
+        0.7396382093429565
+      ]
+    },
+    {
+      "sourceFrame": 5,
+      "hover": [
+        -1.4595924783350223e-25,
+        1.7525534801166032e-08,
+        0.02730691432952881
+      ],
+      "head": [
+        -9.447087705274542e-23,
+        4.184004254170759e-08,
+        0.7376647591590881
+      ]
+    },
+    {
+      "sourceFrame": 9,
+      "hover": [
+        -5.072687220628668e-25,
+        1.8017185965391036e-08,
+        0.041670676320791245
+      ],
+      "head": [
+        -9.621140082136334e-23,
+        4.218735227823345e-08,
+        0.7478115558624268
+      ]
+    },
+    {
+      "sourceFrame": 13,
+      "hover": [
+        -9.690769678796572e-25,
+        1.864558996089727e-08,
+        0.060029737651348114
+      ],
+      "head": [
+        -9.66135747326195e-23,
+        4.2821994838959654e-08,
+        0.7663529515266418
+      ]
+    },
+    {
+      "sourceFrame": 17,
+      "hover": [
+        -1.416527846613812e-24,
+        1.9254457583883777e-08,
+        0.07781802862882614
+      ],
+      "head": [
+        -9.683625438894528e-23,
+        4.345438853192718e-08,
+        0.7848284840583801
+      ]
+    },
+    {
+      "sourceFrame": 21,
+      "hover": [
+        -1.7347680422381963e-24,
+        1.968750140690645e-08,
+        0.09046958386898041
+      ],
+      "head": [
+        -9.665451976904409e-23,
+        4.3939756722011225e-08,
+        0.7990087270736694
+      ]
+    },
+    {
+      "sourceFrame": 25,
+      "hover": [
+        -1.811060358103931e-24,
+        1.979131525331468e-08,
+        0.09350256621837616
+      ],
+      "head": [
+        -9.569618629783263e-23,
+        4.4151850175921936e-08,
+        0.8052051067352295
+      ]
+    },
+    {
+      "sourceFrame": 29,
+      "hover": [
+        -1.6303276901599789e-24,
+        1.9545383977970232e-08,
+        0.08631758391857147
+      ],
+      "head": [
+        -9.249503292065646e-23,
+        4.4222019823791925e-08,
+        0.8072551488876343
+      ]
+    },
+    {
+      "sourceFrame": 33,
+      "hover": [
+        -1.2819033097191229e-24,
+        1.9071267232106948e-08,
+        0.07246606796979904
+      ],
+      "head": [
+        -9.148038740258671e-23,
+        4.38176250838751e-08,
+        0.7954406142234802
+      ]
+    },
+    {
+      "sourceFrame": 37,
+      "hover": [
+        -8.552238288727294e-25,
+        1.8490664999148976e-08,
+        0.055503539741039276
+      ],
+      "head": [
+        -9.142254181012866e-23,
+        4.319842261679696e-08,
+        0.7773503661155701
+      ]
+    },
+    {
+      "sourceFrame": 41,
+      "hover": [
+        -4.397218661038322e-25,
+        1.792527193344995e-08,
+        0.038985367864370346
+      ],
+      "head": [
+        -9.153773443495266e-23,
+        4.2577489978157246e-08,
+        0.7592095732688904
+      ]
+    },
+    {
+      "sourceFrame": 45,
+      "hover": [
+        -1.2483397187403944e-25,
+        1.7496789794790857e-08,
+        0.026467084884643555
+      ],
+      "head": [
+        -9.169964024714022e-23,
+        4.20991099758794e-08,
+        0.7452334761619568
+      ]
+    }
+  ],
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/char/import/char.glb": "530c7c9b1bbd481c1d884717066a551007e157b3248efc1fc6fd67d20850a4f1",
+    "initial_project/Client/assets/meus_assets/char/import/char_rings.glb": "00d09a0ba9ea452607cce37b896711a0a24f137472c45451bef86677ff6efb65",
+    "initial_project/Client/assets/meus_assets/char/complete_char.tscn": "1e9b8c0e4795749c2be5b0bb05550f971385e437280d5df69fad04b15e07af9c",
+    "initial_project/Client/assets/materials/blue_team_material.tres": "57e65ed0d27e2f96f06d9ce5d231e3f07d8cf37eeb150bd9cd330a49d68de814",
+    "initial_project/Client/assets/materials/blue_ring_material.tres": "31d924f401b57d43faff77cd2f2f8eba276711253c25b394000b01ba99e31a4f",
+    "initial_project/Client/assets/meus_assets/char/expressions/normal.png": "cf2c5f0135edf976dee33ea87b49aa6fb32211aeb1134844590322a3edef1bab"
+  },
+  "outputs": {
+    "website/static/img/produced/character-idle-orbit.webp": {
+      "bytes": 336120,
+      "sha256": "53126d3790682301590da813aef573e973cf3383339fee47d9db3625164604db"
+    },
+    "website/static/img/produced/character-idle-orbit-poster.webp": {
+      "bytes": 6840,
+      "sha256": "a947dc86bf185d26d942375f7875675874e6cde85209b65c4cae8bbf625d21d0"
+    },
+    "assets/documentation/animations/character-idle-orbit.gif": {
+      "bytes": 1006838,
+      "sha256": "3e800170e4cfdad959555a6712b3c83a1474907875f9b698d44d1b4e473534e1"
+    }
+  }
+}

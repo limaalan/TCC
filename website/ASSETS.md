@@ -44,3 +44,7 @@ Vídeo: `https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY`, indica
 As exportações 3D somam aproximadamente 1,11 MiB. Não contêm animações, rig, luzes, câmeras ou texturas externas. Preservam materiais/texturas dos recursos com os ajustes descritos; não equivalem à renderização da Godot. As cópias de consulta têm escala normalizada. Os recursos originais pertencem ao projeto do autor; a produção derivada não estabelece uma nova licença global.
 
 O componente usa `@google/model-viewer` 4.4.0 (Apache-2.0), instalado pelo npm e empacotado localmente. A dependência de desenvolvimento `gltf-validator` é o validador Khronos e não é enviada para execução no navegador. Não há serviço externo de modelos ou decodificador CDN.
+
+## Apresentação animada do personagem
+
+`static/img/produced/character-idle-orbit.webp` substitui a prancha de dois times na visão geral do manual. Foi renderizado no Blender a partir de `char.glb` e `char_rings.glb`, com as ações de idle originais, materiais azuis e câmera orbital. São 75 quadros, seis segundos e transparência. `character-idle-orbit-poster.webp` oferece a apresentação estática ao pausar ou preferir movimento reduzido. GIF, poster PNG, parâmetros e procedência ficam em `assets/documentation/animations/`; scripts de render e preparo ficam junto aos demais materiais.

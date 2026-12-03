@@ -13,6 +13,7 @@ Materiais produzidos a partir dos recursos reais de Jump’n’Shoot, mantidos s
 | `catalog.json` | Seleção dos recursos e transformações de apresentação |
 | `scripts/` | Processo reproduzível de exportação, renderização e preparação das imagens |
 | `icon-study/` | Render aprovado da cabeça, comparação de câmeras e tamanhos de avaliação; origem do ícone usado no site |
+| `animations/` | GIF do personagem em idle com câmera orbital, poster e metadados; versão WebP no portal |
 
 Os PNGs das pranchas e dos diagramas registram 300 dpi. Para o relatório, ajuste a largura de inserção; a quantidade de pixels determina o detalhe disponível. Os renders individuais mantêm transparência para composição em fundo claro ou escuro.
 
