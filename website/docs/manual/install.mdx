@@ -1,36 +1,37 @@
 ---
-title: Download e instalação
+title: Baixar e abrir o jogo
 ---
 
-# Prepare sua entrada
+# Baixar e abrir o jogo
 
-O jogo possui builds de **cliente e servidor dedicado para Windows e Linux x86_64**. Para jogar, baixe o pacote cujo nome começa com `jumpnshoot-client`.
+Baixe o **cliente de Jump’n’Shoot** para Windows ou Linux de 64 bits. Use a versão indicada por quem está organizando a partida.
 
-## Baixar e executar
+## Escolher o download
 
 1. Abra o [GitHub Releases](https://github.com/limaalan/TCC/releases).
-2. Expanda **Assets** na versão escolhida.
-3. No Windows, escolha `jumpnshoot-client-windows-x86_64-….zip`. No Linux, escolha `jumpnshoot-client-linux-x86_64-….tar.gz`.
-4. Extraia o pacote inteiro em uma pasta.
-5. Execute o cliente extraído. No Linux, pode ser necessário conceder permissão de execução:
+2. Na versão desejada, expanda **Assets** para ver os arquivos disponíveis.
+3. Escolha o pacote do seu sistema:
+
+| Sistema | Arquivo do cliente |
+| --- | --- |
+| Windows | `jumpnshoot-client-windows-x86_64-….zip` |
+| Linux | `jumpnshoot-client-linux-x86_64-….tar.gz` |
+
+## Abrir no Windows
+
+1. Extraia o ZIP inteiro em uma pasta.
+2. Abra **`jumpnshoot-client.exe`**.
+3. Mantenha os demais arquivos do pacote nessa mesma pasta.
+
+## Abrir no Linux
+
+Extraia o pacote e abra um terminal na pasta extraída. Execute:
 
 ```bash
 chmod +x ./jumpnshoot-client.x86_64
 ./jumpnshoot-client.x86_64
 ```
 
-Mantenha os arquivos do pacote juntos. Não é necessário instalar Godot para abrir uma build exportada.
+## Próximo passo
 
-## Preciso baixar o servidor?
-
-O cliente precisa de um servidor ativo. Se alguém já hospeda a partida, peça o endereço e a porta. O portal não faz descoberta de servidores nem informa disponibilidade de uma VPS em tempo real.
-
-Para hospedar na sua própria máquina, baixe também o pacote `jumpnshoot-server`, inicie-o **antes dos clientes** e use `127.0.0.1` como endereço apenas nos clientes que executam nessa mesma máquina. Outras pessoas precisam de um endereço alcançável a partir da rede delas.
-
-A porta padrão do jogo é **7777/UDP**. Para configuração detalhada e execução do servidor, veja o [guia de build e execução](../technical/reference/build.md).
-
-## Se o jogo não conectar
-
-Confira se o servidor está aberto, se o endereço foi preenchido e se a porta coincide nos dois lados. Rede local, firewall e roteamento precisam permitir o tráfego UDP. Um cliente aberto não inicia um servidor automaticamente.
-
-Continue em [Entrando em uma partida](./join.mdx).
+Tenha em mãos o endereço e a porta fornecidos por quem está organizando a partida. Siga [Entrando em uma partida](./join.mdx) para preencher esses dados e começar a jogar.

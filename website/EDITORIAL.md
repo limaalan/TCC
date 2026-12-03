@@ -1,0 +1,39 @@
+# Revisão editorial do portal
+
+## Direção aplicada
+
+O manual explica como baixar, abrir, conectar e jogar com o cliente. Hospedagem, rede, execução do servidor, código e exportação pertencem à documentação técnica. Atributos de armas, controles, efeitos e regras permanecem no manual como informação de jogabilidade.
+
+O percurso técnico parte de conceitos e de uma partida local, acompanha os eventos de movimento e combate e só então aprofunda sistemas. Quem deseja apenas hospedar encontra uma entrada independente para os pacotes de servidor.
+
+## Mudanças
+
+- Manual: download somente do cliente, executáveis Windows/Linux explícitos, conexão com endereço/porta fornecidos pelo organizador; remoção de hospedagem, loopback, UDP, firewall, InputMap e linguagem interna.
+- Títulos e instruções mais diretos. Highrise passa a orientar um primeiro percurso e reutiliza uma captura real de KOTH para relacionar a arena ao objetivo, sem inventar posições de itens ou rotas não verificadas.
+- Novo `technical/server-run.mdx`: pacotes prontos, comandos Windows/Linux, endereço por contexto, porta, conferência e encerramento.
+- `technical/environment.mdx`: preparação de desenvolvimento, importação separada, código compartilhado, partida local e diagnóstico inicial. Exportação com Docker fica em infraestrutura.
+- Introdução com entradas por objetivo e uma sequência de leitura, sem duas listas concorrentes de navegação.
+- `technical/systems.mdx` preserva a URL anterior como entrada de consulta. Três páginas aprofundam jogador/ciclo de vida, combate/inventário e coletáveis/melhorias/objetivos, com responsabilidades e verificações observáveis.
+- Contribuição inclui um exercício documental de dano da pistola de 35 para 40, comparação controlada e retorno ao padrão. O recurso do jogo não foi alterado pelo exercício.
+- Arte acompanha referência, modelagem, materiais, animação, expressões e integração na Godot. A descrição da fabricação do portal fica nos READMEs dos materiais. Áudio explica origem e caminho do arquivo até o evento.
+- Limitações distingue comportamento atual e evolução. Corrigidas afirmações antigas sobre ausência de Pages, workflows e modelos 3D.
+- Publicação distingue automações do jogo e do site. A mesma distinção foi corrigida em `docs/publishing.md`, a fonte canônica incorporada, para manter uma única origem para esse procedimento.
+
+## Organização resultante
+
+Manual: 11 páginas. Técnica: 23 páginas editoriais e seis guias operacionais incorporados. As duas sidebars continuam independentes. As URLs das páginas existentes foram preservadas; as novas páginas entram como aprofundamentos ou caminhos específicos.
+
+## Validação
+
+- `npm run build`: aprovado; 42 páginas HTML.
+- `npm run typecheck`: aprovado.
+- `npm test`: sete testes existentes aprovados; não houve mudança da lógica das demonstrações.
+- `npm run verify:build`: 1.526 referências internas verificadas sob `/TCC/`.
+- Verificação adicional do HTML: 365 links com fragmentos, sem âncoras ausentes.
+- Caminhos dos componentes `Source`: todos encontrados no repositório. Nenhuma substituição de codificação inválida encontrada nas páginas editoriais.
+- Navegador: manual, entrada para servidor pronto, navegação dos novos sistemas, diagrama de coletáveis, fluxo de publicação e exercício de contribuição conferidos. Sem erros ou avisos observados no console. Manual testado em 390 × 844, com conteúdo de 375 px úteis e sem overflow horizontal; ligação da introdução para o guia de servidor também conferida nessa largura.
+- A revisão não executou os comandos de hospedagem em novos ambientes nem o exercício de alteração do jogo. Esses exemplos foram confrontados com as fontes; os testes desta tarefa são do portal.
+
+## Escopo
+
+Mudanças em `website/` e na redação de escopo dos workflows em `docs/publishing.md`. Jogo, relatório acadêmico, workflows, modelos e imagens não foram alterados. A captura KOTH já existia e foi reutilizada. O estudo local do ícone permanece separado desta revisão. Sem push ou publicação desta atualização editorial.

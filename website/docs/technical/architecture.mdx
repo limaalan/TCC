@@ -4,7 +4,7 @@ title: Arquitetura e repositório
 
 import {GameImage, Source} from '@site/src/components/Media';
 
-# Três partes, responsabilidades distintas
+# Arquitetura e repositório
 
 O código de jogo fica em **initial_project/**. A raiz concentra documentação, ferramentas e recursos de autoria.
 
@@ -27,7 +27,7 @@ flowchart LR
 | `docs/` | Guias técnicos e relatório acadêmico |
 | `scripts/` | Build, validação, smoke, deploy e piloto de carga |
 | `docker/` e `compose*.yaml` | Builder e runtime |
-| `.github/workflows/` | CI e release do jogo |
+| `.github/workflows/` | CI, release do jogo e publicação da documentação |
 | `website/` | Portal independente, estático |
 
 ## Entradas reais

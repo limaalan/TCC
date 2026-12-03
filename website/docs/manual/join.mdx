@@ -4,30 +4,44 @@ title: Entrando em uma partida
 
 import {GameImage} from '@site/src/components/Media';
 
-# Do menu à partida
+# Entrando em uma partida
 
-## Configure a conexão
+Antes de começar, peça à pessoa que está organizando a partida o **endereço, a porta e a versão do jogo** que você deve usar.
 
-Na tela principal, abra **Configurações** e informe o endereço do servidor e a porta. O endereço vem **vazio** na primeira execução; a porta inicial é **7777**.
+## Preencha os dados de conexão
 
-Para testar com servidor e clientes na mesma máquina, use `127.0.0.1`. O cliente salva essas preferências em seu perfil. Confira esse endereço ao mudar de servidor.
+1. Abra o jogo e entre em **Configurações**.
+2. Informe o endereço e a porta recebidos.
+3. Confirme as configurações e volte ao menu principal.
 
-## Escolha seu nome e modo
+O endereço aparece vazio na primeira execução. O jogo guarda os dados preenchidos; confira-os quando for jogar com outro grupo.
 
-Informe um nome de até **16 caracteres**, selecione Team Deathmatch ou King of the Hill e acione **Quickplay**. O nome é preservado no perfil para as próximas execuções.
+## Escolha seu nome e o modo
 
-<GameImage src="/img/menu-principal.png" alt="Menu com nome do jogador, seletor de modo, Quickplay e Configurações" caption="Tela principal registrada no projeto. O modo mostrado depende da seleção do jogador." />
+Informe um nome de até **16 caracteres**, escolha Team Deathmatch ou King of the Hill e acione **Quickplay**. O nome fica salvo para as próximas partidas.
 
-## Aguarde a sala completar
+<GameImage src="/img/menu-principal.png" alt="Menu com nome do jogador, seletor de modo, Quickplay e Configurações" caption="Informe seu nome, escolha o modo e use Quickplay." />
 
-O servidor reúne participantes em salas compatíveis com o modo escolhido. Na configuração normal, a partida exige **dois jogadores**. Ambos precisam selecionar o mesmo modo para entrar na mesma predefinição.
+## Aguarde a outra pessoa
 
-Quando a sala completa, a entrada é fechada. O jogo carrega o mapa e apresenta a seleção de arma antes de liberar os personagens. **Não há entrada em uma partida já em andamento.**
+As partidas atuais começam com **dois participantes no total**. Os dois precisam escolher o mesmo modo. Se a busca continuar esperando, combine a entrada com a outra pessoa e confira a seleção de ambos.
 
-Ao terminar, a tela de resultado mostra os placares e os dados individuais. Para jogar novamente, retorne ao fluxo do menu.
+Quando a sala completa, o jogo carrega o mapa e apresenta a escolha de arma. Depois que os participantes estão prontos, a partida começa. A versão atual permite entrar apenas antes do início do confronto.
 
-<GameImage src="/img/resultado-partida.png" alt="Tela de resultado da partida com placar e estatísticas dos jogadores" caption="Resultado apresentado após o encerramento." />
+## Pausar e sair
 
-## Pausa e saída
+**Esc** ou **Start/Menu** abre o menu de pausa. A partida continua acontecendo enquanto você está nesse menu. Use as opções para retomar ou sair.
 
-**Esc** ou **Start/Menu** abre a pausa local. A partida em rede continua acontecendo para os outros participantes; pausar não interrompe o servidor. Use o menu para retomar ou sair.
+## Ao terminar
+
+A tela de resultado mostra o placar dos times e os dados individuais. Volte ao menu para procurar outra partida.
+
+<GameImage src="/img/resultado-partida.png" alt="Tela de resultado com placar dos times e estatísticas individuais" caption="Confira o resultado ao final da partida." />
+
+## Se não conseguir entrar
+
+- Confira se o endereço e a porta foram preenchidos como você recebeu.
+- Confirme com quem organiza a partida que ela está disponível e que vocês estão usando a mesma versão.
+- Se o jogo estiver apenas aguardando, verifique se a outra pessoa escolheu o mesmo modo.
+
+Para aprender os comandos antes do confronto, veja [Controles](./controls.mdx).

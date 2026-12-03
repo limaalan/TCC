@@ -20,7 +20,7 @@ O jogador não espera um percurso de ida e volta para ouvir e ver o próprio dis
 
 `Server/server/lobby.gd::c_shot_fired()` identifica o remetente, verifica o jogador e o formato do estado. A arma usada vem dos dados que o servidor mantém para esse participante. Sem munição, o pedido é interrompido e o saldo é comunicado de volta.
 
-O servidor consome uma unidade por disparo e confirma o saldo. O intervalo de tiro continua aplicado localmente; esse RPC não contém uma validação equivalente de cadência. Não descreva esse caminho como proteção completa contra clientes modificados.
+O servidor consome uma unidade por disparo e confirma o saldo. O intervalo de tiro continua aplicado localmente; esse RPC não contém uma validação equivalente de cadência. As validações de remetente, payload e saldo deixam essa fronteira de cadência em aberto; veja [Limitações](./limitations.mdx).
 
 ## 3. O tiro consulta a situação vista pelo atirador
 
@@ -34,7 +34,7 @@ Isso consulta colisões em uma configuração histórica. Não reverte todas as 
 
 Cada traço usa dispersão e alcance. O resultado considera região atingida, distância e melhoria de dano; os tiros ignoram hitboxes do mesmo time. Se a vida chega a zero, o fluxo de morte atualiza o placar e prepara a espera de retorno.
 
-Granadas seguem outro caminho: possuem corpo físico no servidor e dano de área. Não transfira automaticamente as regras do tiro para a explosão.
+Granadas seguem outro caminho: possuem corpo físico no servidor e dano de área. A explosão pode atingir aliados e o lançador; sua regra de equipe difere da usada pelos tiros.
 
 ## 5. Os clientes apresentam a consequência
 

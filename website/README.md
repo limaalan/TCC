@@ -32,7 +32,7 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 ## Organização
 
 - `docs/manual/`: 11 páginas para jogadores; a sidebar `manual` é independente.
-- `docs/technical/`: 19 páginas editoriais e 6 guias canônicos incorporados; sidebar `technical`, com percurso de introdução, partida, movimento e disparo.
+- `docs/technical/`: 23 páginas editoriais e 6 guias canônicos incorporados; sidebar `technical`, com percurso de introdução, partida, movimento e disparo, três aprofundamentos de sistemas e um guia de servidor pronto.
 - `src/pages/index.tsx`: página inicial personalizada.
 - `src/components/Media/`: fichas de armas, imagens, galeria, áudio, vídeo e referências.
 - `src/components/NetworkDemos/`: interface das demonstrações.
@@ -108,4 +108,4 @@ Para adicionar um recurso, prepare o GLB autocontido e o poster WebP; registre-o
 
 ## Revisão e limites
 
-Consulte `IMPLEMENTATION.md` para o histórico e `PRODUCTION.md` para esta revisão visual e didática. `ASSETS.md` registra recursos reutilizados. Limites configurados e ensaios exploratórios não comprovam capacidade de produção. Os modelos web são representações estáticas para consulta; não executam o jogo.
+Consulte `IMPLEMENTATION.md` para o histórico, `PRODUCTION.md` para a produção visual e `EDITORIAL.md` para a revisão do conteúdo e da navegação. `ASSETS.md` registra recursos reutilizados. Limites configurados e ensaios exploratórios não comprovam capacidade de produção. Os modelos web são representações estáticas para consulta; não executam o jogo.

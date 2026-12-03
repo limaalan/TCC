@@ -4,32 +4,41 @@ title: Limitações e possibilidades de evolução
 
 import {Source} from '@site/src/components/Media';
 
-# O que a implementação ainda não garante
+# Limitações e possibilidades de evolução
 
-A arquitetura possui decisões práticas para uma demonstração acadêmica multijogador. Conhecer essas fronteiras evita tratar o protótipo como uma simulação competitiva já validada contra clientes modificados.
+Esta página reúne as fronteiras da implementação e da avaliação realizada. As páginas de percurso mostram onde cada decisão aparece no código; aqui elas são relacionadas às consequências e às possibilidades de desenvolvimento.
 
-## Limitações confirmadas
+## Autoridade e comunicação
 
-- **Movimentação no cliente:** o servidor usa posições enviadas; não reexecuta entradas para validar integralmente o deslocamento.
-- **Cadência local:** há consumo autoritativo de munição, mas o RPC do tiro não impõe o mesmo cooldown local.
-- **Timestamp do disparo:** vem do cliente; a consulta histórica não possui validação antitrapaça completa.
-- **Interpolação:** o fator não é explicitamente limitado entre zero e um.
-- **Histórico:** consulta discreta e limitada; não interpola estados e pode não encontrar amostra adequada.
-- **Formação de salas:** só permite entrada em IDLE; não oferece entrada em partidas em andamento.
-- **Mapa e lotação:** pontos de nascimento devem comportar a predefinição. Limites de conexões e salas não medem capacidade.
-- **Ensaios:** o estudo local não isola processos nem prova capacidade da VPS ou fluidez gráfica.
-- **Testes headless:** não substituem controles, imagem, áudio e observação de gameplay.
+| Aspecto | Fronteira atual | Possibilidade de evolução |
+| --- | --- | --- |
+| Movimentação | O servidor usa posições enviadas pelo cliente, sem reexecutar integralmente suas entradas | Validar deslocamento e estudar previsão/reconciliação |
+| Cadência | O RPC de tiro consome munição, mas não impõe o mesmo intervalo local | Aplicar a regra também no servidor |
+| Timestamp de disparo | A referência é fornecida pelo cliente, sem validação antitrapaça completa | Definir e validar uma janela temporal aceitável |
+| Interpolação | O fator não é explicitamente limitado entre zero e um | Tratar falta de par e extrapolação de forma explícita |
+| Histórico | Consulta discreta, limitada e sem interpolação histórica | Rever resolução, seleção e tratamento da ausência de amostras |
 
-## Caminhos de evolução
+Essas evoluções são propostas, não funcionalidades já implementadas. Mudanças de autoridade ou protocolo exigem revisar os contratos e os consumidores nos dois projetos.
 
-Estas são possibilidades, **não funcionalidades implementadas**: validação de movimento e timestamps, aplicação autoritativa de cadência, tratamento explícito para falta de par de snapshots, testes com jitter/perda, rodadas repetidas em hosts separados, revisão de entrada tardia e novos mapas/modos.
+## Partidas e mapa
 
-Qualquer mudança de autoridade ou protocolo precisa preservar a compatibilidade entre projetos e ser testada com clientes reais e exportados.
+Salas aceitam entrada apenas em IDLE; a versão atual não permite entrada em um confronto iniciado. A quantidade de participantes também depende dos pontos de nascimento e da preparação da sala. Rever entrada tardia exige tratar mapa, jogadores, inventário, objetivos e estado atual para quem chega.
 
-## Limites desta versão do portal
+`MAX_CLIENTS` e `MAX_LOBBIES` são limites configurados. Não representam capacidade de desempenho comprovada. As predefinições normais e os ajustes experimentais do piloto têm finalidades diferentes.
 
-As simulações são sintéticas e estáticas no navegador, sem conexão com o jogo. O vídeo depende do YouTube e tem link alternativo. Arquivos executáveis permanecem no GitHub Releases.
+## Avaliação realizada
 
-Não foram configurados hospedagem, GitHub Pages, deploy ou workflows. Modelos 3D interativos dependem de preparação manual futura em GLB. O conteúdo representa a base inspecionada; mudanças futuras no jogo exigem revisão editorial, além da sincronização dos seis guias e das armas.
+O [ensaio exploratório](./experiments.mdx) foi local, sem isolamento de processos e com uma execução por quantidade de participantes. Seus resultados não determinam capacidade da VPS ou fluidez gráfica. Repetições em máquinas separadas e condições de rede controladas permitiriam ampliar essa análise.
 
-<Source paths={['initial_project/Server/server/lobby.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/local_weapon_holder.gd', 'docs/report/capitulos/cap-desenvolvimento-resultados.tex']} />
+Smoke e testes de partida em headless verificam caminhos específicos. Controles, imagem, áudio e experiência de jogo também precisam de observação manual. Perda, jitter e variação de relógios são cenários relevantes para novos ensaios de rede.
+
+## Alcance dos recursos deste portal
+
+- As demonstrações interativas usam dados sintéticos no navegador e não executam a Godot.
+- Os modelos 3D são cópias estáticas, com escala e iluminação de consulta. Highrise é um recorte estrutural com as omissões identificadas na página.
+- O vídeo é incorporado do YouTube e depende de sua disponibilidade; os executáveis são distribuídos pelo GitHub Releases.
+- A publicação do conteúdo estático usa GitHub Pages e um workflow próprio, separado da infraestrutura do jogo.
+
+Mudanças futuras no código exigem revisão dos textos. A sincronização dos guias e dos atributos das armas cobre essas fontes, mas não atualiza automaticamente todas as explicações editoriais.
+
+<Source paths={['initial_project/Server/server/lobby.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/local_weapon_holder.gd', 'docs/report/capitulos/cap-desenvolvimento-resultados.tex', '.github/workflows/docs.yml']} />

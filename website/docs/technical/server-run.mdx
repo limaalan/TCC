@@ -1,0 +1,64 @@
+---
+title: Executar um servidor pronto
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Executar um servidor pronto
+
+Este guia é para quem vai hospedar uma partida usando os executáveis distribuídos. Para modificar e executar o código na Godot, siga [Ambiente de desenvolvimento](./environment.mdx).
+
+## 1. Baixe e extraia
+
+Abra o [GitHub Releases](https://github.com/limaalan/TCC/releases) e escolha o pacote `jumpnshoot-server` para Windows ou Linux x86_64. Extraia todos os arquivos para uma pasta. Os participantes devem usar clientes da mesma versão do servidor.
+
+O executável dedicado funciona sem instalar a Godot no computador que hospeda a partida. Mantenha os arquivos extraídos juntos.
+
+## 2. Inicie em um terminal
+
+Abra o terminal na pasta extraída. A porta padrão é **7777**, com transporte **UDP/ENet**.
+
+No PowerShell do Windows:
+
+```powershell
+.\jumpnshoot-server.exe --headless -- --port=7777
+```
+
+No Linux:
+
+```bash
+chmod +x ./jumpnshoot-server.x86_64
+./jumpnshoot-server.x86_64 --headless -- --port=7777
+```
+
+`--headless` executa sem janela gráfica. Os argumentos depois de `--` são recebidos pelo jogo; `--port=7777` escolhe sua porta. Mantenha esse processo ativo durante a partida.
+
+## 3. Informe como os clientes vão conectar
+
+| Onde está o cliente? | Endereço a informar nas configurações do jogo |
+| --- | --- |
+| Na mesma máquina do servidor | `127.0.0.1` |
+| Em outra máquina da rede local | Endereço da máquina que hospeda o servidor, alcançável nessa rede |
+| Fora da rede local | Endereço público ou domínio alcançável pelos participantes, com publicação e roteamento da porta configurados |
+
+Informe também a porta escolhida. `127.0.0.1` aponta para a própria máquina de quem está jogando; não serve como endereço para os outros participantes.
+
+Firewall, roteamento e eventual encaminhamento de porta precisam permitir UDP até o processo. A configuração depende da rede de hospedagem. O [guia de configuração](./reference/configuration.md) distingue a porta lida pelo jogo da porta publicada por contêineres.
+
+## 4. Confira uma partida
+
+Abra dois clientes, informe o endpoint, escolha o mesmo modo e use Quickplay. As predefinições normais exigem dois participantes. Confira carregamento, seleção de armas e entrada na arena.
+
+Se um cliente não conectar, confira processo ativo, endereço, porta, versão dos pacotes e regras da rede. Se conectar mas a sala continuar esperando, confira a quantidade de participantes e o modo escolhido.
+
+## 5. Encerre
+
+No terminal que mantém o servidor em primeiro plano, pressione **Ctrl+C**. Os clientes conectados perderão a conexão. Para uma execução administrada por Docker Compose, o comando de encerramento é o do serviço, descrito no [guia de build e execução](./reference/build.md).
+
+## Próximos passos
+
+- [Build, publicação e hospedagem](./infrastructure.mdx): exportação própria, contêiner e VPS.
+- [Métricas e ensaios](./experiments.mdx): coleta opcional para observar o servidor.
+- [Limitações](./limitations.mdx): fronteiras de autoridade e de capacidade avaliada.
+
+<Source paths={['scripts/build_release.py', 'initial_project/shared/network_config.gd', 'initial_project/shared/match_preset_registry.gd', 'docs/build.md', 'docs/configuration.md']} />

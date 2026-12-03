@@ -12,11 +12,11 @@ const sidebars: SidebarsConfig = {
     'technical/overview',
     {type: 'category', label: '1. Comece pelo jogo', collapsed: false, items: ['technical/foundations', 'technical/environment', 'technical/match-flow', 'technical/architecture']},
     {type: 'category', label: '2. Acompanhe a rede', collapsed: false, items: ['technical/movement-flow', 'technical/network', 'technical/interpolation', 'technical/shot-flow', 'technical/lag-compensation']},
-    {type: 'category', label: 'Sistemas de jogo', items: ['technical/systems', 'technical/maps']},
+    {type: 'category', label: 'Sistemas de jogo', items: ['technical/systems', 'technical/player', 'technical/combat', 'technical/resources', 'technical/maps']},
     {type: 'category', label: 'Produção audiovisual', items: ['technical/art', 'technical/audio']},
-    {type: 'category', label: 'Infraestrutura', items: ['technical/infrastructure', 'technical/experiments']},
+    {type: 'category', label: 'Servidor e distribuição', items: ['technical/server-run', 'technical/infrastructure', 'technical/experiments']},
     {type: 'category', label: 'Manutenção e contribuição', items: ['technical/contributing', 'technical/limitations', 'technical/credits']},
-    {type: 'category', label: 'Guias do repositório', items: ['technical/reference/architecture', 'technical/reference/build', 'technical/reference/configuration', 'technical/reference/publishing', 'technical/reference/maintenance', 'technical/reference/metrics']},
+    {type: 'category', label: 'Referência operacional', items: ['technical/reference/architecture', 'technical/reference/build', 'technical/reference/configuration', 'technical/reference/publishing', 'technical/reference/maintenance', 'technical/reference/metrics']},
   ],
 };
 export default sidebars;

@@ -1,32 +1,38 @@
 ---
-title: Produção de áudio
+title: Produção e integração de áudio
 ---
 
 import {AudioPreview, Source} from '@site/src/components/Media';
 
-# Sons como resposta às ações
+# Produção e integração de áudio
 
-O áudio do cliente é centralizado em `Client/game/audio/`. Uma biblioteca associa identificadores a recursos, e o gerenciador pode reproduzir sons comuns ou posicionais conforme a chamada.
+Disparo, aterrissagem e coleta produzem respostas sonoras que ajudam a reconhecer ações durante a partida. O cliente reúne esses recursos em uma biblioteca e usa um gerenciador para reproduzi-los.
 
-Disparos, passos, aterrissagem, coleta, dano, morte e explosões ajudam a comunicar eventos. Música e efeitos possuem controles de volume separados, além do volume geral, persistidos nas configurações do cliente.
+## Origem dos efeitos
 
-## Ouça os recursos usados no jogo
+Os avisos do projeto registram que os áudios foram gerados pelo autor com **Stable Audio Open 1.0 executado localmente**. O repositório preserva os arquivos usados no jogo; os termos e a procedência estão em [Créditos e recursos](./credits.mdx).
 
-<AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito de disparo da pistola, reutilizado sem conversão." />
-<AudioPreview src="/audio/smg_sound.wav" title="Submetralhadora" description="Amostra de disparo da SMG. O ritmo de repetição é controlado pelo jogo." />
-<AudioPreview src="/audio/shotgun_sound.wav" title="Espingarda" description="Efeito associado à apresentação da espingarda." />
-<AudioPreview src="/audio/jump_land.ogg" title="Aterrissagem" description="Feedback ao voltar ao chão após um salto." />
+## Do arquivo ao evento
 
-Nenhum áudio toca automaticamente. Os players usam os arquivos originais pequenos e carregam sob demanda.
+1. O arquivo de áudio é importado como recurso no cliente.
+2. `AudioLibrary` associa recursos às categorias de música, interface, armas, jogador, coletáveis e granadas.
+3. O código do evento solicita o som pelo gerenciador de áudio.
+4. A reprodução usa o caminho comum ou posicional conforme a chamada.
+5. Os volumes geral, de música e de efeitos seguem as preferências salvas do cliente.
 
-## Produção e procedência
+Por exemplo, a apresentação do disparo escolhe o efeito da arma; o ritmo da SMG vem da repetição de disparos no jogo. A amostra de som isolada não define sua cadência ou seu dano.
 
-O aviso de terceiros informa que os áudios foram gerados pelo autor executando **Stable Audio Open 1.0 localmente**. O arquivo de créditos aponta para a licença do modelo; isso não autoriza descrever todo o áudio como CC0 ou aplicar uma licença genérica ao projeto.
+## Ouça as amostras
 
-Para reutilizar recursos fora do projeto, consulte a procedência e os termos indicados em [Créditos e recursos](./credits.mdx).
+<AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito usado na apresentação do disparo da pistola." />
+<AudioPreview src="/audio/smg_sound.wav" title="Submetralhadora" description="Amostra da SMG; a repetição acompanha os disparos." />
+<AudioPreview src="/audio/shotgun_sound.wav" title="Espingarda" description="Efeito associado ao disparo da espingarda." />
+<AudioPreview src="/audio/jump_land.ogg" title="Aterrissagem" description="Resposta ao voltar ao chão após um salto." />
 
-## Alterar um efeito
+## Troque um efeito e confira
 
-Localize o identificador na biblioteca, substitua o recurso e confira chamadas posicionais e não posicionais. Teste o volume geral, música, SFX e a repetição durante a partida. Não altere regras de combate para mudar apenas som.
+Localize o recurso na biblioteca e seus consumidores antes de substituí-lo. Preserve o identificador usado pelas chamadas. Em uma partida, confira volume, duração, repetição e a apresentação para jogador local e remoto.
+
+Teste os controles de volume geral, música e efeitos. Para sons posicionais, observe a percepção conforme a posição na arena. A mudança deve preservar as regras de combate e alterar apenas a apresentação pretendida.
 
 <Source paths={['initial_project/Client/game/audio', 'initial_project/Client/assets/audio/sfx', 'initial_project/Client/game/settings_manager.gd', 'THIRD_PARTY_NOTICES.md']} />

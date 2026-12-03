@@ -1,0 +1,58 @@
+---
+title: Jogador e ciclo de vida
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Jogador e ciclo de vida
+
+Em uma partida local, o personagem que você controla responde à entrada; na outra janela, sua representação é atualizada pela rede. Ao morrer, ele deixa a disputa e só retorna após nova preparação. Esta página liga esses comportamentos às responsabilidades do cliente e do servidor.
+
+## Movimentação local
+
+`Client/player/local/player_local.gd` reúne entrada, câmera e deslocamento. Em `_physics_process()`, atualiza o olhar, chama `move()`, escolhe a animação e verifica ações de combate.
+
+`move()` transforma a entrada em direção, escolhe velocidade de caminhada ou corrida e chama `move_and_slide()`. Os padrões locais são 3 unidades por segundo para movimento e 5 para corrida. A condição de corrida é atualizada no chão e preservada no ar até uma nova atualização no solo.
+
+A posição calculada percorre o caminho de [Um movimento atravessa a rede](./movement-flow.mdx). O servidor usa esse estado recebido para posicionar sua representação.
+
+## Salto duplo e plataformas
+
+O salto usa uma contagem de acionamentos. Um trecho de `PlayerLocal` mostra a decisão:
+
+```gdscript
+func can_jump() -> bool:
+    return jumps_used < max_jumps
+
+func jump() -> void:
+    velocity.y = jump_velocity
+    jumps_used += 1
+```
+
+Pousar restaura a contagem. `apply_jump_pad_impulse()` aplica velocidade vertical, pode acrescentar uma direção horizontal e chama `reset_jumps()`. Por isso uma plataforma também devolve a possibilidade de ajustar o movimento no ar.
+
+## Nascimento, morte e retorno
+
+| Etapa | Comportamento |
+| --- | --- |
+| Preparação | A sala coordena carregamento e escolha de arma. |
+| Nascimento | O servidor prepara 100 de vida, duas granadas e munição da arma selecionada. |
+| Partida | Dano e vida são mantidos no servidor; o cliente apresenta as atualizações. |
+| Morte | A sala comunica o evento e atualiza a regra de pontuação. |
+| Espera | Após 5 segundos, a escolha de arma é reaberta se a partida continuar. |
+| Retorno | A escolha solicita o nascimento; a sala seleciona uma transformação do time. |
+
+A escolha de nascimento considera distâncias de jogadores. O mapa precisa oferecer as âncoras esperadas pela predefinição; veja [Mapas](./maps.mdx).
+
+## Verifique em dois clientes
+
+1. Faça um salto, outro no ar e tente um terceiro antes de pousar. Observe a restauração ao tocar o chão.
+2. Use uma plataforma e confira se os saltos voltam a ficar disponíveis.
+3. Mova um cliente e acompanhe o personagem remoto no outro.
+4. Provoque uma morte durante a partida. Confira a espera, a seleção de arma e a nova reserva de munição.
+
+A verificação confirma o ciclo observado. A validação de movimentação contra clientes modificados permanece entre as [limitações de autoridade](./limitations.mdx).
+
+Continue em [Armas, combate e inventário](./combat.mdx).
+
+<Source paths={['initial_project/Client/player/local/player_local.gd', 'initial_project/Client/platforms/jump_pad.gd', 'initial_project/Server/player/player_server_real.gd', 'initial_project/Server/server/lobby.gd']} />

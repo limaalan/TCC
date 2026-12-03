@@ -1,0 +1,62 @@
+---
+title: Armas, combate e inventário
+---
+
+import {WeaponStats, Source} from '@site/src/components/Media';
+
+# Armas, combate e inventário
+
+Um disparo precisa de dados de arma, resposta visual e resultado de combate. Essas partes permitem mudar a apresentação sem redefinir o dano, ou ajustar um atributo compartilhado sem trocar o modelo.
+
+## Três responsabilidades
+
+| Parte | Papel |
+| --- | --- |
+| `shared/weapons/` | Identificadores, definições e operações do inventário |
+| `Client/player/weapons/` | Cenas, ícones, sons e efeitos associados às armas |
+| `Server/server/lobby.gd` | Consumo confirmado de munição, consulta histórica e resultado dos tiros |
+
+Os recursos `WeaponDefinition` ficam em `shared/weapons/data/` e são carregados pelo catálogo. O cliente usa `WeaponRegistry` para associar esses IDs à apresentação.
+
+<WeaponStats showSources />
+
+## Do disparo à colisão
+
+O [percurso do disparo](./shot-flow.mdx) acompanha entrada, timestamp, servidor e consequências. No cálculo de colisão, cada traço executa um raycast de até **100 unidades**. A precisão da definição influencia a dispersão; na espingarda, um acionamento produz seis traços.
+
+O dano combina dano base, melhoria temporária, região atingida e redução pela distância. Essa redução começa em **10 unidades**, chega a **0,4 do dano em 20 unidades** e é limitada ao intervalo de 0,4 a 1. O caminho dos tiros ignora hitboxes do mesmo time.
+
+O histórico usado pelos raycasts é explicado em [Compensação de latência](./lag-compensation.mdx).
+
+## Inventário e confirmação de munição
+
+`WeaponAmmoInventory` mantém uma reserva por identificador de arma. Limita o saldo ao máximo e consome uma unidade por disparo, inclusive para os seis traços da espingarda. Ao nascer, zera as reservas e preenche apenas a da arma escolhida.
+
+O cliente antecipa o consumo para atualizar a resposta local. O servidor mantém o saldo confirmado, recusa o disparo sem munição e envia atualizações do inventário. O intervalo entre tiros é aplicado localmente; a ausência de validação equivalente no servidor é registrada em [Limitações](./limitations.mdx).
+
+## Granadas: outro caminho de combate
+
+A granada é um `RigidBody3D` criado no servidor. Recebe impulso, é simulado pela física e explode após o tempo de vida. Os padrões são:
+
+| Parâmetro | Valor |
+| --- | --- |
+| Tempo de vida | 2 s |
+| Impulso | 20 |
+| Dano máximo | 150 |
+| Raio | 4 unidades |
+| Exceção inicial de colisão com o lançador | 1 s |
+
+O cálculo da distância de dano considera um deslocamento vertical de 0,8 na posição do personagem. O identificador do lançador permanece disponível para atribuição mesmo após troca da instância do personagem.
+
+A explosão aplica dano de área aos jogadores sobrepostos, incluindo aliados e o lançador. Sua regra de equipe difere da usada pelos tiros. A posição da granada é apresentada nos clientes a partir dos estados recebidos.
+
+## Verifique em uma partida
+
+- Escolha uma arma e confira as reservas das outras ao nascer.
+- Dispare até esgotar o saldo; compare o HUD e o comportamento no outro cliente.
+- Colete munição com uma arma equipada e observe qual reserva aumenta.
+- Compare dano de tiro e explosão em uma situação controlada, considerando os filtros de equipe distintos.
+
+Para alterar dados com uma mudança pequena e reversível, siga o [exercício da pistola](./contributing.mdx). Para compreender reposição e efeitos, continue em [Coletáveis, melhorias e objetivos](./resources.mdx).
+
+<Source paths={['initial_project/shared/weapons/weapon_catalog.gd', 'initial_project/shared/weapons/weapon_ammo_inventory.gd', 'initial_project/Client/player/weapons/weapon_registry.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Server/player/grenade/grenade.gd']} />
