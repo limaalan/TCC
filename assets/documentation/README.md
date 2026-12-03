@@ -15,6 +15,7 @@ Materiais produzidos a partir dos recursos reais de Jump’n’Shoot, mantidos s
 | `icon-study/` | Render aprovado da cabeça, comparação de câmeras e tamanhos de avaliação; origem do ícone usado no site |
 | `animations/` | GIF do personagem em idle com câmera orbital, poster e metadados; versão WebP no portal |
 | `controls/` | Diagrama do controle em SVG e PNG, adaptado do desenho do autor no Google Slides; referência e procedência preservadas |
+| `interface/` | Capturas anotadas do HUD geral e KOTH sem a margem branca externa da exportação; PNGs sem redimensionamento |
 
 Os PNGs das pranchas e dos diagramas registram 300 dpi. Para o relatório, ajuste a largura de inserção; a quantidade de pixels determina o detalhe disponível. Os renders individuais mantêm transparência para composição em fundo claro ou escuro.
 

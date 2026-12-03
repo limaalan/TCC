@@ -4,8 +4,8 @@ Cópias selecionadas do próprio repositório, sem modificar os originais. Total
 
 | Destino em static/ | Origem na raiz do repositório |
 | --- | --- |
-| img/hud-geral-anotada.png | docs/report/figuras/tcc2/hud-geral-anotada.png |
-| img/hud-koth-anotada.png | docs/report/figuras/tcc2/hud-koth-anotada.png |
+| img/hud-geral-anotada.png | docs/report/figuras/tcc2/hud-geral-anotada.png; margem externa removida na cópia documental, ver assets/documentation/interface/ |
+| img/hud-koth-anotada.png | docs/report/figuras/tcc2/hud-koth-anotada.png; margem externa removida na cópia documental, ver assets/documentation/interface/ |
 | img/buffs-ativos-anotados.png | docs/report/figuras/tcc2/buffs-ativos-anotados.png |
 | img/mapa_vertical.png | docs/report/figuras/tcc2/mapa_vertical.png |
 | img/menu-principal.png | docs/report/figuras/tcc2/menu-principal.png |
