@@ -6,7 +6,7 @@ import {GameImage, Source} from '@site/src/components/Media';
 
 # Do menu à arena, passo a passo
 
-Depois de [abrir o servidor e dois clientes](./environment.mdx), acompanhe o que acontece ao usar Quickplay. O objetivo desta leitura é localizar as transições antes de estudar os detalhes das mensagens.
+Depois de [abrir o servidor e dois clientes](./environment.mdx), acompanhe o que acontece ao usar `Quickplay`. O objetivo desta leitura é localizar as transições antes de estudar os detalhes das mensagens.
 
 <GameImage src="/img/produced/match-flow.svg" alt="Cinco etapas: conectar, encontrar sala, carregar Highrise, escolher arma e jogar" caption="Fluxo normal de uma partida. As responsabilidades são detalhadas a seguir." />
 
@@ -46,7 +46,7 @@ A sala chama o modo de jogo: TDM acompanha mortes adversárias; KOTH acumula con
 
 | Ação no teste local | Ponto para inspecionar |
 | --- | --- |
-| Abra o primeiro cliente e use Quickplay | `Server/server/server.gd`: pedido de entrada |
+| Abra o primeiro cliente e use `Quickplay` | `Server/server/server.gd`: pedido de entrada |
 | Faça o mesmo no segundo, com o mesmo modo | `Server/server/lobby.gd`: bloqueio e carregamento |
 | Aguarde Highrise | `Client/server/lobby.gd`: `s_start_loading_map` e `map_ready` |
 | Escolha as armas nos dois clientes | `c_weapon_selected`, criação e início |

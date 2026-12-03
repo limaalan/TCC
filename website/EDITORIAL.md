@@ -6,6 +6,8 @@ O manual explica como baixar, abrir, conectar e jogar com o cliente. Hospedagem,
 
 O percurso técnico parte de conceitos e de uma partida local, acompanha os eventos de movimento e combate e só então aprofunda sistemas. Quem deseja apenas hospedar encontra uma entrada independente para os pacotes de servidor.
 
+Nomes de teclas e botões usam código inline com backticks: `Q`, `LB`, `B`, `Shift`, `Quickplay`. Destaque cada tecla separadamente, inclusive em tabelas; não substitua esse padrão por negrito. Em legendas JSX do MDX, use `<code>` para obter o mesmo destaque. Textos alternativos de imagens permanecem em texto simples, sem marcação.
+
 ## Mudanças
 
 - Manual: download somente do cliente, executáveis Windows/Linux explícitos, conexão com endereço/porta fornecidos pelo organizador; remoção de hospedagem, loopback, UDP, firewall, InputMap e linguagem interna.

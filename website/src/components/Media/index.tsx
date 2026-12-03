@@ -8,7 +8,7 @@ export function Source({paths}: {paths: string[]}) {
   return <aside className="source-note"><b>Confira na implementação</b><ul>{paths.map(path => <li key={path}><a href={sourceUrl(path)}>{path}</a></li>)}</ul></aside>;
 }
 
-export function GameImage({src, alt, caption}: {src: string; alt: string; caption: string}) {
+export function GameImage({src, alt, caption}: {src: string; alt: string; caption: React.ReactNode}) {
   const url = useBaseUrl(src);
   return <figure className="game-image"><a href={url} target="_blank" rel="noreferrer" aria-label={`Ampliar: ${alt}`}><img src={url} alt={alt} loading="lazy"/></a><figcaption>{caption} <span>Abra a imagem para ampliar.</span></figcaption></figure>;
 }
