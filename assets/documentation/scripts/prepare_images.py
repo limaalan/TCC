@@ -21,10 +21,10 @@ for model in catalog['models']:
     elif model['id'] in ['pistol', 'smg', 'shotgun']:
         group = 'weapons'
     elif model['id'] == 'grenade':
-        group = 'grenade'
+        group = 'weapons'
     elif model.get('kind') == 'map':
         group = 'map'
-        note = 'Recorte da estrutura estática: três pavimentos e pilares nas transformações da cena. Não inclui cenário de fundo, objetivos, coletáveis ou colisões.'
+        note = 'Recorte da estrutura estática, com materiais amarelo, azul e vermelho da autoria e pilares neutros. Não inclui cenário de fundo, objetivos, coletáveis ou colisões.'
     manifest.append({'id': model['id'], 'title': model['title'], 'group': group,
                      'alt': 'Renderização de ' + model['title'].lower() + ' a partir do modelo do jogo', 'note': note})
 (ROOT / 'website/src/data/models.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf8')

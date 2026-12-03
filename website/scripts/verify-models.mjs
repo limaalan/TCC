@@ -15,6 +15,22 @@ for (const model of manifest) {
   const gltf = JSON.parse(data.subarray(20, 20 + jsonLength).toString('utf8'));
   const external = [...(gltf.buffers ?? []), ...(gltf.images ?? [])].filter(item => item.uri && !item.uri.startsWith('data:'));
   const unwanted = (gltf.cameras?.length ?? 0) + (gltf.animations?.length ?? 0) + (gltf.skins?.length ?? 0) + external.length;
+  if (model.id === 'highrise-structure') {
+    // Authoring palette from highRise.blend: three distinct floors + neutral pillars.
+    const palette = [
+      [0.8000157, 0.6760520, 0.2054610],
+      [0.1886543, 0.1667755, 1.0],
+      [0.8619976, 0.1745500, 0.1237129],
+      [0.8, 0.8, 0.8],
+    ];
+    const used = new Set(gltf.meshes.flatMap(mesh => mesh.primitives.map(primitive => primitive.material)));
+    const colors = [...used].map(index => gltf.materials[index]?.pbrMetallicRoughness?.baseColorFactor ?? []);
+    for (const expected of palette) {
+      if (!colors.some(color => expected.every((value, index) => Math.abs(value - color[index]) < 0.0001))) {
+        throw new Error(`Highrise lost an authoring material: ${expected.join(', ')}`);
+      }
+    }
+  }
   if (report.issues.numErrors || unwanted) failures++;
   await readFile(resolve('static/img/produced', `${model.id}.webp`));
   console.log(`${file}: ${data.length} bytes; ${report.issues.numErrors} errors, ${report.issues.numWarnings} warnings; ${unwanted} unwanted resources`);

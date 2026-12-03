@@ -24,6 +24,8 @@ Os caminhos são relativos aos projetos Godot correspondentes. Cada lado tem seu
 
 Gire o modelo para observar a sobreposição dos andares e as aberturas entre eles. Esta exportação reúne os três pavimentos e os pilares nas transformações de `highRisePlayableArea.tscn`. É um recorte estrutural: não carrega objetos de partida, cenário de fundo, colisões nem scripts. O arquivo não substitui as cenas Godot descritas abaixo.
 
+Os pavimentos usam os materiais amarelo, azul e vermelho preservados em `source/highRise.blend`, com pilares neutros, para identificar as alturas como na referência de autoria. Essa escolha é específica da representação documental: os GLBs de execução atuais têm os dois pisos inferiores neutros. Nenhum material do jogo foi alterado.
+
 ## O que o servidor precisa
 
 O servidor depende da geometria de colisão, dos pontos de nascimento, dos coletáveis, das plataformas e dos objetivos. Recursos visuais não substituem esses elementos funcionais.

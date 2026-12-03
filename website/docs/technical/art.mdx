@@ -49,6 +49,8 @@ As expressões faciais usam texturas e um controlador de material. Reações tem
 
 As armas têm cenas e dados de apresentação próprios: recuo, efeito de boca de cano, ícone e som. Alterar o visual não exige alterar o dano compartilhado.
 
+<ModelExplorer group="weapons" />
+
 Menus, HUD e resultado ficam em `Client/ui/`. Grupos como `PlayerLocal`, `WeaponSelectionUI` e `MatchInfoUi` conectam telas e fluxo. Os nomes centralizados devem permanecer compatíveis com os consumidores.
 
 ## Observe os objetos de coleta
@@ -56,8 +58,6 @@ Menus, HUD e resultado ficam em `Client/ui/`. Grupos como `PlayerLocal`, `Weapon
 <ModelExplorer group="pickups" />
 
 As cenas wrapper aplicam materiais faciais compartilhados aos modelos importados. As cópias web incorporam essas texturas; preservam as malhas e UVs de origem. Os dados de efeito e respawn continuam sendo responsabilidade do jogo, não do modelo visual.
-
-<ModelExplorer group="grenade" />
 
 ## Da autoria para MDX e para o relatório
 

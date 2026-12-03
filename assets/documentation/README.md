@@ -28,12 +28,12 @@ Sugestão de fonte para avaliação do autor: “Elaboração própria a partir 
 
 ## Procedência e limites
 
-A base do catálogo é o commit indicado em `catalog.json`. Modelos são derivados dos `.glb` consumidos pelo cliente; os `.blend` de autoria não foram salvos nem alterados. Usar os recursos importados evita exportar versões históricas que podem divergir da cena atual. O processo foi realizado no Blender 5.0.1; o jogo continua fixado em Godot 4.5.1.
+A base do catálogo é o commit indicado em `catalog.json`. A geometria deriva dos `.glb` consumidos pelo cliente; os `.blend` de autoria não foram salvos nem alterados. Highrise também lê os materiais do `.blend` para recuperar as cores da referência do autor. Usar a geometria importada evita exportar versões históricas que podem divergir da cena atual. O processo foi realizado no Blender 5.0.1; o jogo continua fixado em Godot 4.5.1.
 
 - Personagens: corpo e anéis em pose estática de repouso, com materiais dos times. A correção dos eixos dos ossos importados é necessária para posicionar os anéis. O brilho dos anéis é aproximado pelo material de estúdio, sem reproduzir o pós-processamento Godot.
 - Armas e granada: geometria e materiais do modelo importado; orientação ajustada para apresentação.
 - Coletáveis: texturas de face incorporadas conforme os overrides das cenas wrapper, preservando os UVs existentes. A face sobre a estrela mantém a deformação da malha original.
-- Highrise: três pisos importados e pilares BoxMesh reconstruídos com dimensões e transformações da cena real. Não representa a arena completa: omite andaimes, fundo, props, plataformas, coletáveis, objetivos e colisões.
+- Highrise: três pisos importados e pilares BoxMesh reconstruídos com dimensões e transformações da cena real. A cópia documental recupera de `highRise.blend` os materiais `Material.002` (amarelo), `Material.003` (azul), `Material.004` (vermelho) e `Material` (pilares neutros). São três materiais de pavimento e um material neutro para a estrutura. Os GLBs usados atualmente no jogo têm os pisos inferiores neutros; a referência de autoria foi reaplicada somente à documentação, conforme solicitado. Não representa a arena completa: omite andaimes, fundo, props, plataformas, coletáveis, objetivos e colisões.
 - GLBs web: estáticos, sem rigs, animações, câmeras ou luzes; dimensão máxima normalizada em 2 unidades. Não usar para inferir escala do jogo. Texturas limitadas a 1024 px e incorporadas, sem compressão que exija decodificador externo.
 
 Modelos e texturas são recursos do projeto do autor. Esta produção não atribui uma nova licença global a eles; consulte as condições de origem e `THIRD_PARTY_NOTICES.md` antes de redistribuir. Os novos diagramas e scripts fazem parte desta contribuição documental. Não foram incorporados novos ícones de terceiros ou fontes tipográficas aos arquivos 3D. As pranchas e os PNGs usam a fonte Segoe UI instalada no Windows; o SVG referencia a fonte, sem embuti-la.
@@ -43,7 +43,7 @@ Modelos e texturas são recursos do projeto do autor. Esta produção não atrib
 Execute a partir da raiz do repositório, ajustando o caminho do Blender:
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 5.0/blender.exe' --background --factory-startup --disable-autoexec --python assets/documentation/scripts/export_blender.py
+& 'C:/Program Files/Blender Foundation/Blender 5.0/blender.exe' --background --factory-startup --disable-autoexec --python-exit-code 1 --python assets/documentation/scripts/export_blender.py
 python -m venv .venv-doc-assets
 .venv-doc-assets/Scripts/python.exe -m pip install -r assets/documentation/scripts/requirements.txt
 .venv-doc-assets/Scripts/python.exe assets/documentation/scripts/prepare_images.py

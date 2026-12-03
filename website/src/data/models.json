@@ -37,7 +37,7 @@
   {
     "id": "grenade",
     "title": "Granada",
-    "group": "grenade",
+    "group": "weapons",
     "alt": "Renderização de granada a partir do modelo do jogo",
     "note": "Materiais e texturas incorporados no arquivo."
   },
@@ -74,6 +74,6 @@
     "title": "Estrutura de Highrise",
     "group": "map",
     "alt": "Renderização de estrutura de highrise a partir do modelo do jogo",
-    "note": "Recorte da estrutura estática: três pavimentos e pilares nas transformações da cena. Não inclui cenário de fundo, objetivos, coletáveis ou colisões."
+    "note": "Recorte da estrutura estática, com materiais amarelo, azul e vermelho da autoria e pilares neutros. Não inclui cenário de fundo, objetivos, coletáveis ou colisões."
   }
 ]

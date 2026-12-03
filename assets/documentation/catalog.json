@@ -103,8 +103,16 @@
         "initial_project/Client/maps/highrise/source/first_floor.glb",
         "initial_project/Client/maps/highrise/source/second_floor.glb",
         "initial_project/Client/assets/meus_assets/pilar/pilar.tscn",
-        "initial_project/Client/maps/highrise/source/Material.005.tres"
-      ]
+        "initial_project/Client/maps/highrise/source/Material.005.tres",
+        "initial_project/Client/maps/highrise/source/highRise.blend"
+      ],
+      "materialLibrary": "initial_project/Client/maps/highrise/source/highRise.blend",
+      "floorMaterials": {
+        "BaseFloor": "Material.002",
+        "FirstFloor": "Material.003",
+        "SecondFloor": "Material.004"
+      },
+      "pillarMaterial": "Material"
     }
   ]
 }

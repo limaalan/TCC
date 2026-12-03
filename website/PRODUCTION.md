@@ -20,7 +20,7 @@ Trabalho e revisão nesta conversa. Apresentação segue React/MDX/Infima, mobil
 
 GLBs autocontidos, sem câmera/luz/colisores auxiliares; texturas e materiais incorporados; sem depender de CDN para decodificação. Renderizações identificadas como ilustrações, com câmera e iluminação próprias. Personagens montados a partir de corpo e anéis reais, com materiais dos times. Não presumir equivalência visual exata ao pós-processamento Godot. Mapa apresentado como estrutura estática, com o que foi incluído e omitido explicitado.
 
-Modelos carregam apenas por ação do visitante, com poster e alternativa em imagem. Os arquivos de maior resolução ficam fora do bundle do portal em `assets/documentation/`. Cada recurso possui origem e uso indicados no manifesto e README. A procedência do áudio e dos ícones existentes permanece preservada.
+Armas, granada e Highrise abrem diretamente em 3D, conforme ajuste solicitado após a primeira revisão. Os demais modelos carregam por ação do visitante, com poster e alternativa em imagem. Os arquivos de maior resolução ficam fora do bundle do portal em `assets/documentation/`. Cada recurso possui origem e uso indicados no manifesto e README. A procedência do áudio e dos ícones existentes permanece preservada.
 
 ## Entrega desta revisão
 
@@ -51,3 +51,13 @@ Revisão do diff nesta conversa: sem achado crítico pendente. Somente `website/
 As exportações são estáticas e a renderização não replica exatamente iluminação/pós-processamento da Godot. Highrise é um recorte, com omissões descritas junto ao modelo. A face da estrela preserva os UVs de origem. Dispositivos físicos, Safari e leitor de tela não foram testados; o fallback de falha de WebGL foi implementado, mas não foi provocado nesta conferência. Áudios e vídeo existentes não foram alterados ou reavaliados integralmente nesta revisão.
 
 A revisão editorial completa e a aprovação visual continuam com o autor. A sequência introduzida permite reorganizar os aprofundamentos a partir de um percurso concreto, sem apresentar o repositório como toolkit genérico. Materiais do relatório aguardam seleção e inserção pelo autor; nenhuma edição de LaTeX foi feita.
+
+## Ajuste posterior: abertura direta e materiais de Highrise
+
+Armas e Highrise iniciam em 3D, sem imagem inicial ou botão de ativação. A granada integra a mesma seleção de pistola, SMG e espingarda. Trocar o objeto abre o novo modelo automaticamente. Personagens e coletáveis mantêm a ativação sob demanda. O carregamento automático reserva a altura da visualização e oferece nova tentativa em caso de falha.
+
+Investigação dos materiais: os GLBs de execução têm pisos inferiores em concreto neutro; a biblioteca `highRise.blend` ainda preserva `Material.002` amarelo, `Material.003` azul e `Material.004` vermelho. Esses três materiais e o material neutro dos pilares foram aplicados à cópia documental, preservando geometria e transformações. Nenhuma cena, material ou modelo fonte do jogo foi salvo/alterado. GLB, PNG de relatório, WebP e metadados foram atualizados juntos.
+
+`verify:models` recebeu uma verificação de regressão das quatro cores de material efetivamente usadas pelas malhas. Ela falhou no GLB anterior pela ausência de amarelo e passou após a reexportação. Os 11 modelos continuam sem erros ou avisos no validador Khronos. Typecheck e build aprovados; 38 HTMLs e 1.331 referências internas verificadas. No navegador, pistola abriu sem clique, SMG/espingarda/granada abriram ao selecionar e Highrise abriu diretamente com os pavimentos coloridos; sem botões de ativação ou volta à imagem nesses visualizadores e sem erros no console.
+
+A prévia permanece em produção na porta 3100, iniciada pelo CLI `docusaurus serve --host 127.0.0.1 --port 3100 --no-open`. O equivalente npm é `npm run serve -- --host 127.0.0.1 --port 3100`. Por estar em segundo plano, não pertence a um terminal interativo do autor; para iniciá-la depois em primeiro plano, esse comando permite parar com Ctrl+C. Para editar com recarregamento automático, use `npm start` após encerrar a prévia existente. Sem push ou publicação deste ajuste.

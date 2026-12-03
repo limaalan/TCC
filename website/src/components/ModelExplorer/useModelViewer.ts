@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 
-export function useModelViewer() {
-  const [status, setStatus] = useState('poster');
+export function useModelViewer(automatic = false) {
+  const [status, setStatus] = useState(automatic ? 'loading' : 'poster');
   const element = useRef<HTMLElement>(null);
   const activate = useCallback(async () => {
     setStatus('loading');
@@ -19,6 +19,10 @@ export function useModelViewer() {
     model.addEventListener('error', failed);
     return () => model.removeEventListener('error', failed);
   }, []);
+  const startAutomatically = useCallback(() => {
+    if (automatic) void activate();
+  }, [automatic, activate]);
+  useEffect(startAutomatically, [startAutomatically]);
   useEffect(observe, [status, observe]);
   return {status, element, activate, close: () => setStatus('poster')};
 }

@@ -98,7 +98,7 @@ import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
 ## Modelos 3D e materiais de relatório
 
-`ModelExplorer` aceita os grupos `characters`, `weapons`, `pickups`, `grenade` e `map`, definidos em `src/data/models.json`. Mostra uma imagem antes de importar `@google/model-viewer` e carregar um GLB. Apenas um objeto fica ativo por visualizador, sem rotação automática. `Voltar à imagem` remove o visualizador. Use `audience="player"` no manual para uma legenda simples, sem detalhes de exportação ou download técnico. A biblioteca e os modelos são servidos localmente; não há CDN ou backend de modelos.
+`ModelExplorer` aceita os grupos `characters`, `weapons`, `pickups` e `map`, definidos em `src/data/models.json`. Armas e mapa abrem diretamente em 3D, sem etapa de imagem ou botão de ativação. `weapons` inclui pistola, SMG, espingarda e granada; trocar a seleção também abre o objeto diretamente. Nos outros grupos, a imagem precede o carregamento sob demanda e `Voltar à imagem` remove o visualizador. Apenas um objeto fica ativo por visualizador, sem rotação automática. Use `audience="player"` no manual para uma legenda simples, sem detalhes de exportação ou download técnico. A biblioteca e os modelos são servidos localmente; não há CDN ou backend de modelos.
 
 Para adicionar um recurso, prepare o GLB autocontido e o poster WebP; registre-os no manifesto e na procedência. Os scripts e o processo completo estão em `../assets/documentation/README.md`. Não é necessário instalar Blender/Python para executar ou compilar o site. `npm run verify:models` usa o validador Khronos e confere a ausência de arquivos externos, rigs, câmeras e animações. `WeaponStats` recebe `showSources` na documentação técnica; o padrão omite links de código no manual.
 

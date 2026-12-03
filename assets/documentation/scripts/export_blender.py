@@ -158,7 +158,14 @@ def build_map(entry):
     transforms = {'': Matrix.Identity(4)}
     frozen = []
     floors = {'BaseFloor': entry['sources'][1], 'FirstFloor': entry['sources'][2], 'SecondFloor': entry['sources'][3]}
-    pillar_material = solid_material('Pilares originais', godot_color(entry['sources'][5]))
+    # Current runtime GLBs have neutral lower floors. For the documentation,
+    # restore the author's colored floor materials from the Blender source.
+    palette = entry['floorMaterials']
+    material_names = list(palette.values()) + [entry['pillarMaterial']]
+    with bpy.data.libraries.load(str(REPO / entry['materialLibrary']), link=False) as (_, library):
+        library.materials = material_names.copy()
+    materials = dict(zip(material_names, library.materials))
+    pillar_material = materials[entry['pillarMaterial']]
     for header, body in blocks:
         name = re.search(r'name="([^"]+)"', header)[1]
         parent = re.search(r'parent="([^"]+)"', header)
@@ -169,7 +176,11 @@ def build_map(entry):
         transform = transforms.get(parent_path, Matrix.Identity(4)) @ godot_matrix(body)
         transforms[full] = transform
         if name in floors and 'instance=' in header:
-            frozen.extend(freeze_meshes(import_glb(floors[name]), transform))
+            meshes = import_glb(floors[name])
+            for mesh in meshes:
+                for index in range(len(mesh.data.materials)):
+                    mesh.data.materials[index] = materials[palette[name]]
+            frozen.extend(freeze_meshes(meshes, transform))
         if 'instance=ExtResource("3_he8tb")' in header:
             # Same BoxMesh dimensions/offset as pilar.tscn, not replacement art.
             bpy.ops.mesh.primitive_cube_add(size=1)

@@ -35,7 +35,7 @@ Vídeo: `https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY`, indica
 | `static/models/character-{blue,red}.glb` | Corpo e anéis de `Client/assets/meus_assets/char/import/`, montagem conforme wrapper e cores dos materiais dos times |
 | `static/models/{pistol,smg,shotgun,grenade}.glb` | Modelos importados das armas em `Client/assets/meus_assets/weapons/` |
 | `static/models/pickup-*.glb` | Modelos de `Client/assets/meus_assets/{health,ammo,damage,fire_rate}_pickup/`, com overrides faciais das cenas correspondentes |
-| `static/models/highrise-structure.glb` | Três pisos e pilares da estrutura real, posicionados conforme `highRisePlayableArea.tscn`; recorte, não mapa completo |
+| `static/models/highrise-structure.glb` | Três pisos e pilares posicionados conforme `highRisePlayableArea.tscn`; materiais amarelo, azul, vermelho e neutro recuperados de `highRise.blend` para a representação documental; recorte, não mapa completo |
 | `static/img/produced/*.webp` | Renders e pranchas preparados no Blender/Pillow, otimizados para web; originais PNG fora do portal |
 | `static/img/produced/{match,shot}-flow.svg` | Diagramas produzidos para esta documentação, baseados nos fluxos reais de cliente/servidor; SVG e PNG para relatório na pasta separada |
 
