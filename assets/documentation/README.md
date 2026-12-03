@@ -12,6 +12,7 @@ Materiais produzidos a partir dos recursos reais de Jump’n’Shoot, mantidos s
 | `metadata/` | Um JSON por modelo: fontes, SHA-256, versão do Blender, quantidade de vértices/triângulos e tamanho da exportação |
 | `catalog.json` | Seleção dos recursos e transformações de apresentação |
 | `scripts/` | Processo reproduzível de exportação, renderização e preparação das imagens |
+| `icon-study/` | Render aprovado da cabeça, comparação de câmeras e tamanhos de avaliação; origem do ícone usado no site |
 
 Os PNGs das pranchas e dos diagramas registram 300 dpi. Para o relatório, ajuste a largura de inserção; a quantidade de pixels determina o detalhe disponível. Os renders individuais mantêm transparência para composição em fundo claro ou escuro.
 

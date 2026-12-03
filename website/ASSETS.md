@@ -22,7 +22,9 @@ Capturas e arte são materiais do projeto de Alan Lima Marques. Áudio: geraçã
 
 Capturas mostram interface e ícones do jogo. Os desenhos Game-icons.net estão sob CC BY 3.0, com autores e ligações individuais no aviso canônico: Lorc, Delapouite, Skoll, sbed e John Colburn. Os PNGs de ícones não foram copiados separadamente pelo portal. A página de créditos mantém atribuições e link da licença.
 
-`static/img/mark.svg` foi criado nesta implementação para navegação: símbolo de mira e anel nas cores dos materiais atuais. Não é a marca oficial da UTFPR. Nenhuma marca institucional foi copiada.
+`static/img/jumpnshoot-icon.png` é o ícone aprovado para a navegação: renderização da cabeça real do personagem no Blender, com o material azul e a expressão normal do jogo. `jumpnshoot-favicon.ico` contém tamanhos de 16, 24, 32, 48, 64, 128 e 256 px. O preparo remove somente margens transparentes e preserva uma borda de segurança para leitura em tamanhos pequenos. Render de origem, comparações, hashes das fontes e scripts estão em `../assets/documentation/icon-study/` e `../assets/documentation/scripts/`. São recursos derivados dos modelos do próprio projeto, sem nova licença global atribuída.
+
+`static/img/mark.svg` é o símbolo vetorial provisório anterior (mira e anel), preservado como histórico e substituído na navegação e no favicon. Nenhuma marca institucional foi copiada.
 
 Vídeo: `https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY`, indicado no README da main. A reprodução incorporada usa youtube-nocookie.com e depende de disponibilidade externa; o link direto permanece visível antes do carregamento.
 

@@ -9,7 +9,7 @@ const config: Config = {
   baseUrl: '/TCC/',
   organizationName: 'limaalan',
   projectName: 'TCC',
-  favicon: 'img/mark.svg',
+  favicon: 'img/jumpnshoot-favicon.ico',
   onBrokenLinks: 'throw',
   markdown: {mermaid: true, hooks: {onBrokenMarkdownLinks: 'throw'}},
   i18n: {defaultLocale: 'pt-BR', locales: ['pt-BR']},
@@ -24,7 +24,7 @@ const config: Config = {
     image: 'img/hud-geral-anotada.png',
     colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
     navbar: {
-      title: 'Jump’n’Shoot', logo: {alt: '', src: 'img/mark.svg'},
+      title: 'Jump’n’Shoot', logo: {alt: '', src: 'img/jumpnshoot-icon.png'},
       items: [
         {type: 'docSidebar', sidebarId: 'manual', label: 'Manual do jogador', position: 'left'},
         {type: 'docSidebar', sidebarId: 'technical', label: 'Documentação técnica', position: 'left'},
