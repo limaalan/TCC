@@ -78,9 +78,13 @@
       "title": "Melhoria de dano",
       "rotateX": 90,
       "faceOverride": "yellow",
+      "materialOverrides": {
+        "inner": "assets/documentation/materials/pickup-damage-inner.tres"
+      },
       "sources": [
         "initial_project/Client/assets/meus_assets/damage_pickup/import/damage_pickup.glb",
-        "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png"
+        "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png",
+        "assets/documentation/materials/pickup-damage-inner.tres"
       ]
     },
     {

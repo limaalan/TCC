@@ -37,6 +37,7 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 - `src/components/Media/`: fichas de armas, imagens, galeria, áudio, vídeo e referências.
 - `src/components/NetworkDemos/`: interface das demonstrações.
 - `src/components/CharacterPreview/`: apresentação compacta de um personagem em idle e câmera orbital, com pausa e imagem para movimento reduzido.
+- `src/components/PickupGallery/`: cinco imagens individuais transparentes de coletáveis, em cartões que acompanham os temas claro/escuro e permitem ampliação.
 - `src/components/ModelExplorer/`: visualizador 3D sob demanda, com imagem inicial e download.
 - `src/core/`: cálculo testado, formatação e relógio da demonstração.
 - `src/css/custom.css`: tokens de tema, layout mobile first e estilos Infima.
@@ -100,6 +101,8 @@ import {CharacterPreview} from '@site/src/components/CharacterPreview';
 `VideoPlayer` incorpora diretamente o vídeo real indicado no README, com miniatura e controles do YouTube, sem reprodução automática; oferece também link externo. Áudios não iniciam automaticamente. As demonstrações funcionam sem servidor do jogo. Interpolação tem Iniciar/Pausar/Reiniciar, amostras discretas, latência de ida, frequência e buffer; sem par válido, oculta o marcador e explica o estado. Compensação fixa o disparo em 10 s, permite variar ida e buffer e compara posição corrente e histórico discreto. Suas simplificações são explicitadas na interface.
 
 ## Modelos 3D e materiais de relatório
+
+Para apresentar os coletáveis sem a prancha de fundo claro, importe `PickupGallery` de `@site/src/components/PickupGallery` e use `<PickupGallery />` no MDX. Ele reutiliza os cinco renders individuais em `static/img/produced/`; nomes, texto alternativo e ordem ficam no componente. As regras e efeitos continuam na página do manual.
 
 `ModelExplorer` aceita os grupos `characters`, `weapons`, `pickups` e `map`, definidos em `src/data/models.json`. Armas e mapa abrem diretamente em 3D, sem etapa de imagem ou botão de ativação. `weapons` inclui pistola, SMG, espingarda e granada; trocar a seleção também abre o objeto diretamente. Nos outros grupos, a imagem precede o carregamento sob demanda e `Voltar à imagem` remove o visualizador. Apenas um objeto fica ativo por visualizador, sem rotação automática. Use `audience="player"` no manual para uma legenda simples, sem detalhes de exportação ou download técnico. A biblioteca e os modelos são servidos localmente; não há CDN ou backend de modelos.
 

@@ -68,6 +68,14 @@ O render ortográfico da cabeça do personagem foi aprovado e aplicado à navega
 
 PNG, transparência e tamanhos do ICO verificados. Typecheck, build e 1.526 referências internas aprovados; o HTML aponta aos dois novos arquivos sob `/TCC/`. Navegação conferida no navegador nos temas claro e escuro, com o PNG carregado a partir do recurso local. Créditos e procedência atualizados. O SVG provisório permanece como histórico. A configuração do executável do jogo não foi alterada. Publicação desta alteração autorizada pelo autor por push em `doc-site`.
 
+## Coletáveis individuais e material da melhoria de dano
+
+A página `manual/resources` usa `PickupGallery` com cinco imagens WebP transparentes, nomes e links de ampliação. Os cartões usam tokens do tema; em telas pequenas aparecem em duas colunas e no desktop em três. A prancha anterior continua entre os materiais para o relatório, mas não é mais exibida nessa página.
+
+Investigação do centro branco: o material `inner` existe no GLB e no `.blend` atuais com cor neutra. O material laranja extraído anteriormente foi removido em `aca49e3`; sua versão do commit `fa4038f` foi preservada em `assets/documentation/materials/`. O exportador reaplica essa cor apenas na cópia documental, mantendo geometria, UVs, face amarela e material externo atuais. Render, WebP, prancha, GLB e hashes foram atualizados juntos. A deformação da textura da face na geometria original permanece.
+
+O teste de regressão de material em `verify:models` falhou no GLB anterior e passou após a nova exportação; os 11 modelos tiveram zero erros e avisos Khronos. Transparência e dimensões dos cinco WebPs e hashes das fontes foram conferidos. A nova galeria foi aberta em temas claro/escuro e em 390 × 844, sem overflow horizontal. Não houve mudança nas fontes do jogo, relatório ou workflows.
+
 ## Apresentação compacta do personagem
 
 A visão geral do manual substitui a prancha dos dois times por um único personagem azul em largura máxima de 12rem (204 px no tema atual). O Blender reproduz as ações originais `Idle` e `idle` do corpo e dos anéis enquanto a câmera ortográfica completa uma volta de 360°. São três ciclos de idle em seis segundos, amostrados em 75 quadros. O WebP transparente do portal tem 336.120 bytes; o GIF com fundo neutro e o poster PNG ficam separados em `assets/documentation/animations/` para reutilização.

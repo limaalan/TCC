@@ -279,6 +279,15 @@ def produce(entry, size, samples):
         imported = import_glb(entry['sources'][0])
         if entry.get('faceOverride'):
             apply_face_override(imported, entry['faceOverride'])
+        for name, source in entry.get('materialOverrides', {}).items():
+            color = godot_color(source)
+            matches = {material for obj in imported for material in obj.data.materials
+                       if material and material.name == name}
+            if not matches:
+                raise ValueError(f'Material override target not found: {name}')
+            for material in matches:
+                material.diffuse_color = color
+                principled(material).inputs['Base Color'].default_value = color
         rotate_x = Matrix.Rotation(math.radians(entry.get('rotateX', 0)), 4, 'X')
         rotate_z = Matrix.Rotation(math.radians(entry.get('rotateZ', 0)), 4, 'Z')
         meshes = freeze_meshes(imported, rotate_z @ rotate_x)

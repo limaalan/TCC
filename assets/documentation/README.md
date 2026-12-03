@@ -16,6 +16,7 @@ Materiais produzidos a partir dos recursos reais de Jump’n’Shoot, mantidos s
 | `animations/` | GIF do personagem em idle com câmera orbital, poster e metadados; versão WebP no portal |
 | `controls/` | Diagrama do controle em SVG e PNG, adaptado do desenho do autor no Google Slides; referência e procedência preservadas |
 | `interface/` | Capturas anotadas do HUD geral e KOTH sem a margem branca externa da exportação; PNGs sem redimensionamento |
+| `materials/` | Material laranja interno da melhoria de dano recuperado do histórico de autoria, aplicado somente à cópia documental |
 
 Os PNGs das pranchas e dos diagramas registram 300 dpi. Para o relatório, ajuste a largura de inserção; a quantidade de pixels determina o detalhe disponível. Os renders individuais mantêm transparência para composição em fundo claro ou escuro.
 
@@ -36,7 +37,7 @@ A base do catálogo é o commit indicado em `catalog.json`. A geometria deriva d
 
 - Personagens: corpo e anéis em pose estática de repouso, com materiais dos times. A correção dos eixos dos ossos importados é necessária para posicionar os anéis. O brilho dos anéis é aproximado pelo material de estúdio, sem reproduzir o pós-processamento Godot.
 - Armas e granada: geometria e materiais do modelo importado; orientação ajustada para apresentação.
-- Coletáveis: texturas de face incorporadas conforme os overrides das cenas wrapper, preservando os UVs existentes. A face sobre a estrela mantém a deformação da malha original.
+- Coletáveis: texturas de face incorporadas conforme os overrides das cenas wrapper, preservando os UVs existentes. A face sobre a estrela mantém a deformação da malha original. A melhoria de dano recupera o material laranja `inner` do histórico `fa4038f`; o GLB e o `.blend` atuais têm essa faixa neutra. A procedência da cor restaurada apenas na cópia documental está em `materials/README.md`.
 - Highrise: três pisos importados e pilares BoxMesh reconstruídos com dimensões e transformações da cena real. A cópia documental recupera de `highRise.blend` os materiais `Material.002` (amarelo), `Material.003` (azul), `Material.004` (vermelho) e `Material` (pilares neutros). São três materiais de pavimento e um material neutro para a estrutura. Os GLBs usados atualmente no jogo têm os pisos inferiores neutros; a referência de autoria foi reaplicada somente à documentação, conforme solicitado. Não representa a arena completa: omite andaimes, fundo, props, plataformas, coletáveis, objetivos e colisões.
 - GLBs web: estáticos, sem rigs, animações, câmeras ou luzes; dimensão máxima normalizada em 2 unidades. Não usar para inferir escala do jogo. Texturas limitadas a 1024 px e incorporadas, sem compressão que exija decodificador externo.
 

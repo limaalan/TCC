@@ -15,6 +15,16 @@ for (const model of manifest) {
   const gltf = JSON.parse(data.subarray(20, 20 + jsonLength).toString('utf8'));
   const external = [...(gltf.buffers ?? []), ...(gltf.images ?? [])].filter(item => item.uri && !item.uri.startsWith('data:'));
   const unwanted = (gltf.cameras?.length ?? 0) + (gltf.animations?.length ?? 0) + (gltf.skins?.length ?? 0) + external.length;
+  if (model.id === 'pickup-damage') {
+    // Author's orange inner material, preserved before cleanup in fa4038f.
+    const expected = [0.9764706, 0.5176471, 0.1764706];
+    const used = new Set(gltf.meshes.flatMap(mesh => mesh.primitives.map(primitive => primitive.material)));
+    const inner = [...used].map(index => gltf.materials[index]).find(material => material.name === 'inner');
+    const color = inner?.pbrMetallicRoughness?.baseColorFactor ?? [];
+    if (!expected.every((value, index) => Math.abs(value - (color[index] ?? -1)) < 0.0001)) {
+      throw new Error('Damage pickup lost its authoring orange inner material.');
+    }
+  }
   if (model.id === 'highrise-structure') {
     // Authoring palette from highRise.blend: three distinct floors + neutral pillars.
     const palette = [

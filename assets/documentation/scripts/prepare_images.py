@@ -22,6 +22,8 @@ for model in catalog['models']:
         group = 'weapons'
     elif model['id'] == 'grenade':
         group = 'weapons'
+    elif model['id'] == 'pickup-damage':
+        note = 'Material laranja interno recuperado do histórico de autoria para a cópia documental; geometria e demais materiais atuais preservados.'
     elif model.get('kind') == 'map':
         group = 'map'
         note = 'Recorte da estrutura estática, com materiais amarelo, azul e vermelho da autoria e pilares neutros. Não inclui cenário de fundo, objetivos, coletáveis ou colisões.'
