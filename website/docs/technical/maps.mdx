@@ -1,11 +1,11 @@
 ---
-title: Mapas e representação da arena
+title: Mapas no cliente e no servidor
 ---
 
 import {GameImage, Source} from '@site/src/components/Media';
 import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
-# Um mapa visual e um mapa de servidor
+# Mapas no cliente e no servidor
 
 Highrise usa cenas distintas:
 
@@ -18,7 +18,7 @@ Os caminhos são relativos aos projetos Godot correspondentes. Cada lado tem seu
 
 <GameImage src="/img/mapa_vertical.png" alt="Pavimentos e estrutura vertical de Highrise" caption="Organização espacial da arena Highrise." />
 
-## Observe os pavimentos
+## Estrutura de Highrise
 
 <ModelExplorer group="map" />
 
@@ -26,7 +26,7 @@ Gire o modelo para observar a sobreposição dos andares e as aberturas entre el
 
 Os pavimentos usam os materiais amarelo, azul e vermelho preservados em `source/highRise.blend`, com pilares neutros, para identificar as alturas como na referência de autoria. Essa escolha é específica da representação documental: os GLBs de execução atuais têm os dois pisos inferiores neutros. Nenhum material do jogo foi alterado.
 
-## O que o servidor precisa
+## Elementos da cena do servidor
 
 O servidor depende da geometria de colisão, dos pontos de nascimento, dos coletáveis, das plataformas e dos objetivos. Recursos visuais não substituem esses elementos funcionais.
 
@@ -44,7 +44,7 @@ Após alterar geometria e fechar cenas que possam regravar o arquivo, execute da
 
 Reabra a cena do servidor e confira colisões, nascimentos, plataformas, coletáveis e a zona KOTH. Teste nos dois modos. Consulte o [guia de manutenção](./reference/maintenance.md) antes de alterar o processo.
 
-## Expandir a estrutura
+## Adição de mapas
 
 Um novo mapa precisa de cenas próprias nos dois projetos, registros correspondentes e uma predefinição que o selecione. Identificadores de entidades devem ser estáveis e coincidir entre as representações quando usados em mensagens de rede.
 

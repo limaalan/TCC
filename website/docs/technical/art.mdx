@@ -7,15 +7,15 @@ import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
 # Arte, personagens e interface
 
-A identidade visual combina geometria low-poly, cores vivas e personagens flutuantes. Lovely Planet aparece entre as referências documentadas no trabalho acadêmico. Nesta página, acompanhe como a forma modelada vira um personagem com material, animação e resposta visual na partida.
+A identidade visual usa geometria low-poly, cores vivas e personagens flutuantes. Lovely Planet é uma das referências documentadas no trabalho acadêmico. Esta página descreve a modelagem, os materiais, as animações e a integração dos recursos visuais no cliente.
 
-## Da referência à forma
+## Referências e arte conceitual
 
 <GameImage src="/img/concept-map.png" alt="Estudo histórico com ilhas, torres e plataformas" caption="Exploração visual preservada no projeto; não representa o Highrise atual." />
 
 O estudo registra uma exploração de volumes e circulação por plataformas. Highrise adota uma arena urbana em construção. A geometria dos pavimentos é apresentada em [Mapas](./maps.mdx), junto dos elementos necessários à simulação.
 
-## Um personagem, do Blender à cena
+## Modelagem e integração dos personagens
 
 | Etapa | Resultado no projeto |
 | --- | --- |
@@ -38,9 +38,9 @@ Os materiais dos times usam aproximadamente **#86AFFF** e **#F06763**. As cores 
 
 ### Animação e orientação
 
-O jogador local escolhe a animação conforme seu estado de movimento. Orientação do corpo, inclinação da cabeça e animação seguem nos estados enviados; os demais clientes usam essas informações na apresentação remota. Veja o percurso em [Um movimento atravessa a rede](./movement-flow.mdx).
+O jogador local escolhe a animação conforme seu estado de movimento. Orientação do corpo, inclinação da cabeça e animação são enviadas nos estados do jogador; os demais clientes usam essas informações na apresentação remota. O envio e a recepção desses dados são descritos em [Replicação das ações dos jogadores](./movement-flow.mdx).
 
-### Expressões como resposta
+### Controle das expressões faciais
 
 `FaceController` troca texturas para comunicar a condição do personagem. A expressão base considera a vida, com limiar de vida baixa em **40%**. Dano e cura também acionam reações temporárias antes de resolver novamente a expressão base.
 
@@ -52,13 +52,13 @@ O jogador local escolhe a animação conforme seu estado de movimento. Orientaç
 {src: '/img/face-angry.png', alt: 'Expressão de raiva', caption: 'Variação usada nas reações do controlador.'}
 ]} />
 
-## Armas: apresentação separada da regra
+## Modelos e apresentação das armas
 
 O modelo comunica a identidade da arma. Cena, recuo, efeito de boca de cano, ícone e som compõem sua apresentação no cliente. Os dados de dano e munição pertencem às definições compartilhadas, estudadas em [Combate e inventário](./combat.mdx).
 
 <ModelExplorer group="weapons" />
 
-## Coletáveis: forma e identificação
+## Modelos dos coletáveis
 
 As caixas, a estrela e o raio ajudam a reconhecer diferentes recursos. Cenas wrapper aplicam materiais faciais aos modelos. O efeito e a disponibilidade são decididos pelo sistema de [Coletáveis e melhorias](./resources.mdx).
 
@@ -70,7 +70,7 @@ Menu, seleção de arma, HUD e resultado são cenas em `Client/ui/`. A interface
 
 <GameImage src="/img/hud-geral-anotada.png" alt="HUD do jogo com identificação de vida, placar, tempo, granadas e munição" caption="Os indicadores reúnem a situação do jogador e o andamento da partida." />
 
-## Observar e modificar
+## Alteração de recursos visuais
 
 Ao trocar um recurso, confira primeiro sua cena wrapper e os materiais aplicados. Depois teste animações, expressões e comportamento em partida. O [guia de manutenção](./reference/maintenance.md) documenta a organização dos recursos.
 

@@ -6,7 +6,7 @@ import {Source} from '@site/src/components/Media';
 
 # Jogador e ciclo de vida
 
-Em uma partida local, o personagem que você controla responde à entrada; na outra janela, sua representação é atualizada pela rede. Ao morrer, ele deixa a disputa e só retorna após nova preparação. Esta página liga esses comportamentos às responsabilidades do cliente e do servidor.
+O cliente calcula a movimentação do jogador local e atualiza os jogadores remotos com os estados recebidos pela rede. O servidor gerencia vida, morte e retorno à partida. Esta página descreve a movimentação e o ciclo de vida do jogador.
 
 ## Movimentação local
 
@@ -14,7 +14,7 @@ Em uma partida local, o personagem que você controla responde à entrada; na ou
 
 `move()` transforma a entrada em direção, escolhe velocidade de caminhada ou corrida e chama `move_and_slide()`. Os padrões locais são 3 unidades por segundo para movimento e 5 para corrida. A condição de corrida é atualizada no chão e preservada no ar até uma nova atualização no solo.
 
-A posição calculada percorre o caminho de [Um movimento atravessa a rede](./movement-flow.mdx). O servidor usa esse estado recebido para posicionar sua representação.
+A posição calculada é enviada ao servidor e distribuída aos demais clientes, conforme descrito em [Replicação das ações dos jogadores](./movement-flow.mdx). O servidor usa esse estado recebido para posicionar sua representação.
 
 ## Salto duplo e plataformas
 

@@ -1,14 +1,14 @@
 ---
-title: Conceitos para acompanhar o projeto
+title: Conceitos de Godot e redes
 ---
 
-# Conceitos para acompanhar o projeto
+# Conceitos de Godot e redes
 
-Pense em duas pessoas jogando Highrise. Cada uma abre uma janela do **cliente**, enquanto um terceiro processo, o **servidor dedicado**, mantém a sala e decide resultados de combate. O servidor pode estar na mesma máquina no teste local ou em outra máquina acessível pela rede.
+Uma partida com dois jogadores executa dois processos de **cliente** e um de **servidor dedicado**. Cada cliente recebe a entrada de um jogador e apresenta a partida. O servidor gerencia a sala e calcula os resultados de combate. Ele pode executar na mesma máquina dos clientes durante um teste local ou em outra máquina acessível pela rede.
 
-Os exemplos seguintes usam esse cenário para ligar os conceitos da Godot aos comportamentos observados na partida.
+Os conceitos abaixo são usados na organização dos projetos e na comunicação entre esses processos.
 
-## O mínimo de Godot
+## Conceitos de Godot
 
 | Conceito | Como aparece aqui |
 | --- | --- |
@@ -21,9 +21,9 @@ Os exemplos seguintes usam esse cenário para ligar os conceitos da Godot aos co
 | `user://` | Diretório de dados persistidos pelo aplicativo, como as preferências do cliente |
 | Grupo | Nome usado para encontrar nós e chamar métodos; alguns nomes fazem parte da integração entre jogo e interface |
 
-Não é preciso dominar todos esses mecanismos para começar. Na primeira execução, observe o menu e a arena; depois procure a cena e o script responsáveis por cada etapa.
+O fluxo de inicialização é descrito em [Ciclo de uma partida](./match-flow.mdx), com as cenas e os scripts responsáveis por cada etapa.
 
-## O mínimo de rede
+## Conceitos de rede
 
 **Estado** descreve uma situação, como posição e orientação. **Evento** descreve algo que aconteceu, como escolher uma arma. Um **snapshot** reúne estados em um instante; não é uma imagem da tela.
 
@@ -31,14 +31,14 @@ Uma **RPC** chama uma função em outro participante pela rede. O pedido demora 
 
 **Autoridade** indica quem decide um resultado. Aqui essa responsabilidade varia: o cliente calcula o próprio deslocamento; o servidor controla munição, dano e pontuação. Receber uma posição no servidor não comprova que ela foi produzida por um cliente sem modificações.
 
-## Três perguntas para cada sistema
+## Entrada, autoridade e replicação
 
-1. **Onde começa?** Uma entrada do jogador, uma colisão ou o relógio da partida?
-2. **Quem decide?** O cliente apresenta uma previsão ou o servidor confirma o resultado?
-3. **Como os outros ficam sabendo?** Por um evento ou pelo próximo snapshot?
+1. **Origem da atualização:** entrada do jogador, colisão ou relógio da partida.
+2. **Autoridade:** processo responsável por calcular e confirmar a alteração.
+3. **Replicação:** mensagem de evento ou snapshot usado para comunicar a alteração aos demais participantes.
 
-Use essas perguntas ao ler o fluxo da partida, o movimento e o disparo. Elas conectam os arquivos às decisões que o jogador percebe.
+As páginas de partida, movimentação e disparos descrevem esses três aspectos e indicam suas implementações.
 
 ## Próximo passo
 
-[Prepare o ambiente e abra uma partida local](./environment.mdx). Depois acompanhe [do menu à arena](./match-flow.mdx), com os caminhos reais de cliente e servidor lado a lado.
+Consulte [Ambiente de desenvolvimento](./environment.mdx) para executar os projetos e [Ciclo de uma partida](./match-flow.mdx) para identificar as etapas de inicialização.

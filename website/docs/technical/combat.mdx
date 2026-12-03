@@ -6,9 +6,9 @@ import {WeaponStats, Source} from '@site/src/components/Media';
 
 # Armas, combate e inventário
 
-Um disparo precisa de dados de arma, resposta visual e resultado de combate. Essas partes permitem mudar a apresentação sem redefinir o dano, ou ajustar um atributo compartilhado sem trocar o modelo.
+As armas usam definições compartilhadas de atributos, recursos de apresentação no cliente e cálculos de combate no servidor. Esta página descreve essa divisão, o inventário de munição e a simulação das granadas.
 
-## Três responsabilidades
+## Dados, apresentação e lógica de combate
 
 | Parte | Papel |
 | --- | --- |
@@ -20,9 +20,9 @@ Os recursos `WeaponDefinition` ficam em `shared/weapons/data/` e são carregados
 
 <WeaponStats showSources />
 
-## Do disparo à colisão
+## Cálculo de colisões e dano
 
-O [percurso do disparo](./shot-flow.mdx) acompanha entrada, timestamp, servidor e consequências. No cálculo de colisão, cada traço executa um raycast de até **100 unidades**. A precisão da definição influencia a dispersão; na espingarda, um acionamento produz seis traços.
+O [processamento dos disparos](./shot-flow.mdx) inclui a entrada local, o envio do timestamp, as validações e a aplicação do dano. No cálculo de colisão, cada traço executa um raycast de até **100 unidades**. A precisão da definição influencia a dispersão; na espingarda, um acionamento produz seis traços.
 
 O dano combina dano base, melhoria temporária, região atingida e redução pela distância. Essa redução começa em **10 unidades**, chega a **0,4 do dano em 20 unidades** e é limitada ao intervalo de 0,4 a 1. O caminho dos tiros ignora hitboxes do mesmo time.
 
@@ -34,7 +34,7 @@ O histórico usado pelos raycasts é explicado em [Compensação de latência](.
 
 O cliente antecipa o consumo para atualizar a resposta local. O servidor mantém o saldo confirmado, recusa o disparo sem munição e envia atualizações do inventário. O intervalo entre tiros é aplicado localmente; a ausência de validação equivalente no servidor é registrada em [Limitações](./limitations.mdx).
 
-## Granadas: outro caminho de combate
+## Simulação e dano das granadas
 
 A granada é um `RigidBody3D` criado no servidor. Recebe impulso, é simulado pela física e explode após o tempo de vida. Os padrões são:
 

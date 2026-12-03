@@ -1,12 +1,12 @@
 ---
-title: Acompanhe uma partida
+title: Ciclo de uma partida
 ---
 
 import {GameImage, Source} from '@site/src/components/Media';
 
-# Do menu à arena, passo a passo
+# Ciclo de uma partida
 
-Depois de [abrir o servidor e dois clientes](./environment.mdx), acompanhe o que acontece ao usar `Quickplay`. O objetivo desta leitura é localizar as transições antes de estudar os detalhes das mensagens.
+Esta página descreve a conexão do cliente, a formação da sala, o carregamento do mapa, a seleção de arma e o início da partida. Os trechos podem ser verificados com [um servidor e dois clientes locais](./environment.mdx), acionando `Quickplay` em ambos.
 
 <GameImage src="/img/produced/match-flow.svg" alt="Cinco etapas: conectar, encontrar sala, carregar Highrise, escolher arma e jogar" caption="Fluxo normal de uma partida. As responsabilidades são detalhadas a seguir." />
 
@@ -32,17 +32,17 @@ O servidor inicia o carregamento e envia `s_start_loading_map`. No cliente, o `M
 
 O servidor também precisa de sua cena: colisões, nascimentos, coletáveis e objetivos. Uma janela mostra a arena; o processo dedicado mantém os elementos necessários às regras. Veja a separação em [Mapas](./maps.mdx).
 
-## 4. Escolher uma arma prepara o jogador
+## 4. Seleção de arma e criação do jogador
 
 A sala solicita a seleção e recebe `c_weapon_selected`. O servidor cria as representações dos jogadores e prepara o inventário da arma escolhida. O cliente recebe os dados de nascimento e distingue o jogador local dos remotos.
 
 Quando a preparação termina, `s_start_match` libera o personagem local e habilita o processamento da sala no cliente. Agora o movimento local gera estados e os snapshots recebidos passam a alimentar a apresentação remota.
 
-## 5. A partida atualiza regras até o resultado
+## 5. Atualização das regras e encerramento
 
 A sala chama o modo de jogo: TDM acompanha mortes adversárias; KOTH acumula controle exclusivo da zona. Meta, tempo ou condições de encerramento levam ao resultado. Uma morte durante a partida abre uma espera de cinco segundos antes de nova escolha de arma; não reinicia toda a sala.
 
-## Faça uma leitura acompanhada
+## Verificação em uma partida local
 
 | Ação no teste local | Ponto para inspecionar |
 | --- | --- |
@@ -50,7 +50,7 @@ A sala chama o modo de jogo: TDM acompanha mortes adversárias; KOTH acumula con
 | Faça o mesmo no segundo, com o mesmo modo | `Server/server/lobby.gd`: bloqueio e carregamento |
 | Aguarde Highrise | `Client/server/lobby.gd`: `s_start_loading_map` e `map_ready` |
 | Escolha as armas nos dois clientes | `c_weapon_selected`, criação e início |
-| Ande com um cliente e observe o outro | [Um movimento atravessa a rede](./movement-flow.mdx) |
+| Ande com um cliente e observe o outro | [Replicação das ações dos jogadores](./movement-flow.mdx) |
 
 Breakpoints que param um processo também interrompem seu trabalho de rede. Retome a execução para observar o fluxo completo; não interprete o tempo parado no depurador como medida de latência.
 

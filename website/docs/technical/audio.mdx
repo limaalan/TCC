@@ -12,7 +12,7 @@ Disparo, aterrissagem e coleta produzem respostas sonoras que ajudam a reconhece
 
 Os avisos do projeto registram que os áudios foram gerados pelo autor com **Stable Audio Open 1.0 executado localmente**. O repositório preserva os arquivos usados no jogo; os termos e a procedência estão em [Créditos e recursos](./credits.mdx).
 
-## Do arquivo ao evento
+## Integração dos recursos de áudio
 
 1. O arquivo de áudio é importado como recurso no cliente.
 2. `AudioLibrary` associa recursos às categorias de música, interface, armas, jogador, coletáveis e granadas.
@@ -22,14 +22,14 @@ Os avisos do projeto registram que os áudios foram gerados pelo autor com **Sta
 
 Por exemplo, a apresentação do disparo escolhe o efeito da arma; o ritmo da SMG vem da repetição de disparos no jogo. A amostra de som isolada não define sua cadência ou seu dano.
 
-## Ouça as amostras
+## Amostras de efeitos
 
 <AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito usado na apresentação do disparo da pistola." />
 <AudioPreview src="/audio/smg_sound.wav" title="Submetralhadora" description="Amostra da SMG; a repetição acompanha os disparos." />
 <AudioPreview src="/audio/shotgun_sound.wav" title="Espingarda" description="Efeito associado ao disparo da espingarda." />
 <AudioPreview src="/audio/jump_land.ogg" title="Aterrissagem" description="Resposta ao voltar ao chão após um salto." />
 
-## Troque um efeito e confira
+## Substituição de efeitos
 
 Localize o recurso na biblioteca e seus consumidores antes de substituí-lo. Preserve o identificador usado pelas chamadas. Em uma partida, confira volume, duração, repetição e a apresentação para jogador local e remoto.
 

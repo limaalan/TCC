@@ -4,19 +4,19 @@ title: Sistemas de jogo
 
 # Sistemas de jogo
 
-Depois de acompanhar a partida e os eventos de rede, use estas páginas para estudar uma responsabilidade de cada vez. Os sistemas se encontram na sala da partida, mas suas regras, representações e dados ficam distribuídos entre os projetos.
+Esta seção detalha os sistemas de jogador, combate, coletáveis e mapas. A sala coordena esses sistemas; suas regras, representações e dados são implementados nos projetos de cliente, servidor e código compartilhado.
 
-| Sistema | Problema acompanhado | Próxima leitura |
+| Sistema | Responsabilidades | Documentação |
 | --- | --- | --- |
 | Jogador e movimentação | Ler entrada, deslocar, nascer, morrer e retornar | [Jogador e ciclo de vida](./player.mdx) |
 | Combate e inventário | Representar uma arma, consumir munição e aplicar dano | [Armas, combate e inventário](./combat.mdx) |
 | Recursos e objetivos | Disponibilizar itens, expirar efeitos e atualizar a pontuação | [Coletáveis, melhorias e objetivos](./resources.mdx) |
 | Arena | Manter apresentação e elementos funcionais compatíveis | [Mapas](./maps.mdx) |
 
-## Como acompanhar um sistema
+## Organização da análise
 
-Comece pelo comportamento observado em uma partida local. Em seguida, identifique quem calcula a mudança, qual dado é alterado e como os outros clientes ficam sabendo. Termine com a verificação proposta na página.
+Cada página identifica o processo responsável por calcular as alterações, os dados mantidos e as mensagens usadas para replicá-los. As verificações propostas permitem comparar o comportamento descrito com uma partida local.
 
-A [tabela de autoridade](./network.mdx#quem-decide-o-quê) descreve a divisão geral. [Limitações](./limitations.mdx) reúne as fronteiras atuais; os exercícios documentais não alteram a implementação automaticamente.
+A [tabela de autoridade](./network.mdx#quem-decide-o-quê) descreve a divisão geral. As restrições da implementação são descritas em [Limitações](./limitations.mdx).
 
-Quando conseguir seguir esse percurso, experimente a [primeira alteração guiada](./contributing.mdx).
+O [guia de contribuição](./contributing.mdx) contém um exercício de alteração de atributos e os procedimentos para adicionar armas, mapas e modos de jogo.

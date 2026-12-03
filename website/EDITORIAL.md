@@ -8,6 +8,8 @@ O percurso técnico parte de conceitos e de uma partida local, acompanha os even
 
 Nomes de teclas e botões usam código inline com backticks: `Q`, `LB`, `B`, `Shift`, `Quickplay`. Destaque cada tecla separadamente, inclusive em tabelas; não substitua esse padrão por negrito. Em legendas JSX do MDX, use `<code>` para obter o mesmo destaque. Textos alternativos de imagens permanecem em texto simples, sem marcação.
 
+A documentação técnica usa títulos descritivos do assunto e explicações diretas sobre o funcionamento. Exemplos: “Como as ações dos jogadores são replicadas”, “Processamento e replicação dos disparos” e “Comunicação em rede”. Evite títulos figurativos, slogans e tom de apresentação comercial, como “Da tecla à tela da outra pessoa” ou “O disparo tem uma história”. A ordem gradual dos conceitos e os exemplos práticos permanecem; as introduções devem indicar o que o sistema faz e qual parte a página documenta.
+
 ## Mudanças
 
 - Manual: download somente do cliente, executáveis Windows/Linux explícitos, conexão com endereço/porta fornecidos pelo organizador; remoção de hospedagem, loopback, UDP, firewall, InputMap e linguagem interna.

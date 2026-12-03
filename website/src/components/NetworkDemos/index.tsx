@@ -33,7 +33,7 @@ export function InterpolationDemo() {
   const clock = useDemoClock();
   const frame = interpolationFrame(clock.now, latency, buffer, hz);
   return <section className="network-demo" aria-label="Simulação de interpolação">
-    <div className="demo-heading"><span className="eyebrow">Laboratório de rede</span><h3>Do snapshot ao movimento</h3><p>Compare os mesmos estados discretos, com e sem interpolação.</p></div>
+    <div className="demo-heading"><span className="eyebrow">Simulação didática</span><h3>Interpolação entre snapshots</h3><p>Compare os mesmos estados discretos, com e sem interpolação.</p></div>
     <div className="demo-controls">
       <Range id="interp-latency" label="Trânsito de ida" value={latency} max={300} change={setLatency}/>
       <Range id="interp-buffer" label="Buffer de apresentação" value={buffer} max={500} change={setBuffer}/>
@@ -63,7 +63,7 @@ export function LagCompensationDemo() {
   const [buffer, setBuffer] = useState(100);
   const frame = rewind(10000, latency, buffer);
   return <section className="network-demo" aria-label="Simulação de compensação de latência">
-    <div className="demo-heading"><span className="eyebrow">Laboratório de rede</span><h3>O disparo tem uma história</h3><p>Uma linha de tiro fixa no alvo que o atirador viu. Arraste os controles para comparar as verificações.</p></div>
+    <div className="demo-heading"><span className="eyebrow">Simulação didática</span><h3>Compensação de latência dos disparos</h3><p>Compare a verificação do disparo contra a posição corrente e contra o estado histórico. Altere a latência e o buffer de apresentação nos controles.</p></div>
     <div className="demo-controls"><Range id="lag-latency" label="Trânsito de ida" value={latency} max={300} change={setLatency}/><Range id="lag-buffer" label="Buffer de apresentação" value={buffer} max={250} change={setBuffer}/></div>
     <ol className="event-timeline"><li><b>{seconds(frame.target)}</b><span>Instante apresentado / alvo da consulta</span></li><li><b>{seconds(frame.shot)}</b><span>Disparo no cliente</span></li><li><b>{seconds(frame.received)}</b><span>Recepção no servidor</span></li></ol>
     <div className="demo-viewport" tabIndex={0} role="region" aria-label="Trilhas do disparo; role horizontalmente em telas pequenas"><svg className="demo-track" viewBox="0 0 700 240" role="img" aria-label="Comparação da posição corrente, posição vista e estado histórico do alvo">
