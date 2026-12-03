@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {interpolationFrame, rewind, type Snapshot} from '../../core/network';
 import {useDemoClock} from '../../core/useDemoClock';
-import {svgX, seconds, percentage, hitLabel} from '../../core/presentation';
+import {svgX, seconds, hitLabel} from '../../core/presentation';
 
 function Range({id, label, value, max, min = 0, step = 10, unit = 'ms', change}: {
   id: string; label: string; value: number; max: number; min?: number; step?: number; unit?: string; change: (value: number) => void;
@@ -51,9 +51,6 @@ export function InterpolationDemo() {
     </svg></div>
     <p className="demo-status" role="status">{frame.interpolated.status}</p>
     <PairInfo pair={frame.interpolated.pair} alpha={frame.interpolated.alpha}/>
-    <details><summary>Inspecionar os estados recebidos</summary><p>Relógio: {seconds(frame.now)} · apresentação: {seconds(frame.target)}.</p>
-      <table><thead><tr><th>Produção</th><th>Recepção</th><th>Posição na trilha</th></tr></thead><tbody>{frame.states.slice(-5).map(state => <tr key={state.time}><td>{seconds(state.time)}</td><td>{seconds(state.time + latency)}</td><td>{percentage(state.position)}</td></tr>)}</tbody></table>
-    </details>
     <p className="demo-note">Simulação didática em React; não executa a Godot. Sem perda, jitter ou desvio de relógio. O buffer é contado a partir de agora, separado do trânsito de ida. Use Iniciar para animar; Reiniciar mostra o aquecimento.</p>
   </section>;
 }
