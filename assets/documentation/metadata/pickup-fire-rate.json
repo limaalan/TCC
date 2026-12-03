@@ -1,0 +1,24 @@
+{
+  "id": "pickup-fire-rate",
+  "title": "Melhoria de cadência",
+  "rotateX": 90,
+  "faceOverride": "black-alpha",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/fire_rate_pickup/import/fire_rate_pickup.glb",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_black_alpha.png"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 10084,
+  "glbSha256": "9e08e887cf69f66bdfc1445ed83342b65d2ec595138f2dc2fa0aba4a0dbe239d",
+  "vertices": 148,
+  "triangles": 78,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/fire_rate_pickup/import/fire_rate_pickup.glb": "5ff8d15bdae30a17e3bb5109359b39233b3d8d1586decde2a64b54c2e83f452b",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_black_alpha.png": "092a3e31497ab1b47eead010e0206467f9a2589f69ffb511a3caa68cd1e311dd"
+  }
+}

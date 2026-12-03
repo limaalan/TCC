@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1255" viewBox="0 0 1500 1255" role="img"><title>Do menu à arena</title><rect width="100%" height="100%" fill="#f7f8fb"/>
+<text x="70" y="93" font-family="Segoe UI, sans-serif" font-size="48" font-weight="700" fill="#253249">Do menu à arena</text>
+<text x="70" y="142" font-family="Segoe UI, sans-serif" font-size="27" font-weight="400" fill="#253249">Uma partida normal começa com dois participantes no mesmo modo.</text>
+<rect x="70" y="210" width="1360" height="155" rx="16" fill="#e5efff"/>
+<text x="100" y="251" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">01 · Cliente</text>
+<text x="420" y="257" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Escolher e conectar</text>
+<text x="420" y="300" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Nome, modo e endpoint configurado.</text>
+<text x="420" y="338" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Quickplay solicita a entrada ao servidor.</text>
+<path d="M200 368v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="395" width="1360" height="155" rx="16" fill="#fce9e5"/>
+<text x="100" y="436" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">02 · Servidor</text>
+<text x="420" y="442" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Encontrar uma sala</text>
+<text x="420" y="485" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">A sala aceita entrada somente em IDLE.</text>
+<text x="420" y="523" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Ao atingir a lotação, muda para LOCKED.</text>
+<path d="M200 553v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="580" width="1360" height="155" rx="16" fill="#e5efff"/>
+<text x="100" y="621" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">03 · Cliente + servidor</text>
+<text x="420" y="627" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Carregar Highrise</text>
+<text x="420" y="670" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Cada projeto usa a sua cena do mapa.</text>
+<text x="420" y="708" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">O cliente confirma quando terminou o carregamento.</text>
+<path d="M200 738v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="765" width="1360" height="155" rx="16" fill="#e5efff"/>
+<text x="100" y="806" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">04 · Cliente + servidor</text>
+<text x="420" y="812" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Escolher a arma e preparar jogadores</text>
+<text x="420" y="855" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">O cliente envia a escolha; o servidor prepara o nascimento.</text>
+<text x="420" y="893" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">A sala coordena os participantes antes de liberar a partida.</text>
+<path d="M200 923v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="950" width="1360" height="155" rx="16" fill="#e5efff"/>
+<text x="100" y="991" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">05 · Cliente + servidor</text>
+<text x="420" y="997" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Jogar e acompanhar o resultado</text>
+<text x="420" y="1040" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Movimento local; combate e pontuação no servidor.</text>
+<text x="420" y="1078" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Meta ou tempo encerram a partida e levam ao resultado.</text>
+<text x="70" y="1199" font-family="Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#253249">Fluxo didático do jogo implementado; detalhes e arquivos estão na documentação técnica.</text>
+</svg>

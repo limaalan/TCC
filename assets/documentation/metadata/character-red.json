@@ -1,0 +1,30 @@
+{
+  "id": "character-red",
+  "title": "Personagem vermelho",
+  "kind": "character",
+  "team": "red",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/char/import/char.glb",
+    "initial_project/Client/assets/meus_assets/char/import/char_rings.glb",
+    "initial_project/Client/assets/materials/red_team_material.tres",
+    "initial_project/Client/assets/materials/red_ring_material.tres",
+    "initial_project/Client/assets/meus_assets/char/complete_char.tscn"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 216312,
+  "glbSha256": "b8f7bc61a4056143c5d6b200a0f306046207f648e476c5c2163732ce819232ce",
+  "vertices": 2383,
+  "triangles": 2112,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/char/import/char.glb": "530c7c9b1bbd481c1d884717066a551007e157b3248efc1fc6fd67d20850a4f1",
+    "initial_project/Client/assets/meus_assets/char/import/char_rings.glb": "00d09a0ba9ea452607cce37b896711a0a24f137472c45451bef86677ff6efb65",
+    "initial_project/Client/assets/materials/red_team_material.tres": "507b069c8d09fdd96047677f16cd541dfc186288edda8e396a3845ee385654e7",
+    "initial_project/Client/assets/materials/red_ring_material.tres": "3b3ece1f6937b3e9b4e1e751a20c6ab6b99707c7fc02eab9e1ae0217df36ca2a",
+    "initial_project/Client/assets/meus_assets/char/complete_char.tscn": "1e9b8c0e4795749c2be5b0bb05550f971385e437280d5df69fad04b15e07af9c"
+  }
+}

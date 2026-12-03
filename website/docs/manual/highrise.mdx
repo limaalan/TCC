@@ -2,7 +2,7 @@
 title: Highrise
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
+import {GameImage} from '@site/src/components/Media';
 
 # A arena cresce para cima
 
@@ -21,8 +21,6 @@ As passagens em altura criam outras linhas de visão e aproximações. Plataform
 - **Coletáveis:** repõem vida, munição e granadas ou oferecem efeitos temporários.
 - **Zona de controle:** concentra o objetivo do KOTH.
 
-## Um mapa, duas representações
+## Reconheça o terreno
 
-Para quem joga, Highrise é uma arena visual única. Na implementação, cliente e servidor possuem cenas próprias para apresentação e simulação. A documentação técnica explica [como manter essas cenas sincronizadas](../technical/maps.mdx).
-
-<Source paths={['initial_project/Client/maps/highrise/map_highrise.tscn', 'initial_project/Server/maps/highrise/server_map_highrise.tscn']} />
+<GameImage src="/img/produced/highrise-structure.webp" alt="Renderização dos três pavimentos e pilares de Highrise" caption="Recorte da estrutura de Highrise, preparado a partir dos modelos do jogo. Não mostra os coletáveis nem os objetivos; use a arena em jogo para localizar esses elementos." />

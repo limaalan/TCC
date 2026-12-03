@@ -1,0 +1,45 @@
+---
+title: Do clique ao acerto
+---
+
+import {GameImage, Source} from '@site/src/components/Media';
+
+# Um disparo tem apresentação e resultado
+
+Depois de acompanhar [um movimento](./movement-flow.mdx), mantenha dois clientes na arena e dispare contra o outro personagem. O efeito da arma começa localmente; a decisão sobre munição e dano passa pelo servidor.
+
+<GameImage src="/img/produced/shot-flow.svg" alt="Fluxo do disparo: resposta local, validação e munição, consulta histórica, colisão e dano, atualização dos clientes" caption="Caminho de um tiro. As etapas não equivalem a uma simulação inteira autoritativa." />
+
+## 1. O clique chega à arma local
+
+`PlayerLocal.check_shoot_input()` encaminha pressionar e soltar o gatilho. A apresentação da arma controla o intervalo local, o efeito e a antecipação de consumo de munição. A sala do cliente, em `local_shot_fired()`, envia o timestamp ajustado pelo desvio de relógio e o estado do atirador.
+
+O jogador não espera um percurso de ida e volta para ouvir e ver o próprio disparo. Essa resposta visual não comprova que o servidor aplicou dano.
+
+## 2. O servidor confere remetente, dados e saldo
+
+`Server/server/lobby.gd::c_shot_fired()` identifica o remetente, verifica o jogador e o formato do estado. A arma usada vem dos dados que o servidor mantém para esse participante. Sem munição, o pedido é interrompido e o saldo é comunicado de volta.
+
+O servidor consome uma unidade por disparo e confirma o saldo. O intervalo de tiro continua aplicado localmente; esse RPC não contém uma validação equivalente de cadência. Não descreva esse caminho como proteção completa contra clientes modificados.
+
+## 3. O tiro consulta a situação vista pelo atirador
+
+`calculate_shot_results()` calcula `target_time = time_stamp - 100`. O desconto acompanha o buffer de apresentação remota. A referência é o **timestamp enviado**, não o instante em que o pedido chegou ao servidor.
+
+O código procura no histórico um estado estritamente anterior à referência e reposiciona representações auxiliares de colisão dos personagens. O atirador usa os dados enviados no disparo. Após aguardar uma atualização da física, o servidor faz os raycasts.
+
+Isso consulta colisões em uma configuração histórica. Não reverte todas as entidades, eventos ou a simulação inteira. O histórico é discreto e pode não representar exatamente o instante desejado.
+
+## 4. Colisão e dados da arma produzem dano
+
+Cada traço usa dispersão e alcance. O resultado considera região atingida, distância e melhoria de dano; os tiros ignoram hitboxes do mesmo time. Se a vida chega a zero, o fluxo de morte atualiza o placar e prepara a espera de retorno.
+
+Granadas seguem outro caminho: possuem corpo físico no servidor e dano de área. Não transfira automaticamente as regras do tiro para a explosão.
+
+## 5. Os clientes apresentam a consequência
+
+O servidor comunica munição, efeitos, vida e morte pelos caminhos correspondentes. O HUD e os jogadores remotos mudam a partir dessas informações. Não há um único retorno de função que, sozinho, atualize toda a experiência.
+
+Para visualizar a diferença entre testar contra o alvo corrente e consultar o histórico, siga para [Compensação de latência](./lag-compensation.mdx). Os detalhes de dano, inventário e granadas ficam em [Sistemas de jogo](./systems.mdx).
+
+<Source paths={['initial_project/Client/player/local/player_local.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/weapons', 'initial_project/Server/server/lobby.gd', 'initial_project/shared/weapons/weapon_ammo_inventory.gd']} />

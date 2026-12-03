@@ -3,6 +3,7 @@ title: Arte, personagens e interface
 ---
 
 import {ImageGallery, GameImage, Source} from '@site/src/components/Media';
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
 # Uma arena leve e colorida
 
@@ -26,6 +27,10 @@ Os personagens flutuam, não possuem pernas e usam anéis abaixo do corpo. O vis
 
 O portal usa esses materiais como referência, com tons escuros próprios para manter contraste de texto. Não redefine a paleta do jogo.
 
+<ModelExplorer group="characters" />
+
+Corpo e anéis são recursos separados. A exportação de documentação monta os dois em uma pose estática de repouso e aplica as cores dos materiais atuais dos times. A luz de estúdio facilita observar a geometria; não reproduz o ambiente ou o pós-processamento da Godot.
+
 ## Animação e expressões
 
 A representação visual combina animações corporais, orientação do corpo, inclinação da cabeça e reações a eventos. A animação de movimento é selecionada pelo jogador local e o estado é enviado aos demais clientes.
@@ -46,8 +51,20 @@ As armas têm cenas e dados de apresentação próprios: recuo, efeito de boca d
 
 Menus, HUD e resultado ficam em `Client/ui/`. Grupos como `PlayerLocal`, `WeaponSelectionUI` e `MatchInfoUi` conectam telas e fluxo. Os nomes centralizados devem permanecer compatíveis com os consumidores.
 
-## Modelos web em uma etapa futura
+## Observe os objetos de coleta
 
-MDX e React permitem adicionar visualizadores depois. Esta entrega não inclui modelos, exportações do Blender ou bibliotecas 3D. A preparação e exportação manual de futuros arquivos `.glb` fica para a próxima etapa.
+<ModelExplorer group="pickups" />
+
+As cenas wrapper aplicam materiais faciais compartilhados aos modelos importados. As cópias web incorporam essas texturas; preservam as malhas e UVs de origem. Os dados de efeito e respawn continuam sendo responsabilidade do jogo, não do modelo visual.
+
+<ModelExplorer group="grenade" />
+
+## Da autoria para MDX e para o relatório
+
+Os arquivos GLB desta página foram preparados no **Blender 5.0.1** a partir dos modelos que o cliente já utiliza. Não incluem rig, animação, colisores, luzes ou câmeras. A escala foi normalizada para enquadramento; não use estas cópias como referência de dimensão física do jogo.
+
+O visualizador é carregado sob demanda e funciona com recursos locais do portal. A imagem estática continua disponível sem WebGL. O componente `ModelExplorer` pode ser usado em qualquer página MDX; não depende do servidor do jogo.
+
+Renderizações PNG de 1920 × 1440, pranchas de identificação, diagramas SVG/PNG e scripts de reprodução ficam em `assets/documentation/` no repositório, separados dos arquivos otimizados do site. Consulte o README dessa pasta para procedência e legendas sugeridas. Nesta etapa esses materiais foram preparados apenas na cópia local, para revisão antes da publicação.
 
 <Source paths={['docs/report/capitulos/cap-produtos-similares.tex', 'initial_project/Client/assets/materials/blue_team_material.tres', 'initial_project/Client/assets/materials/red_team_material.tres', 'initial_project/Client/player/character/face_controller.gd', 'initial_project/Client/player/character/character_visual.tscn', 'initial_project/Client/player/weapons/weapon_presentation_data.gd', 'initial_project/Client/game/client_names.gd']} />

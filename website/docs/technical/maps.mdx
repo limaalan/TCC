@@ -3,6 +3,7 @@ title: Mapas e representação da arena
 ---
 
 import {GameImage, Source} from '@site/src/components/Media';
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
 # Um mapa visual e um mapa de servidor
 
@@ -16,6 +17,12 @@ Highrise usa cenas distintas:
 Os caminhos são relativos aos projetos Godot correspondentes. Cada lado tem seu próprio `maps/map_registry.gd`, e ambas as predefinições atuais selecionam `highrise`.
 
 <GameImage src="/img/mapa_vertical.png" alt="Pavimentos e estrutura vertical de Highrise" caption="Organização espacial da arena Highrise." />
+
+## Observe os pavimentos
+
+<ModelExplorer group="map" />
+
+Gire o modelo para observar a sobreposição dos andares e as aberturas entre eles. Esta exportação reúne os três pavimentos e os pilares nas transformações de `highRisePlayableArea.tscn`. É um recorte estrutural: não carrega objetos de partida, cenário de fundo, colisões nem scripts. O arquivo não substitui as cenas Godot descritas abaixo.
 
 ## O que o servidor precisa
 

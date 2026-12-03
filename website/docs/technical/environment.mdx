@@ -8,6 +8,8 @@ import {Source} from '@site/src/components/Media';
 
 O jogo usa **Godot 4.5.1 standard**. Cliente e servidor possuem seus próprios `project.godot`, cenas e caches `.godot/`. Importe cada um separadamente no editor.
 
+Nesta primeira execução, o objetivo é chegar à arena com dois participantes. Se cenas, autoloads e `res://` ainda forem termos novos, leia antes [Conceitos para acompanhar o projeto](./foundations.mdx). Reserve três processos: um servidor e dois clientes; o site de documentação não inicia esses processos.
+
 ## Preparação no Windows
 
 Clone o repositório e, na raiz, execute o script que prepara as junções do código compartilhado:
@@ -55,5 +57,14 @@ O processo gera os quatro alvos em `build/releases/local/`. Não sobrescreve uma
 ## Verificação mínima de uma alteração
 
 Conecte dois clientes, aguarde carregamento e seleção de armas, teste movimento, disparos, coleta, morte e retorno. Repita TDM e KOTH. O smoke headless não verifica imagem, áudio ou a experiência de controle.
+
+## O que você deve observar
+
+- Um cliente sozinho espera; o segundo precisa selecionar o mesmo modo.
+- Depois da seleção de armas, ambos entram em Highrise e conseguem ver o outro personagem.
+- A pausa de um cliente não interrompe o processo dedicado.
+- Se não houver conexão, confira o endereço salvo, a porta e a execução do servidor antes de investigar os sistemas da partida.
+
+Com esse cenário funcionando, siga [Acompanhe uma partida](./match-flow.mdx). Ela liga cada tela aos scripts correspondentes.
 
 <Source paths={['initial_project/setup_shared_links.ps1', 'initial_project/Client/default_settings.cfg', 'docs/build.md', 'docs/configuration.md']} />

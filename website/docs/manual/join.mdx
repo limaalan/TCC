@@ -2,7 +2,7 @@
 title: Entrando em uma partida
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
+import {GameImage} from '@site/src/components/Media';
 
 # Do menu à partida
 
@@ -10,7 +10,7 @@ import {GameImage, Source} from '@site/src/components/Media';
 
 Na tela principal, abra **Configurações** e informe o endereço do servidor e a porta. O endereço vem **vazio** na primeira execução; a porta inicial é **7777**.
 
-Para testar com servidor e clientes na mesma máquina, use `127.0.0.1`. O cliente salva essas preferências em seu perfil. Alterar os defaults do projeto não substitui configurações que você já salvou.
+Para testar com servidor e clientes na mesma máquina, use `127.0.0.1`. O cliente salva essas preferências em seu perfil. Confira esse endereço ao mudar de servidor.
 
 ## Escolha seu nome e modo
 
@@ -31,5 +31,3 @@ Ao terminar, a tela de resultado mostra os placares e os dados individuais. Para
 ## Pausa e saída
 
 **Esc** ou **Start/Menu** abre a pausa local. A partida em rede continua acontecendo para os outros participantes; pausar não interrompe o servidor. Use o menu para retomar ou sair.
-
-<Source paths={['initial_project/Client/default_settings.cfg', 'initial_project/Client/game/settings_manager.gd', 'initial_project/Server/server/server.gd', 'initial_project/Server/server/lobby.gd']} />

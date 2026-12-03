@@ -1,6 +1,6 @@
 # Jump’n’Shoot — portal de documentação
 
-Portal estático em português brasileiro, com Docusaurus 3.10.2, TypeScript, React, MDX, Mermaid e Infima. Blog e exemplos do template não são utilizados. Não há backend nem publicação configurada.
+Portal estático em português brasileiro, com Docusaurus 3.10.2, TypeScript, React, MDX, Mermaid e Infima. Blog e exemplos do template não são utilizados. Não há backend. A publicação existente é administrada pelo workflow `docs.yml`; esta revisão não altera essa configuração.
 
 ## Requisitos e execução
 
@@ -23,6 +23,7 @@ npm test
 npm run typecheck
 npm run build
 npm run verify:build
+npm run verify:models
 npm run serve
 ```
 
@@ -31,13 +32,16 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 ## Organização
 
 - `docs/manual/`: 11 páginas para jogadores; a sidebar `manual` é independente.
-- `docs/technical/`: 15 páginas editoriais e 6 guias canônicos incorporados; sidebar `technical`.
+- `docs/technical/`: 19 páginas editoriais e 6 guias canônicos incorporados; sidebar `technical`, com percurso de introdução, partida, movimento e disparo.
 - `src/pages/index.tsx`: página inicial personalizada.
 - `src/components/Media/`: fichas de armas, imagens, galeria, áudio, vídeo e referências.
 - `src/components/NetworkDemos/`: interface das demonstrações.
+- `src/components/ModelExplorer/`: visualizador 3D sob demanda, com imagem inicial e download.
 - `src/core/`: cálculo testado, formatação e relógio da demonstração.
 - `src/css/custom.css`: tokens de tema, layout mobile first e estilos Infima.
 - `static/img/` e `static/audio/`: recursos pequenos selecionados; veja `ASSETS.md`.
+- `static/models/`: 11 GLBs estáticos autocontidos, produzidos no Blender a partir dos modelos do jogo.
+- `../assets/documentation/`: renders maiores, pranchas, diagramas, scripts e procedência para o relatório.
 - `scripts/sync-sources.mjs`: incorpora guias e extrai definições de armas.
 - `scripts/verify-build.mjs`: verifica caminhos internos e arquivos estáticos na produção.
 
@@ -45,7 +49,7 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 
 Os originais `../docs/{architecture,build,configuration,publishing,maintenance,metrics}.md` permanecem a fonte canônica. `npm start`, `npm run build` e `npm run typecheck` executam a sincronização automaticamente. As cópias geradas em `docs/technical/reference/` são ignoradas pelo Git. Seus links relativos apontam para os originais na branch `doc-site`, e o botão de edição aponta ao arquivo original.
 
-As fichas de armas são geradas dos três `.tres` em `../initial_project/shared/weapons/data/` para `src/data/weapons.json`, também ignorado. Execute `npm run sync` depois de alterar os originais enquanto o servidor de desenvolvimento está aberto. As demais páginas são adaptações editoriais e exigem conferência quando o código muda; seus rodapés indicam as fontes.
+As fichas de armas são geradas dos três `.tres` em `../initial_project/shared/weapons/data/` para `src/data/weapons.json`, também ignorado. Execute `npm run sync` depois de alterar os originais enquanto o servidor de desenvolvimento está aberto. As demais páginas são adaptações editoriais e exigem conferência quando o código muda; as páginas técnicas indicam as fontes. O manual usa linguagem de jogador e não inclui rodapés de caminhos internos.
 
 O site deve ser desenvolvido e compilado dentro do repositório completo. Copiar somente `website/` sem os guias e recursos compartilhados impede a sincronização. Isso evita manter duas fontes de informação versionadas.
 
@@ -78,8 +82,10 @@ Copie apenas recursos necessários para `static/img` ou `static/audio` e registr
 ```mdx
 import {WeaponStats, ImageGallery, AudioPreview, VideoPlayer, Source} from '@site/src/components/Media';
 import {InterpolationDemo, LagCompensationDemo} from '@site/src/components/NetworkDemos';
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
 <WeaponStats />
+<ModelExplorer group="weapons" />
 <ImageGallery images={[{src: '/img/mapa_vertical.png', alt: 'Pavimentos de Highrise', caption: 'Vista da arena.'}]} />
 <AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito de disparo do cliente." />
 <VideoPlayer />
@@ -90,10 +96,16 @@ import {InterpolationDemo, LagCompensationDemo} from '@site/src/components/Netwo
 
 `VideoPlayer` incorpora o vídeo real indicado no README somente após clique; oferece link externo. Áudios não iniciam automaticamente. As demonstrações funcionam sem servidor do jogo. Interpolação tem Iniciar/Pausar/Reiniciar, amostras discretas, latência de ida, frequência e buffer; sem par válido, oculta o marcador e explica o estado. Compensação fixa o disparo em 10 s, permite variar ida e buffer e compara posição corrente e histórico discreto. Suas simplificações são explicitadas na interface.
 
-## Hospedagem futura
+## Modelos 3D e materiais de relatório
 
-`url: https://limaalan.github.io` e `baseUrl: /TCC/` estão preparados. Não existe script de deploy, workflow ou configuração do GitHub Pages. A aprovação visual e a publicação ficam para outra etapa.
+`ModelExplorer` aceita os grupos `characters`, `weapons`, `pickups`, `grenade` e `map`, definidos em `src/data/models.json`. Mostra uma imagem antes de importar `@google/model-viewer` e carregar um GLB. Apenas um objeto fica ativo por visualizador, sem rotação automática. `Voltar à imagem` remove o visualizador. Use `audience="player"` no manual para uma legenda simples, sem detalhes de exportação ou download técnico. A biblioteca e os modelos são servidos localmente; não há CDN ou backend de modelos.
+
+Para adicionar um recurso, prepare o GLB autocontido e o poster WebP; registre-os no manifesto e na procedência. Os scripts e o processo completo estão em `../assets/documentation/README.md`. Não é necessário instalar Blender/Python para executar ou compilar o site. `npm run verify:models` usa o validador Khronos e confere a ausência de arquivos externos, rigs, câmeras e animações. `WeaponStats` recebe `showSources` na documentação técnica; o padrão omite links de código no manual.
+
+## Hospedagem
+
+`url: https://limaalan.github.io` e `baseUrl: /TCC/` também são usados no preview. O workflow de documentação já existente pode publicar ao receber push em `doc-site`. Esta revisão deve permanecer em commits locais até a aprovação do autor; não execute push para conferir o resultado.
 
 ## Revisão e limites
 
-Consulte `IMPLEMENTATION.md` para base de código, decisões e evidências da validação. `ASSETS.md` registra recursos reutilizados. As informações representam a main inspecionada; limites configurados e ensaios exploratórios não comprovam capacidade de produção. Modelos 3D web estão fora desta entrega; a estrutura MDX permite adicionar componentes futuramente, após exportação manual para GLB.
+Consulte `IMPLEMENTATION.md` para o histórico e `PRODUCTION.md` para esta revisão visual e didática. `ASSETS.md` registra recursos reutilizados. Limites configurados e ensaios exploratórios não comprovam capacidade de produção. Os modelos web são representações estáticas para consulta; não executam o jogo.

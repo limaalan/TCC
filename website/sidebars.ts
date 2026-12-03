@@ -10,8 +10,8 @@ const sidebars: SidebarsConfig = {
   ],
   technical: [
     'technical/overview',
-    {type: 'category', label: 'Introdução', collapsed: false, items: ['technical/environment', 'technical/architecture']},
-    {type: 'category', label: 'Comunicação em rede', collapsed: false, items: ['technical/network', 'technical/interpolation', 'technical/lag-compensation']},
+    {type: 'category', label: '1. Comece pelo jogo', collapsed: false, items: ['technical/foundations', 'technical/environment', 'technical/match-flow', 'technical/architecture']},
+    {type: 'category', label: '2. Acompanhe a rede', collapsed: false, items: ['technical/movement-flow', 'technical/network', 'technical/interpolation', 'technical/shot-flow', 'technical/lag-compensation']},
     {type: 'category', label: 'Sistemas de jogo', items: ['technical/systems', 'technical/maps']},
     {type: 'category', label: 'Produção audiovisual', items: ['technical/art', 'technical/audio']},
     {type: 'category', label: 'Infraestrutura', items: ['technical/infrastructure', 'technical/experiments']},

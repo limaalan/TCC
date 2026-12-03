@@ -2,13 +2,15 @@
 title: Visão geral do jogo
 ---
 
-import {VideoPlayer, Source} from '@site/src/components/Media';
+import {VideoPlayer, GameImage} from '@site/src/components/Media';
 
 # Bem-vindo à arena
 
 **Salte entre plataformas, encontre uma boa posição e jogue pelo seu time.** Jump’n’Shoot é um FPS multijogador 3D de combate em equipes. O visual low-poly e colorido acompanha uma arena em que deslocamento vertical faz parte da disputa.
 
 Você controla um personagem flutuante, usa armas e granadas e coleta recursos espalhados pelo mapa. Duas equipes, azul e vermelha, se enfrentam em **Highrise**, nos modos Team Deathmatch e King of the Hill.
+
+<GameImage src="/img/produced/characters.webp" alt="Personagens das equipes azul e vermelha, flutuando com anéis na base do corpo" caption="Personagens das duas equipes. Renderização dos modelos reais; a iluminação pode diferir da partida." />
 
 ## Sua primeira partida
 
@@ -32,5 +34,3 @@ As predefinições atuais começam com **dois participantes no total**, limite d
 <VideoPlayer />
 
 O jogo foi desenvolvido por Alan Lima Marques como TCC em Ciência da Computação na UTFPR, campus Campo Mourão. Este manual complementa o relatório com instruções práticas. Para estudar a implementação, vá à [documentação técnica](../technical/overview.mdx).
-
-<Source paths={['README.md', 'initial_project/shared/match_preset_registry.gd']} />

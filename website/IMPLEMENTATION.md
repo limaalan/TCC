@@ -1,5 +1,7 @@
 # Registro de implementação
 
+Registro histórico da primeira entrega. A revisão posterior com modelos 3D, materiais para o relatório e percurso técnico está em `PRODUCTION.md`; ela amplia o escopo originalmente descrito abaixo. A publicação passou a existir em um workflow adicionado posteriormente pelo autor. As restrições e pendências abaixo referem-se àquela primeira entrega.
+
 ## Especificação
 
 O briefing fornecido pelo autor é a especificação desta entrega: um portal estático Docusaurus 3 em português, com entradas distintas para jogadores e desenvolvedores, documentação fundamentada na main e duas demonstrações de rede. Escopo de escrita: somente website/. Sem publicação, PR, merge, workflows, alterações no jogo ou no relatório, ou modelos 3D.

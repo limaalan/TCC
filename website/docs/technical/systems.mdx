@@ -16,7 +16,7 @@ O personagem no servidor começa com **100 de vida**, **duas granadas** e muniç
 
 As regras estão em `shared/weapons/data/`; o catálogo carrega os recursos `WeaponDefinition`. O cliente associa os mesmos identificadores a cenas, ícones, efeitos e sons por `WeaponRegistry`.
 
-<WeaponStats />
+<WeaponStats showSources />
 
 Os tiros são hitscan: cada traço faz um raycast com alcance de **100 unidades**, e a precisão influencia a dispersão. O cálculo de dano combina dano base, multiplicador da melhoria, região atingida e redução pela distância.
 

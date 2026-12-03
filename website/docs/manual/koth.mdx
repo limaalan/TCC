@@ -2,18 +2,15 @@
 title: King of the Hill
 ---
 
-import {Source} from '@site/src/components/Media';
-
 # Conquiste a zona. Mantenha o controle.
 
 No **King of the Hill (KOTH)**, o objetivo é controlar a zona do mapa. Eliminar adversários pode ajudar a abrir espaço, mas a pontuação do time vem da permanência na área.
 
-| Predefinição atual | Valor |
+| Partida atual | Valor |
 | --- | --- |
-| Identificador | `koth_highrise` |
 | Mapa | Highrise |
 | Participantes totais | 2 |
-| Tempo máximo | 300 s |
+| Tempo máximo | 5 minutos |
 | Meta | 20 pontos |
 | Ritmo de controle exclusivo | 1 ponto por segundo |
 
@@ -25,12 +22,10 @@ No **King of the Hill (KOTH)**, o objetivo é controlar a zona do mapa. Eliminar
 | Ocupada apenas por uma equipe | A equipe acumula pontos com o tempo. |
 | Disputada por duas equipes | A pontuação fica suspensa. |
 
-O placar apresentado usa a parte inteira dos pontos acumulados. As atualizações visuais de placar e de estado da zona são distribuídas periodicamente.
+O placar e o indicador da zona mostram qual equipe está avançando no objetivo.
 
 ## Jogando pelo objetivo
 
 Acompanhe a indicação de controle no HUD. Entrar para disputar a zona pode impedir que o outro time avance no placar. Sair para buscar recursos abre mão do controle se não houver um aliado na área.
 
 A partida também pode encerrar após uma desconexão que deixe uma das equipes sem participantes conectados.
-
-<Source paths={['initial_project/Server/game_modes/king_of_the_hill_mode.gd', 'initial_project/Server/game_modes/objectives/hill_zone.gd', 'initial_project/shared/match_preset_registry.gd']} />

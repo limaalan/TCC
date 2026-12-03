@@ -1,0 +1,24 @@
+{
+  "id": "pickup-damage",
+  "title": "Melhoria de dano",
+  "rotateX": 90,
+  "faceOverride": "yellow",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/damage_pickup/import/damage_pickup.glb",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 19120,
+  "glbSha256": "e4357d1d092d894ea84dc5b609bf7145ac6ce8eab0bfe248fc8a64468e267d99",
+  "vertices": 448,
+  "triangles": 192,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/damage_pickup/import/damage_pickup.glb": "0ba6b4cdddd69ebd4d5a2fd472a09f71c1392585e05c5a85e8fdce097c24d626",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png": "271c8c9013b3fdb797e45c08429ce7eae9159a4a165d6c5bf4bb39d43b29779c"
+  }
+}

@@ -25,3 +25,20 @@ Capturas mostram interface e ícones do jogo. Os desenhos Game-icons.net estão 
 `static/img/mark.svg` foi criado nesta implementação para navegação: símbolo de mira e anel nas cores dos materiais atuais. Não é a marca oficial da UTFPR. Nenhuma marca institucional foi copiada.
 
 Vídeo: `https://www.youtube.com/watch?v=zsKubjGAzS4&list=PLZ1RAzIp2PqY`, indicado no README da main. A reprodução incorporada usa youtube-nocookie.com e depende de disponibilidade externa; o link direto permanece visível antes do carregamento.
+
+## Produção visual adicional
+
+`../assets/documentation/catalog.json` e `metadata/*.json` registram os caminhos e hashes dos recursos originais usados nas 11 exportações. `../assets/documentation/README.md` descreve as transformações, os limites e a reprodução. Os modelos importados reais foram abertos e exportados no Blender 5.0.1; nenhuma fonte `.blend` ou cena do jogo foi alterada.
+
+| Destino no portal | Origem e tratamento |
+| --- | --- |
+| `static/models/character-{blue,red}.glb` | Corpo e anéis de `Client/assets/meus_assets/char/import/`, montagem conforme wrapper e cores dos materiais dos times |
+| `static/models/{pistol,smg,shotgun,grenade}.glb` | Modelos importados das armas em `Client/assets/meus_assets/weapons/` |
+| `static/models/pickup-*.glb` | Modelos de `Client/assets/meus_assets/{health,ammo,damage,fire_rate}_pickup/`, com overrides faciais das cenas correspondentes |
+| `static/models/highrise-structure.glb` | Três pisos e pilares da estrutura real, posicionados conforme `highRisePlayableArea.tscn`; recorte, não mapa completo |
+| `static/img/produced/*.webp` | Renders e pranchas preparados no Blender/Pillow, otimizados para web; originais PNG fora do portal |
+| `static/img/produced/{match,shot}-flow.svg` | Diagramas produzidos para esta documentação, baseados nos fluxos reais de cliente/servidor; SVG e PNG para relatório na pasta separada |
+
+As exportações 3D somam aproximadamente 1,11 MiB. Não contêm animações, rig, luzes, câmeras ou texturas externas. Preservam materiais/texturas dos recursos com os ajustes descritos; não equivalem à renderização da Godot. As cópias de consulta têm escala normalizada. Os recursos originais pertencem ao projeto do autor; a produção derivada não estabelece uma nova licença global.
+
+O componente usa `@google/model-viewer` 4.4.0 (Apache-2.0), instalado pelo npm e empacotado localmente. A dependência de desenvolvimento `gltf-validator` é o validador Khronos e não é enviada para execução no navegador. Não há serviço externo de modelos ou decodificador CDN.

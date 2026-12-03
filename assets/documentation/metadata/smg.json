@@ -1,0 +1,21 @@
+{
+  "id": "smg",
+  "title": "Submetralhadora",
+  "rotateZ": 180,
+  "sources": [
+    "initial_project/Client/assets/meus_assets/weapons/smg/import/smg.glb"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 242780,
+  "glbSha256": "1460f4d0689d24b1a1784d50e596e646030f7d332db8343093ef9d1690f183e0",
+  "vertices": 6439,
+  "triangles": 3584,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/weapons/smg/import/smg.glb": "961dc9bfd568cef7800164a6574eb76eb4cef3dd0ec23e6b5f34403347ac7881"
+  }
+}

@@ -12,12 +12,14 @@
     "pretypecheck": "npm run sync",
     "typecheck": "tsc --noEmit",
     "verify:build": "node scripts/verify-build.mjs",
-    "test": "node --experimental-strip-types --test src/core/*.test.ts"
+    "test": "node --experimental-strip-types --test src/core/*.test.ts",
+    "verify:models": "node scripts/verify-models.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-mermaid": "3.10.2",
+    "@google/model-viewer": "4.4.0",
     "@mdx-js/react": "^3.1.1",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
@@ -30,8 +32,22 @@
     "@docusaurus/types": "3.10.2",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
+    "gltf-validator": "2.0.0-dev.3.10",
     "typescript": "~5.9.3"
   },
-  "engines": {"node": ">=22.18.0"},
-  "browserslist": {"production": [">0.5%", "not dead", "not op_mini all"], "development": ["last 2 chrome versions", "last 2 firefox versions", "last 3 safari versions"]}
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 2 chrome versions",
+      "last 2 firefox versions",
+      "last 3 safari versions"
+    ]
+  }
 }

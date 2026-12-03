@@ -1,0 +1,9 @@
+.explorer {border: 1px solid var(--site-border); border-radius: var(--site-radius); padding: var(--ifm-global-spacing); margin: 2rem 0; background: var(--site-surface);}
+.explorer label {display: block; font-weight: 600; margin-bottom: .4rem;}
+.explorer select {width: 100%; min-height: 2.75rem; padding: .5rem; border: 1px solid var(--site-border); border-radius: var(--ifm-global-radius); background: var(--ifm-background-color); color: var(--ifm-font-color-base);}
+.viewer {display: block; width: 100%; height: 23rem; background: var(--ifm-background-color); margin-block: var(--ifm-global-spacing); border-radius: var(--ifm-global-radius);}
+.fallback {text-align: center; padding-bottom: var(--ifm-global-spacing);}
+.fallback img {display: block; width: 100%; height: 23rem; object-fit: contain;}
+.help {font-size: .8rem; color: var(--site-muted); margin-top: var(--ifm-global-spacing);}
+.explorer figcaption {font-size: .9rem; margin-top: var(--ifm-global-spacing);}
+@media (min-width: 600px) {.viewer,.fallback img {height: 28rem;} .explorer select {max-width: 24rem;}}

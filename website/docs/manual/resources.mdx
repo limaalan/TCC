@@ -2,36 +2,36 @@
 title: Vida, coletáveis e melhorias
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
+import {GameImage} from '@site/src/components/Media';
 
 # Continue na disputa
 
 O personagem nasce com **100 de vida**. Ao chegar a zero, morre e aguarda **5 segundos** antes de receber novamente a seleção de arma. Depois da escolha, pode retornar enquanto a partida estiver em andamento.
 
+<GameImage src="/img/produced/pickups.webp" alt="Itens de vida, munição, granada, melhoria de dano em forma de estrela e melhoria de cadência em forma de raio" caption="Reconhecimento visual dos itens: vida, munição, granada, dano e cadência. Renderizações dos modelos do jogo, com iluminação de estúdio." />
+
 ## Recursos pelo mapa
 
-Passe pelos coletáveis para recuperar recursos. A aplicação é decidida no servidor; o item fica indisponível por um intervalo antes de reaparecer.
+Passe pelos coletáveis para recuperar recursos. Depois da coleta, o item desaparece por um intervalo antes de reaparecer.
 
 | Recurso | Efeito configurado | Reaparecimento padrão |
 | --- | --- | --- |
 | Vida | Recupera até 75, limitado a 100 de vida | 10 s |
 | Munição | Adiciona até 30 à arma equipada, limitado à reserva máxima | 10 s |
 | Granada | Adiciona uma granada | 10 s |
-| Melhoria de dano | Multiplica o dano de tiro por 1,5 por 10 s | 15 s |
-| Melhoria de cadência | Multiplica o intervalo dos disparos por 0,6 por 10 s | 15 s |
+| Melhoria de dano | Aumenta o dano de tiro em 50% por 10 s | 15 s |
+| Melhoria de cadência | Reduz o tempo entre disparos em 40% por 10 s | 15 s |
 
-Os valores são os recursos padrão; uma cena pode configurar recursos próprios. Um item de vida não é consumido se sua vida já está cheia. O de munição só é consumido quando aumenta o saldo da arma equipada.
+Esses são os valores padrão dos itens. Um item de vida não é consumido se sua vida já está cheia. O de munição só é consumido quando aumenta o saldo da arma equipada.
 
 ## Reconheça as melhorias temporárias
 
-As melhorias aparecem no HUD com duração restante e também afetam a apresentação do personagem. Dano maior e intervalo menor são efeitos diferentes: **0,6 multiplica o intervalo**, não o número de disparos.
+As melhorias aparecem no HUD com duração restante e também afetam a apresentação do personagem. Dano permite causar mais dano em cada acerto; cadência permite disparar com menos espera entre os tiros.
 
-Uma SMG com intervalo base de 0,1 s passa a um intervalo local de 0,06 s enquanto a melhoria de cadência está ativa.
+Aproveite o tempo indicado na tela: o efeito acaba depois de dez segundos. A munição continua sendo consumida a cada disparo.
 
 <GameImage src="/img/buffs-ativos-anotados.png" alt="Interface do jogo destacando os indicadores de melhorias temporárias e seus tempos restantes" caption="Indicadores de efeitos temporários durante a partida." />
 
 ## Após retornar
 
-A munição é preparada novamente para a arma selecionada no nascimento. Não trate o inventário como uma progressão permanente entre vidas ou partidas.
-
-<Source paths={['initial_project/Server/player/player_server_real.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Server/player/pickups/data', 'initial_project/Server/player/pickups/pickup.gd']} />
+Ao retornar, você recebe a munição inicial da arma escolhida. Os recursos acumulados não são uma progressão permanente entre vidas ou partidas.

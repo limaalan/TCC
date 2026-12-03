@@ -1,0 +1,44 @@
+---
+title: Conceitos para acompanhar o projeto
+---
+
+# Antes de abrir os scripts
+
+Pense em duas pessoas jogando Highrise. Cada uma abre uma janela do **cliente**, enquanto um terceiro processo, o **servidor dedicado**, mantém a sala e decide resultados de combate. O servidor pode estar na mesma máquina no teste local ou em outra máquina acessível pela rede.
+
+Este projeto implementa um jogo específico. Seus sistemas podem ser estudados e adaptados, mas não formam uma biblioteca independente pronta para criar qualquer jogo em rede. Os exemplos seguintes acompanham o Jump’n’Shoot que existe no repositório.
+
+## O mínimo de Godot
+
+| Conceito | Como aparece aqui |
+| --- | --- |
+| Nó | Unidade da árvore da cena: jogador, câmera, corpo físico ou controle de interface |
+| Cena (`.tscn`) | Árvore de nós que pode ser instanciada; há cenas de menu, jogador e mapa |
+| Script (`.gd`) | Comportamento associado aos nós, escrito em GDScript |
+| Recurso (`.tres`) | Dados reutilizáveis, como uma definição de arma |
+| Autoload | Nó carregado ao iniciar o projeto; o autoload `Server` tem implementações diferentes no cliente e no servidor |
+| `res://` | Raiz do projeto Godot aberto, não a raiz deste repositório |
+| `user://` | Diretório de dados persistidos pelo aplicativo, como as preferências do cliente |
+| Grupo | Nome usado para encontrar nós e chamar métodos; alguns nomes fazem parte da integração entre jogo e interface |
+
+Não é preciso dominar todos esses mecanismos para começar. Na primeira execução, observe o menu e a arena; depois procure a cena e o script responsáveis por cada etapa.
+
+## O mínimo de rede
+
+**Estado** descreve uma situação, como posição e orientação. **Evento** descreve algo que aconteceu, como escolher uma arma. Um **snapshot** reúne estados em um instante; não é uma imagem da tela.
+
+Uma **RPC** chama uma função em outro participante pela rede. O pedido demora para chegar, pode chegar em intervalos irregulares e depende do modo de envio. Por isso, a posição mostrada em duas telas não precisa coincidir no mesmo instante.
+
+**Autoridade** indica quem decide um resultado. Aqui essa responsabilidade varia: o cliente calcula o próprio deslocamento; o servidor controla munição, dano e pontuação. Receber uma posição no servidor não comprova que ela foi produzida por um cliente sem modificações.
+
+## Três perguntas para cada sistema
+
+1. **Onde começa?** Uma entrada do jogador, uma colisão ou o relógio da partida?
+2. **Quem decide?** O cliente apresenta uma previsão ou o servidor confirma o resultado?
+3. **Como os outros ficam sabendo?** Por um evento ou pelo próximo snapshot?
+
+Use essas perguntas ao ler o fluxo da partida, o movimento e o disparo. Elas conectam os arquivos às decisões que o jogador percebe.
+
+## Próximo passo
+
+[Prepare o ambiente e abra uma partida local](./environment.mdx). Depois acompanhe [do menu à arena](./match-flow.mdx), com os caminhos reais de cliente e servidor lado a lado.

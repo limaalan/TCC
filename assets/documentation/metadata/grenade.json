@@ -1,0 +1,20 @@
+{
+  "id": "grenade",
+  "title": "Granada",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/weapons/grenade/import/tomato.glb"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 40872,
+  "glbSha256": "d057d59b80ff34dde32be4e5b137beefd47e25649c49ba84405c03135ba65044",
+  "vertices": 1008,
+  "triangles": 704,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/weapons/grenade/import/tomato.glb": "bc1755847d548b6d4dc933296be98e8b2ccffec378e67d3fac4bfddf557eb146"
+  }
+}

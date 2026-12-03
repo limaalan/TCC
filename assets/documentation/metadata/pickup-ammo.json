@@ -1,0 +1,20 @@
+{
+  "id": "pickup-ammo",
+  "title": "Munição",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/ammo_pickup/import/ammo_pickup.glb"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 107688,
+  "glbSha256": "3699849a842b5a356ed1bd034fdb938c5615f3110d96b3523ae7efa48e9886d1",
+  "vertices": 2683,
+  "triangles": 1564,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/ammo_pickup/import/ammo_pickup.glb": "00f3e81828329fe3612ff61f098657ab0743de9b8f966f056231e05a1410c5da"
+  }
+}

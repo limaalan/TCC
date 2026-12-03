@@ -1,0 +1,21 @@
+{
+  "id": "pistol",
+  "title": "Pistola",
+  "rotateZ": 90,
+  "sources": [
+    "initial_project/Client/assets/meus_assets/weapons/pistol/import/pistol_dart1.glb"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 61236,
+  "glbSha256": "2b4bbeed529f94d8b377ddb33ada2711d5ddf799db2a56f779f4b9a72fe11151",
+  "vertices": 1482,
+  "triangles": 1648,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/weapons/pistol/import/pistol_dart1.glb": "9e8e7034f6fabc335af4aa5aa6bde9e5428d6707317494f9a50e8aa7aa7a76a7"
+  }
+}

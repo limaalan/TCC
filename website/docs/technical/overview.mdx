@@ -10,6 +10,21 @@ Jump’n’Shoot é um FPS multijogador 3D desenvolvido como TCC do Bacharelado 
 
 Este portal complementa o relatório acadêmico. O foco aqui é **encontrar o sistema, entender seu comportamento e experimentar os conceitos**. As fontes do relatório continuam em `docs/report/main.tex` e seus arquivos incluídos.
 
+O resultado desenvolvido é um jogo e um estudo de caso de sua implementação em rede. O repositório não oferece um pacote genérico de multiplayer com API independente. Reaproveitar uma parte exige compreender seus contratos, cenas e limites.
+
+## Percurso de leitura
+
+Se esta é sua primeira visita, siga esta sequência. Cada etapa parte de um comportamento visível e leva aos arquivos responsáveis por ele.
+
+1. [Conceitos para acompanhar o projeto](./foundations.mdx): cenas, scripts, estados, eventos e autoridade.
+2. [Ambiente e execução local](./environment.mdx): servidor e dois clientes na mesma máquina.
+3. [Acompanhe uma partida](./match-flow.mdx): do pedido no menu à entrada em Highrise.
+4. [Arquitetura](./architecture.mdx): localize as responsabilidades que apareceram no percurso.
+5. [Um movimento atravessa a rede](./movement-flow.mdx): siga uma posição até a outra tela; depois experimente [interpolação](./interpolation.mdx).
+6. [Do clique ao acerto](./shot-flow.mdx): separe resposta local e resultado; depois explore [compensação de latência](./lag-compensation.mdx).
+
+Ao terminar esse percurso, use as páginas de sistemas, produção e infraestrutura como consulta para uma alteração concreta. Os guias operacionais originais permanecem ao final da navegação.
+
 ## Comece pelo seu objetivo
 
 | Objetivo | Leitura |

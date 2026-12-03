@@ -32,10 +32,20 @@ function AutomaticLabel({automatic}: {automatic: boolean}) {
   return <>Semiautomática</>;
 }
 
-export function WeaponStats() {
+function WeaponPicture({slug, name}: {slug: string; name: string}) {
+  return <img className="weapon-picture" src={useBaseUrl(`/img/produced/${slug}.webp`)} alt={`Modelo da ${name.toLowerCase()}`} loading="lazy"/>;
+}
+
+function WeaponSource({show, source}: {show: boolean; source: string}) {
+  if (!show) return null;
+  return <Link href={sourceUrl(source)}>Ver definição no código</Link>;
+}
+
+export function WeaponStats({showSources = false}: {showSources?: boolean}) {
   return <div className="weapon-grid">{weapons.map(weapon => <article className="weapon-card" key={weapon.slug}>
+    <WeaponPicture slug={weapon.slug} name={weapon.name}/>
     <div className="weapon-title"><span className="eyebrow">Slot {weapon.slot}</span><h3>{weapon.name}</h3><span className="weapon-mode"><AutomaticLabel automatic={weapon.automatic}/></span></div>
-    <dl><div><dt>Dano base / traço</dt><dd>{weapon.damage}</dd></div><div><dt>Traços / disparo</dt><dd>{weapon.projectiles}</dd></div><div><dt>Intervalo</dt><dd>{weapon.cooldown} s</dd></div><div><dt>Munição inicial / máxima</dt><dd>{weapon.startAmmo} / {weapon.maxAmmo}</dd></div></dl>
-    <Link href={`https://github.com/limaalan/TCC/blob/doc-site/${weapon.source}`}>Ver definição no código</Link>
+    <dl><div><dt>Dano base / impacto</dt><dd>{weapon.damage}</dd></div><div><dt>Impactos possíveis / disparo</dt><dd>{weapon.projectiles}</dd></div><div><dt>Intervalo</dt><dd>{weapon.cooldown} s</dd></div><div><dt>Munição inicial / máxima</dt><dd>{weapon.startAmmo} / {weapon.maxAmmo}</dd></div></dl>
+    <WeaponSource show={showSources} source={weapon.source}/>
   </article>)}</div>;
 }
