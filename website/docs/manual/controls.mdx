@@ -2,33 +2,25 @@
 title: Controles
 ---
 
-import {GameImage} from '@site/src/components/Media';
-
 # Controles
 
-Você pode jogar com teclado e mouse ou controle. Os nomes dos botões abaixo seguem o layout Xbox; símbolos e rótulos variam por dispositivo.
+import {GameImage} from '@site/src/components/Media';
 
-<GameImage src="/img/produced/controller.svg" alt="Diagrama de um controle: analógico esquerdo move e, ao pressionar, corre; direito mira; A salta; LB ou B lança granada; RT ou RB dispara; direcional troca arma; Menu pausa." caption={<>Localização dos comandos no controle. Para o salto duplo, pressione <code>A</code> novamente durante o salto.</>} />
+O jogo aceita teclado e mouse ou controle. Os nomes dos botões seguem o layout Xbox.
+
+<GameImage src="/img/produced/controller.svg" alt="Diagrama dos comandos no controle Xbox" caption="Comandos no controle." />
 
 | Ação | Teclado e mouse | Controle |
 | --- | --- | --- |
 | Mover | `W`, `A`, `S`, `D` | Analógico esquerdo |
-| Olhar / mirar | Mouse | Analógico direito |
+| Mirar | Mouse | Analógico direito |
 | Correr | Segurar `Shift` | Pressionar analógico esquerdo (`L3`) |
 | Saltar | `Espaço` | `A` |
-| Disparar | `Botão esquerdo` | Gatilho direito (`RT`) ou superior direito (`RB`) |
-| Lançar granada | `Q` | Superior esquerdo (`LB`) ou `B` |
-| Pistola / SMG / espingarda | `1` / `2` / `3` | Direcional esquerdo e direito percorre as armas |
-| Pausa | `Esc` | `Start` / `Menu` |
+| Disparar | Botão esquerdo | `RT` ou `RB` |
+| Lançar granada | `Q` | `LB` ou `B` |
+| Selecionar arma | `1` / `2` / `3` | Direcional esquerdo/direito |
+| Pausar | `Esc` | `Start` / `Menu` |
 
-## Saltar duas vezes
+Nos menus, `A` confirma e `B` cancela quando disponível. Os controles são fixos nesta versão.
 
-Pressione o comando de salto novamente no ar para usar o segundo salto. Voltar ao chão restaura a contagem. As plataformas de impulso também restauram os saltos.
-
-## Disparar e trocar
-
-A SMG continua disparando enquanto o comando está pressionado. Pistola e espingarda exigem novos acionamentos. Cada arma possui sua própria reserva de munição; trocar de arma não cria munição.
-
-## Navegar nos menus
-
-Use o controle para selecionar as opções dos menus. `A` confirma e `B` cancela onde a tela oferece essa ação. Nesta versão, os comandos são fixos.
+Veja também [Movimentação](./movement.mdx) e [Armas e granadas](./weapons.mdx).

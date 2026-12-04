@@ -34,4 +34,4 @@ Os Compose atuais não encaminham essas variáveis nem montam um volume específ
 
 Defina a unidade, a origem e a frequência do indicador. Atualize o coletor em `initial_project/Server/server/server_metrics_collector.gd` e a serialização em `initial_project/shared/metrics/network_metrics_logger.gd`, preservando os nomes dos campos existentes.
 
-O [guia do piloto](how_to/run-load-pilot.md) descreve a coleta no ensaio de uma sala e a identificação dos seus resultados.
+A página de [testes com bots](https://limaalan.github.io/TCC/technical/testing) apresenta o procedimento inicial. O [guia do piloto](how_to/run-load-pilot.md) descreve a coleta no ensaio de uma sala e a identificação dos seus resultados.

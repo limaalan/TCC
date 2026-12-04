@@ -1,0 +1,44 @@
+---
+title: Testes com bots
+---
+
+# Testes com bots
+
+import {Source} from '@site/src/components/Media';
+
+O piloto executa o servidor e clientes reais com Godot, usando bots em processos headless. Permite exercitar conexão, formação da sala, movimento, disparos e renascimento sem reunir jogadores manualmente.
+
+## Executar
+
+Prepare o [ambiente de desenvolvimento](./environment.mdx), instale Python 3 e deixe a Godot 4.5.1 no PATH. Na raiz:
+
+```bash
+python scripts/run_loadtest.py --players 8 --preset koth_highrise --duration 300 --warmup 30
+```
+
+Para participar com sete bots e um cliente gráfico:
+
+```bash
+python scripts/run_loadtest.py --players 8 --human --preset koth_highrise --duration 300 --warmup 30
+```
+
+`--players` é a quantidade total. Use `--preset tdm_highrise` para TDM, `--godot` para indicar outro caminho da engine e `--logs` para escolher uma pasta nova. Sem `--human`, todos são bots.
+
+O launcher inicia processos, aguarda a sala, executa o aquecimento e coleta dados. A configuração experimental admite 2–64 participantes e reutiliza nascimentos acima de oito; não altera os defaults normais nem comprova capacidade.
+
+## Resultados
+
+Os arquivos ficam em `build/loadtest/`, salvo diretório indicado por `--logs`.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `summary.json` | Parâmetros, versão, participantes e estado da rodada |
+| `server-metrics/*.csv` | Indicadores do servidor |
+| `bot-*.csv` | Atividade dos bots |
+| `*.log` | Diagnóstico dos processos |
+
+Uma execução concluída confirma os caminhos exercitados pelo piloto, não fluidez gráfica ou capacidade máxima. Para opções completas, testes remotos e janela de coleta, consulte o [guia do piloto](https://github.com/limaalan/TCC/blob/doc-site/docs/how_to/run-load-pilot.md) e [Métricas e CSV](./reference/metrics.md).
+
+Após alterações, confira manualmente os comportamentos afetados nos dois modos. Bots headless não substituem a observação de imagem, som e controles.
+
+<Source paths={["scripts/run_loadtest.py","docs/how_to/run-load-pilot.md","initial_project/Server/server/server_metrics_collector.gd"]} />

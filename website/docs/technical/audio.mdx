@@ -10,7 +10,7 @@ Disparo, aterrissagem e coleta produzem respostas sonoras que ajudam a reconhece
 
 ## Origem dos efeitos
 
-Os avisos do projeto registram que os áudios foram gerados pelo autor com **Stable Audio Open 1.0 executado localmente**. O repositório preserva os arquivos usados no jogo; os termos e a procedência estão em [Créditos e recursos](./credits.mdx).
+Os avisos do projeto registram que os áudios foram gerados pelo autor com **Stable Audio Open 1.0 executado localmente**. A geração local permite experimentar efeitos antes de selecionar os arquivos para integração. O repositório preserva os arquivos usados no jogo; os termos e a procedência estão em [Créditos e recursos](./credits.mdx).
 
 ## Integração dos recursos de áudio
 
@@ -26,13 +26,7 @@ Por exemplo, a apresentação do disparo escolhe o efeito da arma; o ritmo da SM
 
 <AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito usado na apresentação do disparo da pistola." />
 <AudioPreview src="/audio/smg_sound.wav" title="Submetralhadora" description="Amostra da SMG; a repetição acompanha os disparos." />
-<AudioPreview src="/audio/shotgun_sound.wav" title="Espingarda" description="Efeito associado ao disparo da espingarda." />
+<AudioPreview src="/audio/shotgun_sound.wav" title="Escopeta" description="Efeito associado ao disparo da escopeta." />
 <AudioPreview src="/audio/jump_land.ogg" title="Aterrissagem" description="Resposta ao voltar ao chão após um salto." />
-
-## Substituição de efeitos
-
-Localize o recurso na biblioteca e seus consumidores antes de substituí-lo. Preserve o identificador usado pelas chamadas. Em uma partida, confira volume, duração, repetição e a apresentação para jogador local e remoto.
-
-Teste os controles de volume geral, música e efeitos. Para sons posicionais, observe a percepção conforme a posição na arena. A mudança deve preservar as regras de combate e alterar apenas a apresentação pretendida.
 
 <Source paths={['initial_project/Client/game/audio', 'initial_project/Client/assets/audio/sfx', 'initial_project/Client/game/settings_manager.gd', 'THIRD_PARTY_NOTICES.md']} />

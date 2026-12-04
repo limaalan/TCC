@@ -1,37 +1,42 @@
 ---
-title: Baixar e abrir o jogo
+title: Instalação e primeira partida
 ---
 
-# Baixar e abrir o jogo
+# Instalação e primeira partida
 
-Baixe o **cliente de Jump’n’Shoot** para Windows ou Linux de 64 bits. Use a versão indicada por quem está organizando a partida.
+import {GameImage} from '@site/src/components/Media';
 
-## Escolher o download
+## Baixe o cliente
 
-1. Abra o [GitHub Releases](https://github.com/limaalan/TCC/releases).
-2. Na versão desejada, expanda `Assets` para ver os arquivos disponíveis.
-3. Escolha o pacote do seu sistema:
+Abra o [GitHub Releases](https://github.com/limaalan/TCC/releases) e expanda `Assets` na versão indicada pelo organizador da partida. Extraia o pacote inteiro para uma pasta.
 
-| Sistema | Arquivo do cliente |
+| Sistema | Pacote |
 | --- | --- |
 | Windows | `jumpnshoot-client-windows-x86_64-….zip` |
 | Linux | `jumpnshoot-client-linux-x86_64-….tar.gz` |
 
-## Abrir no Windows
-
-1. Extraia o ZIP inteiro em uma pasta.
-2. Abra **`jumpnshoot-client.exe`**.
-3. Mantenha os demais arquivos do pacote nessa mesma pasta.
-
-## Abrir no Linux
-
-Extraia o pacote e abra um terminal na pasta extraída. Execute:
+No Windows, abra `jumpnshoot-client.exe`. No Linux, abra um terminal na pasta extraída:
 
 ```bash
 chmod +x ./jumpnshoot-client.x86_64
 ./jumpnshoot-client.x86_64
 ```
 
-## Próximo passo
+## Conecte-se e jogue
 
-Tenha em mãos o endereço e a porta fornecidos por quem está organizando a partida. Siga [Entrando em uma partida](./join.mdx) para preencher esses dados e começar a jogar.
+1. Em `Configurações`, informe o endereço e a porta fornecidos pelo organizador. O jogo salva esses dados.
+2. Volte ao menu, informe seu nome e escolha um modo.
+3. Acione `Quickplay`. São necessários dois jogadores no mesmo modo para começar.
+4. Aguarde o carregamento, escolha sua arma e entre na partida.
+
+<GameImage src="/img/menu-principal.png" alt="Menu com nome, modo e Quickplay" caption="Menu principal." />
+
+A partida continua enquanto o menu de pausa está aberto. Ao terminar, a tela de resultado permite consultar o placar e voltar ao menu.
+
+## Problemas de conexão
+
+- Confira endereço, porta e versão do cliente.
+- Confirme que o servidor está ativo.
+- Se a busca não terminar, confirme que a outra pessoa escolheu o mesmo modo.
+
+Para hospedar sua própria partida, veja [Executar um servidor](../technical/server-run.mdx).

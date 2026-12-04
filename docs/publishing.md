@@ -29,7 +29,7 @@ O workflow exige que o commit da tag pertença à `main` e rejeita uma release j
 | Variável `VPS_DEPLOY_DIR` | Diretório remoto; padrão `/opt/jumpnshoot`. |
 | Variável `VPS_GAME_PORT` | Porta UDP publicada; padrão `7777`. |
 
-`scripts/deploy-vps.sh` chama o procedimento de deploy; `scripts/deploy_server.py` administra a imagem, verifica o serviço e oferece rollback. `compose.prod.yaml` recebe a imagem pronta por `SERVER_IMAGE`. Não inclua credenciais no repositório.
+O deploy via SSH executa na VPS o procedimento de atualização do contêiner com a imagem já publicada. `scripts/deploy-vps.sh` chama o procedimento de deploy; `scripts/deploy_server.py` administra a imagem, verifica o serviço e oferece rollback. `compose.prod.yaml` recebe a imagem pronta por `SERVER_IMAGE`. Não inclua credenciais no repositório.
 
 ## Cache e diagnóstico
 

@@ -1,35 +1,20 @@
 ---
-title: Highrise
+title: Mapas
 ---
 
+# Mapas
+
 import {GameImage} from '@site/src/components/Media';
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
-# Highrise
+## Highrise
 
-Highrise é a arena dos dois modos atuais. A construção tem vários pavimentos, passagens, plataformas de impulso e itens para coletar. No King of the Hill, também há uma zona para controlar.
+Highrise é a arena disponível nos dois modos de jogo. Possui três pavimentos conectados por passagens e plataformas de impulso, além de coletáveis distribuídos pela área jogável. No KOTH, a arena inclui uma zona de controle.
 
-<GameImage src="/img/mapa_vertical.png" alt="Visão da estrutura de Highrise, com pavimentos em diferentes alturas" caption="Observe as passagens e a sobreposição dos pavimentos." />
+<ModelExplorer group="map" audience="player" />
 
-## Seu primeiro percurso
+O modelo mostra a estrutura dos pavimentos e suas aberturas. Não inclui coletáveis, plataformas funcionais ou objetivos.
 
-1. **Observe os acessos ao andar de cima.** Use as plataformas de impulso e aproveite o salto duplo para ajustar a chegada.
-2. **Reconheça um item antes de precisar dele.** Procure as caixas de vida e munição e identifique um caminho de volta até elas.
-3. **Planeje a aterrissagem.** Olhe o pavimento de destino antes de atravessar um vão ou se lançar.
-4. **Mude de altura durante o combate.** As passagens permitem procurar outra linha de visão ou sair de uma posição exposta.
+<GameImage src="/img/mapa_vertical.png" alt="Estrutura vertical de Highrise" caption="Visão da arena no jogo." />
 
-## Jogando pelo objetivo
-
-No TDM, observe também os pavimentos acima e abaixo: o adversário pode se aproximar por outra altura. No KOTH, acompanhe o indicador da zona e dispute a área para interromper o avanço da equipe adversária.
-
-<GameImage src="/img/hud-koth-anotada.png" alt="Captura real da partida KOTH com indicadores da zona no HUD" caption="Durante o KOTH, use o indicador da zona para acompanhar a disputa pelo objetivo." />
-
-## Reconheça os elementos
-
-| Elemento | O que fazer |
-| --- | --- |
-| Plataformas de impulso | Use para alcançar outra altura; prepare-se para corrigir o salto. |
-| Caixas de vida e munição | Passe por elas para recuperar o recurso de que precisa. |
-| Granada em forma de tomate | Colete para repor uma granada. |
-| Estrela e raio | Aproveite as melhorias temporárias de dano e cadência. |
-
-[Veja os efeitos dos coletáveis](./resources.mdx) e [compare as armas](./weapons.mdx).
+As mecânicas de deslocamento estão em [Movimentação](./movement.mdx).

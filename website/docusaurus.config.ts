@@ -17,7 +17,7 @@ const config: Config = {
   presets: [['classic', {
     docs: {sidebarPath: './sidebars.ts', routeBasePath: '/', editUrl: 'https://github.com/limaalan/TCC/edit/doc-site/website/'},
     blog: false,
-    theme: {customCss: './src/css/custom.css'},
+    theme: {customCss: ['./src/css/custom.css', './src/css/sidebar-icons.css']},
     sitemap: false,
   } satisfies Options]],
   themeConfig: {

@@ -2,56 +2,35 @@
 title: Ciclo de uma partida
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
-
 # Ciclo de uma partida
 
-Esta página descreve a conexão do cliente, a formação da sala, o carregamento do mapa, a seleção de arma e o início da partida. Os trechos podem ser verificados com [um servidor e dois clientes locais](./environment.mdx), acionando `Quickplay` em ambos.
+import {GameImage, Source} from '@site/src/components/Media';
 
-<GameImage src="/img/produced/match-flow.svg" alt="Cinco etapas: conectar, encontrar sala, carregar Highrise, escolher arma e jogar" caption="Fluxo normal de uma partida. As responsabilidades são detalhadas a seguir." />
+O servidor mantém salas independentes, cada uma com participantes, mapa, configuração e modo de jogo. Conectar-se à rede não significa estar em uma partida.
 
-## 1. O cliente abre o menu e prepara a conexão
+<GameImage src="/img/produced/match-flow.svg" alt="Fluxo de conexão, sala, carregamento, escolha de arma e partida" caption="Preparação de uma partida." />
 
-`Client/game/local_game_scene_manager.gd` carrega o menu principal. As preferências persistidas fornecem o endpoint ao autoload `Client/server/server.gd`. O endereço inicial é vazio: informe `127.0.0.1` para um teste inteiramente local.
+## Estados da sala
 
-O menu reúne nome e predefinição. `try_connect_client_to_lobby()` encaminha esses dados por `c_try_connect_client_to_lobby.rpc_id(1, ...)`. O identificador `1` representa o servidor nessa sessão multijogador.
+| Estado | Responsabilidade | Transição |
+| --- | --- | --- |
+| IDLE | Aceitar pedidos compatíveis | Lotação atingida |
+| LOCKED | Coordenar carregamento e escolha de armas | Participantes prontos |
+| GAME | Atualizar a partida e suas regras | Condição de encerramento |
+| FINISHED | Enviar resultado e limpar a sala | Remoção da sala |
 
-**Observe:** dois clientes conectados ainda precisam pedir o mesmo modo. Uma conexão de rede, por si só, não coloca o jogador em uma partida.
+A configuração atual admite dois participantes por sala. Não há entrada depois que a sala deixa IDLE.
 
-## 2. O servidor encontra ou cria uma sala
+## Preparação
 
-`Server/server/server.gd` recebe o pedido e procura uma sala compatível. `Server/server/lobby.gd` administra os participantes, as equipes e a preparação da partida. As predefinições compartilhadas atuais exigem dois participantes no total.
+O cliente envia nome e preset. O servidor encontra ou cria uma sala compatível e, quando completa a lotação, solicita o carregamento do mapa. Cada cliente informa que sua cena está pronta; em seguida, os jogadores escolhem as armas.
 
-Somente salas em **IDLE** aceitam entrada. Ao alcançar a lotação, a sala passa a **LOCKED** e coordena os clientes antes do carregamento. Esses estados evitam misturar formação de sala com uma partida já iniciada.
+O servidor cria as representações dos jogadores, prepara os inventários e libera a partida.
 
-**Observe:** abrir um único cliente deixa a busca esperando. Reduzir a lotação não implementa entrada tardia em uma partida.
+## Execução e encerramento
 
-## 3. Cada projeto carrega sua representação de Highrise
+Durante o confronto, a sala distribui snapshots e eventos e encaminha atualizações ao modo de jogo. Meta, tempo ou desconexão podem encerrar a partida conforme as regras do modo. Morte e renascimento ocorrem sem reiniciar a sala.
 
-O servidor inicia o carregamento e envia `s_start_loading_map`. No cliente, o `MapRegistry` resolve o identificador e instancia a cena visual. Ao receber o sinal de mapa pronto, a sala do cliente responde com `c_map_ready`.
+O contrato que separa as regras específicas da infraestrutura da sala está em [Modos de jogo e regras](./modes.mdx).
 
-O servidor também precisa de sua cena: colisões, nascimentos, coletáveis e objetivos. Uma janela mostra a arena; o processo dedicado mantém os elementos necessários às regras. Veja a separação em [Mapas](./maps.mdx).
-
-## 4. Seleção de arma e criação do jogador
-
-A sala solicita a seleção e recebe `c_weapon_selected`. O servidor cria as representações dos jogadores e prepara o inventário da arma escolhida. O cliente recebe os dados de nascimento e distingue o jogador local dos remotos.
-
-Quando a preparação termina, `s_start_match` libera o personagem local e habilita o processamento da sala no cliente. Agora o movimento local gera estados e os snapshots recebidos passam a alimentar a apresentação remota.
-
-## 5. Atualização das regras e encerramento
-
-A sala chama o modo de jogo: TDM acompanha mortes adversárias; KOTH acumula controle exclusivo da zona. Meta, tempo ou condições de encerramento levam ao resultado. Uma morte durante a partida abre uma espera de cinco segundos antes de nova escolha de arma; não reinicia toda a sala.
-
-## Verificação em uma partida local
-
-| Ação no teste local | Ponto para inspecionar |
-| --- | --- |
-| Abra o primeiro cliente e use `Quickplay` | `Server/server/server.gd`: pedido de entrada |
-| Faça o mesmo no segundo, com o mesmo modo | `Server/server/lobby.gd`: bloqueio e carregamento |
-| Aguarde Highrise | `Client/server/lobby.gd`: `s_start_loading_map` e `map_ready` |
-| Escolha as armas nos dois clientes | `c_weapon_selected`, criação e início |
-| Ande com um cliente e observe o outro | [Replicação das ações dos jogadores](./movement-flow.mdx) |
-
-Breakpoints que param um processo também interrompem seu trabalho de rede. Retome a execução para observar o fluxo completo; não interprete o tempo parado no depurador como medida de latência.
-
-<Source paths={['initial_project/Client/game/local_game_scene_manager.gd', 'initial_project/Client/server/server.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Server/server/server.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/shared/match_preset_registry.gd']} />
+<Source paths={["initial_project/Client/game/local_game_scene_manager.gd","initial_project/Client/server/lobby.gd","initial_project/Server/server/server.gd","initial_project/Server/server/lobby.gd","initial_project/shared/match_preset_registry.gd"]} />

@@ -1,46 +1,24 @@
 ---
-title: Processamento e replicação dos disparos
+title: Processamento de disparos
 ---
+
+# Processamento de disparos
 
 import {Source} from '@site/src/components/Media';
 import ShotFlow from '@site/src/components/ShotFlow';
 
-# Processamento e replicação dos disparos
-
-O cliente detecta o disparo, apresenta os efeitos da arma e envia o pedido ao servidor. O servidor verifica a munição, calcula as colisões e aplica o dano. As alterações são comunicadas aos clientes. A replicação de movimento, orientação e animação é descrita em [Replicação das ações dos jogadores](./movement-flow.mdx).
+O feedback de um disparo é imediato no cliente, mas seu resultado depende do servidor.
 
 <ShotFlow />
 
-## 1. Entrada e efeitos locais
+## Contrato do disparo
 
-`PlayerLocal.check_shoot_input()` encaminha pressionar e soltar o gatilho. A apresentação da arma controla o intervalo local, o efeito e a antecipação de consumo de munição. A sala do cliente, em `local_shot_fired()`, envia o timestamp ajustado pelo desvio de relógio e o estado do atirador.
+A solicitação contém o timestamp convertido para o relógio do servidor e o estado do atirador. O servidor identifica o remetente, recupera sua arma equipada, valida o formato e confirma o consumo de munição. Sem saldo, interrompe a solicitação e comunica o inventário.
 
-Os efeitos visuais e sonoros são reproduzidos sem esperar a resposta do servidor. A aplicação de dano depende do processamento no servidor.
+## Colisões e resultado
 
-## 2. Validação do pedido e consumo de munição
+O servidor consulta representações históricas dos alvos, aguarda a atualização de física e executa os raycasts. A [compensação de latência](./lag-compensation.mdx) explica a escolha do instante histórico; [Combate e inventário](./combat.mdx) detalha dispersão, dano e recursos.
 
-`Server/server/lobby.gd::c_shot_fired()` identifica o remetente, verifica o jogador e o formato do estado. A arma usada vem dos dados que o servidor mantém para esse participante. Sem munição, o pedido é interrompido e o saldo é comunicado de volta.
+As atualizações de munição, vida e efeitos chegam aos clientes por mensagens específicas. A cadência permanece local, conforme a [tabela de autoridade](./network.mdx#quem-decide-o-quê).
 
-O servidor consome uma unidade por disparo e confirma o saldo. O intervalo de tiro é aplicado apenas no cliente; esse RPC não valida a cadência dos pedidos recebidos. Essa restrição é descrita em [Limitações](./limitations.mdx).
-
-## 3. Consulta ao histórico de posições
-
-`calculate_shot_results()` calcula `target_time = time_stamp - 100`. O desconto acompanha o buffer de apresentação remota. A referência é o **timestamp enviado**, não o instante em que o pedido chegou ao servidor.
-
-O código procura no histórico um estado estritamente anterior à referência e reposiciona representações auxiliares de colisão dos personagens. O atirador usa os dados enviados no disparo. Após aguardar uma atualização da física, o servidor faz os raycasts.
-
-Isso consulta colisões em uma configuração histórica. Não reverte todas as entidades, eventos ou a simulação inteira. O histórico é discreto e pode não representar exatamente o instante desejado.
-
-## 4. Cálculo de colisões e dano
-
-Cada traço usa dispersão e alcance. O resultado considera região atingida, distância e melhoria de dano; os tiros ignoram hitboxes do mesmo time. Se a vida chega a zero, o fluxo de morte atualiza o placar e prepara a espera de retorno.
-
-Granadas seguem outro caminho: possuem corpo físico no servidor e dano de área. A explosão pode atingir aliados e o lançador; sua regra de equipe difere da usada pelos tiros.
-
-## 5. Atualização dos clientes
-
-O servidor comunica as alterações de munição, efeitos, vida e morte por mensagens específicas. Os clientes usam essas mensagens para atualizar o HUD e as representações dos jogadores.
-
-Para visualizar a diferença entre testar contra o alvo corrente e consultar o histórico, siga para [Compensação de latência](./lag-compensation.mdx). Os detalhes de dano, inventário e granadas ficam em [Sistemas de jogo](./systems.mdx).
-
-<Source paths={['initial_project/Client/player/local/player_local.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/weapons', 'initial_project/Server/server/lobby.gd', 'initial_project/shared/weapons/weapon_ammo_inventory.gd']} />
+<Source paths={["initial_project/Client/player/local/player_local.gd","initial_project/Client/server/lobby.gd","initial_project/Client/player/weapons","initial_project/Server/server/lobby.gd","initial_project/shared/weapons/weapon_ammo_inventory.gd"]} />

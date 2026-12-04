@@ -35,7 +35,7 @@ export function InterpolationDemo() {
   return <section className="network-demo" aria-label="Simulação de interpolação">
     <div className="demo-heading"><span className="eyebrow">Simulação didática</span><h3>Interpolação entre snapshots</h3><p>Compare os mesmos estados discretos, com e sem interpolação.</p></div>
     <div className="demo-controls">
-      <Range id="interp-latency" label="Trânsito de ida" value={latency} max={300} change={setLatency}/>
+      <Range id="interp-latency" label="Latência de ida" value={latency} max={300} change={setLatency}/>
       <Range id="interp-buffer" label="Buffer de apresentação" value={buffer} max={500} change={setBuffer}/>
       <Range id="interp-rate" label="Snapshots" value={hz} min={5} max={40} step={5} unit="Hz" change={setHz}/>
     </div>
@@ -50,8 +50,8 @@ export function InterpolationDemo() {
       <Marker position={frame.interpolated.position} y={195} className="marker-interpolated"/>
     </svg></div>
     <p className="demo-status" role="status">{frame.interpolated.status}</p>
-    <PairInfo pair={frame.interpolated.pair} alpha={frame.interpolated.alpha}/>
-    <p className="demo-note">Simulação didática em React; não executa a Godot. Sem perda, jitter ou desvio de relógio. O buffer é contado a partir de agora, separado do trânsito de ida. A animação começa automaticamente. Use Pausar para inspecionar os estados e Reiniciar para observar o aquecimento.</p>
+    {!clock.playing && <PairInfo pair={frame.interpolated.pair} alpha={frame.interpolated.alpha}/>}
+    <p className="demo-note">Simulação sintética: sem perda de pacotes, jitter ou desvio de relógio. Pause para inspecionar os valores; reinicie para observar a chegada dos primeiros snapshots.</p>
   </section>;
 }
 
@@ -61,7 +61,7 @@ export function LagCompensationDemo() {
   const frame = rewind(10000, latency, buffer);
   return <section className="network-demo" aria-label="Simulação de compensação de latência">
     <div className="demo-heading"><span className="eyebrow">Simulação didática</span><h3>Compensação de latência dos disparos</h3><p>Compare a verificação do disparo contra a posição corrente e contra o estado histórico. Altere a latência e o buffer de apresentação nos controles.</p></div>
-    <div className="demo-controls"><Range id="lag-latency" label="Trânsito de ida" value={latency} max={300} change={setLatency}/><Range id="lag-buffer" label="Buffer de apresentação" value={buffer} max={250} change={setBuffer}/></div>
+    <div className="demo-controls"><Range id="lag-latency" label="Latência de ida" value={latency} max={300} change={setLatency}/><Range id="lag-buffer" label="Buffer de apresentação" value={buffer} max={250} change={setBuffer}/></div>
     <ol className="event-timeline"><li><b>{seconds(frame.target)}</b><span>Instante apresentado / alvo da consulta</span></li><li><b>{seconds(frame.shot)}</b><span>Disparo no cliente</span></li><li><b>{seconds(frame.received)}</b><span>Recepção no servidor</span></li></ol>
     <div className="demo-viewport" tabIndex={0} role="region" aria-label="Trilhas do disparo; role horizontalmente em telas pequenas"><svg className="demo-track" viewBox="0 0 700 240" role="img" aria-label="Comparação da posição corrente, posição vista e estado histórico do alvo">
       <path d="M32 35H668 M32 115H668 M32 195H668" className="track-line"/>
@@ -71,6 +71,6 @@ export function LagCompensationDemo() {
     </svg></div>
     <div className="demo-results"><p><b>Estado corrente</b><br/>{hitLabel(frame.currentHit)}</p><p><b>Estado histórico</b><br/>{hitLabel(frame.historicalHit)}</p></div>
     <p className="demo-detail">Consulta: {seconds(frame.shot)} − {buffer} ms = <b>{seconds(frame.target)}</b>. Estado discreto selecionado: <b>{seconds(frame.historical.time)}</b>.</p>
-    <p className="demo-note">Simulação didática, não execução da Godot. A linha tracejada representa a mira; a tolerância de acerto é ilustrativa. O histórico usa marcas de 50 ms e escolhe o estado estritamente anterior ao alvo, aproximando a consulta do jogo. O instante visto é idealizado; o jogo depende dos snapshots disponíveis. Alterar o buffer aqui é didático: o jogo usa 100 ms fixos em ambos os lados.</p>
+    <p className="demo-note">Simulação sintética: a linha tracejada representa a mira e a tolerância é ilustrativa. O histórico usa amostras de 50 ms; o jogo usa buffer fixo de 100 ms.</p>
   </section>;
 }

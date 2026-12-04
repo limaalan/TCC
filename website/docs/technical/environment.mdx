@@ -6,13 +6,13 @@ import {Source} from '@site/src/components/Media';
 
 # Ambiente de desenvolvimento
 
-O objetivo é abrir o código de Jump’n’Shoot e chegar a uma partida com um servidor e dois clientes locais. Para hospedar com pacotes prontos, use [Executar um servidor pronto](./server-run.mdx).
+Execute o código-fonte com um servidor e dois clientes locais. Para hospedar com pacotes prontos, use [Executar um servidor](./server-run.mdx).
 
 ## 1. Prepare as ferramentas
 
 Use **Godot 4.5.1 standard**, a versão fixada pelo build, e Git para obter o repositório. Separe três processos durante o teste: servidor e dois clientes.
 
-Cliente e servidor são projetos Godot independentes. Cada um tem seu `project.godot`, árvore de cenas e cache `.godot/`. [Conceitos para acompanhar o projeto](./foundations.mdx) apresenta esses termos.
+Cliente e servidor são projetos Godot independentes. Cada um tem seu `project.godot`, árvore de cenas e cache `.godot/`. [Conceitos da Godot](./foundations.mdx) apresenta esses termos.
 
 ## 2. Obtenha o código e prepare shared
 
@@ -63,21 +63,19 @@ godot --path initial_project/Client
 
 Nos dois clientes, configure **127.0.0.1** e porta **7777**, informe os nomes, selecione o mesmo modo e acione `Quickplay`. Aguarde a formação da sala e escolha as armas.
 
-## 5. Confira o resultado
-
-Você deve conseguir mover um personagem e vê-lo na outra janela, disparar, coletar recursos e retornar após uma morte. Repita TDM e KOTH ao verificar uma alteração de regras. A pausa de um cliente mantém a partida em andamento.
+## Diagnóstico
 
 | Sintoma | Primeira conferência |
 | --- | --- |
 | Recurso de shared não encontrado | Links e origem `initial_project/shared/` |
-| Falha ao conectar | Servidor ativo e endpoint salvo no cliente |
-| Busca permanece esperando | Dois participantes e o mesmo modo |
-| Cenário ou jogador não aparece | Erros de importação e console dos dois projetos |
+| Falha ao conectar | Servidor ativo e endpoint salvo |
+| Busca permanece esperando | Dois participantes no mesmo modo |
+| Cenário ou jogador não aparece | Importação e console dos projetos |
 
-O cliente persiste as preferências em `user://settings.cfg`. O endereço inicial é vazio; alterar `default_settings.cfg` não substitui preferências já salvas. Detalhes ficam no [guia de configuração](./reference/configuration.md).
+O cliente persiste preferências em `user://settings.cfg`; alterar `default_settings.cfg` não substitui um perfil salvo. Veja [Configuração](./reference/configuration.md).
 
-## Continue a leitura
+## Próximos passos
 
-O [Ciclo de uma partida](./match-flow.mdx) descreve as transições e os scripts responsáveis. [Arquitetura](./architecture.mdx) detalha a organização dos projetos. A geração de executáveis é descrita em [Build e publicação](./infrastructure.mdx).
+O [Ciclo de uma partida](./match-flow.mdx) descreve as transições e os scripts responsáveis. [Arquitetura](./architecture.mdx) detalha a organização dos projetos. Para automatizar partidas, veja [Testes com bots](./testing.mdx). A geração de executáveis está em [Build e exportação](./reference/build.md).
 
 <Source paths={['initial_project/setup_shared_links.ps1', 'initial_project/Client/project.godot', 'initial_project/Server/project.godot', 'initial_project/Client/default_settings.cfg', 'docs/build.md', 'docs/configuration.md']} />

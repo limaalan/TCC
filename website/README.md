@@ -1,6 +1,6 @@
 # Jump’n’Shoot — portal de documentação
 
-Portal estático em português brasileiro, com Docusaurus 3.10.2, TypeScript, React, MDX, Mermaid e Infima. Blog e exemplos do template não são utilizados. Não há backend. A publicação existente é administrada pelo workflow `docs.yml`; esta revisão não altera essa configuração.
+Portal estático em português brasileiro, com Docusaurus 3.10.2, TypeScript, React, MDX, Mermaid e Infima. Blog e exemplos do template não são utilizados. Não há backend. A publicação é administrada pelo workflow `docs.yml`.
 
 ## Requisitos e execução
 
@@ -31,8 +31,8 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 
 ## Organização
 
-- `docs/manual/`: 11 páginas para jogadores; a sidebar `manual` é independente.
-- `docs/technical/`: 23 páginas editoriais e 6 guias canônicos incorporados; sidebar `technical`, com percurso de introdução, partida, movimento e disparo, três aprofundamentos de sistemas e um guia de servidor pronto.
+- `docs/manual/`: 9 páginas para jogadores; instalação e modos consolidados.
+- `docs/technical/`: explicações de arquitetura, redes e sistemas; guias operacionais organizados por objetivo.
 - `src/pages/index.tsx`: página inicial personalizada.
 - `src/components/Media/`: fichas de armas, imagens, galeria, áudio, vídeo e referências.
 - `src/components/NetworkDemos/`: interface das demonstrações.
@@ -50,7 +50,7 @@ O último comando serve a produção em **http://localhost:3000/TCC/** por padr�
 
 ## Uma fonte para os guias operacionais
 
-Os originais `../docs/{architecture,build,configuration,publishing,maintenance,metrics}.md` permanecem a fonte canônica. `npm start`, `npm run build` e `npm run typecheck` executam a sincronização automaticamente. As cópias geradas em `docs/technical/reference/` são ignoradas pelo Git. Seus links relativos apontam para os originais na branch `doc-site`, e o botão de edição aponta ao arquivo original.
+Os originais `../docs/{build,configuration,publishing,metrics}.md` permanecem a fonte canônica. `npm start`, `npm run build` e `npm run typecheck` executam a sincronização automaticamente. Arquitetura e manutenção têm páginas explicativas próprias; seus guias originais continuam no repositório. As cópias geradas em `docs/technical/reference/` são ignoradas pelo Git. Seus links relativos apontam para os originais na branch `doc-site`, e o botão de edição aponta ao arquivo original.
 
 As fichas de armas são geradas dos três `.tres` em `../initial_project/shared/weapons/data/` para `src/data/weapons.json`, também ignorado. Execute `npm run sync` depois de alterar os originais enquanto o servidor de desenvolvimento está aberto. As demais páginas são adaptações editoriais e exigem conferência quando o código muda; as páginas técnicas indicam as fontes. O manual usa linguagem de jogador e não inclui rodapés de caminhos internos.
 
@@ -99,19 +99,19 @@ import {CharacterPreview} from '@site/src/components/CharacterPreview';
 <Source paths={['initial_project/Client/server/lobby.gd']} />
 ```
 
-`VideoPlayer` incorpora diretamente o vídeo real indicado no README, com miniatura e controles do YouTube, sem reprodução automática; oferece também link externo. Áudios não iniciam automaticamente. As demonstrações funcionam sem servidor do jogo. Interpolação tem Iniciar/Pausar/Reiniciar, amostras discretas, latência de ida, frequência e buffer; sem par válido, oculta o marcador e explica o estado. Compensação fixa o disparo em 10 s, permite variar ida e buffer e compara posição corrente e histórico discreto. Suas simplificações são explicitadas na interface.
+`VideoPlayer` incorpora diretamente o vídeo real indicado no README, com miniatura e controles do YouTube, sem reprodução automática; oferece também link externo. Áudios não iniciam automaticamente. As demonstrações funcionam sem servidor do jogo. Interpolação inicia automaticamente e tem Iniciar/Pausar/Reiniciar, amostras discretas, latência de ida, frequência e buffer; sem par válido, oculta o marcador e explica o estado. Compensação fixa o disparo em 10 s, permite variar ida e buffer e compara posição corrente e histórico discreto. Suas simplificações são explicitadas na interface.
 
 ## Modelos 3D e materiais de relatório
 
 Para apresentar os coletáveis sem a prancha de fundo claro, importe `PickupGallery` de `@site/src/components/PickupGallery` e use `<PickupGallery />` no MDX. Ele reutiliza os cinco renders individuais em `static/img/produced/`; nomes, texto alternativo e ordem ficam no componente. As regras e efeitos continuam na página do manual.
 
-`ModelExplorer` aceita os grupos `characters`, `weapons`, `pickups` e `map`, definidos em `src/data/models.json`. Armas e mapa abrem diretamente em 3D, sem etapa de imagem ou botão de ativação. `weapons` inclui pistola, SMG, espingarda e granada; trocar a seleção também abre o objeto diretamente. Nos outros grupos, a imagem precede o carregamento sob demanda e `Voltar à imagem` remove o visualizador. Apenas um objeto fica ativo por visualizador, sem rotação automática. Use `audience="player"` no manual para uma legenda simples, sem detalhes de exportação ou download técnico. A biblioteca e os modelos são servidos localmente; não há CDN ou backend de modelos.
+`ModelExplorer` aceita os grupos `characters`, `weapons`, `pickups` e `map`, definidos em `src/data/models.json`. Armas e mapa abrem diretamente em 3D, com imagem de fallback durante o carregamento ou em caso de erro. Os cards do manual usam um visualizador compacto por arma. `weapons` inclui pistola, SMG, espingarda e granada; trocar a seleção também abre o objeto diretamente. Nos outros grupos, a imagem precede o carregamento sob demanda e `Voltar à imagem` remove o visualizador. Cada visualizador apresenta um objeto de cada vez, sem rotação automática. Os três cards podem carregar em paralelo. Use `audience="player"` no manual para uma legenda simples, sem detalhes de exportação ou download técnico. A biblioteca e os modelos são servidos localmente; não há CDN ou backend de modelos.
 
 Para adicionar um recurso, prepare o GLB autocontido e o poster WebP; registre-os no manifesto e na procedência. Os scripts e o processo completo estão em `../assets/documentation/README.md`. Não é necessário instalar Blender/Python para executar ou compilar o site. `npm run verify:models` usa o validador Khronos e confere a ausência de arquivos externos, rigs, câmeras e animações. `WeaponStats` recebe `showSources` na documentação técnica; o padrão omite links de código no manual.
 
 ## Hospedagem
 
-`url: https://limaalan.github.io` e `baseUrl: /TCC/` também são usados no preview. O workflow de documentação já existente pode publicar ao receber push em `doc-site`. Esta revisão deve permanecer em commits locais até a aprovação do autor; não execute push para conferir o resultado.
+`url: https://limaalan.github.io` e `baseUrl: /TCC/` também são usados no preview. O workflow de documentação já existente pode publicar ao receber push em `doc-site`. O workflow publica alterações enviadas à branch doc-site.
 
 ## Revisão e limites
 

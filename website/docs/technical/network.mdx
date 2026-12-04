@@ -1,52 +1,48 @@
 ---
-title: Transporte, RPCs e autoridade
+title: Transporte e autoridade
 ---
+
+# Transporte e autoridade
 
 import {Source} from '@site/src/components/Media';
 
-# Transporte, RPCs e autoridade
+Cliente e servidor usam ENet sobre UDP pela API multijogador da Godot. Uma **RPC** (Remote Procedure Call) permite chamar uma função em outro participante pela rede. O modo de transferência é definido em cada RPC.
 
-Cliente e servidor usam **ENet sobre UDP** pela API multijogador da Godot. Usar UDP não significa que todas as mensagens sejam descartáveis: o modo de transferência é definido em cada RPC.
+Um **estado** representa uma situação, como posição e orientação; um **evento** representa uma ocorrência, como escolher uma arma; um **snapshot** reúne estados do mundo associados a um instante.
 
-## Transferência conforme o evento
+## Modos de envio
 
-| Mensagem | Modo observado | Motivo prático |
+| Mensagem | Modo | Finalidade |
 | --- | --- | --- |
 | Estado do jogador | `unreliable_ordered` | Estados recentes substituem os antigos |
-| Snapshot do mundo | `unreliable_ordered` | Distribuição recorrente para apresentação |
-| Solicitação de disparo | `unreliable` | Evento de combate com timestamp |
-| Criação, inventário e resultado | `reliable` | Eventos que precisam chegar para manter o fluxo |
+| Snapshot do mundo | `unreliable_ordered` | Atualização recorrente da apresentação |
+| Solicitação de disparo | `unreliable` | Pedido de combate com timestamp |
+| Criação, inventário e resultado | `reliable` | Entrega de eventos necessários ao fluxo |
 
-Confiável trata entrega; não transforma o conteúdo em verdadeiro ou autorizado. Os filtros de remetente, estado da sala e formato do payload continuam necessários.
-
-## Contratos compartilhados
-
-`shared/net/net_keys.gd` centraliza as chaves dos dicionários, e `net_payloads.gd` cria e valida estruturas. RPCs e consumidores precisam manter nomes e formatos compatíveis nos dois projetos.
-
-O cliente envia posição, rotação do corpo, inclinação da cabeça e animação em cada ciclo de física durante a partida. O servidor usa esses dados na representação do jogador. A cada três ciclos de física, distribui o estado do mundo: cerca de **20 snapshots/s** quando a física roda a 60 Hz.
+Entrega confiável não significa conteúdo válido. O servidor ainda precisa verificar remetente, estado da sala e formato da mensagem. Chaves e estruturas dos payloads ficam em `shared/net/`.
 
 ## Sincronização de relógios
 
-O cliente consulta o relógio do servidor. Ao receber a resposta, estima o instante local correspondente ao envio no servidor usando o ponto médio entre o envio e o recebimento locais. A diferença estimada é suavizada e guardada em `clock_deviation_ms`.
+O cliente consulta o relógio do servidor e estima o instante local correspondente à resposta pelo ponto médio entre envio e recebimento locais. A diferença suavizada é armazenada em `clock_deviation_ms`.
 
-A apresentação remota e o timestamp do disparo convertem o horário local para a referência do servidor subtraindo esse desvio. A estimativa depende do trânsito de rede; não é uma sincronização perfeita nem mede separadamente ida e volta.
+Para apresentar jogadores remotos ou enviar um disparo, o cliente converte o horário local para a referência do servidor subtraindo esse desvio. A estimativa não mede separadamente latências de ida e volta.
 
-## Autoridade do cliente e do servidor {#quem-decide-o-quê}
+## Autoridade {#quem-decide-o-quê}
 
-| Aspecto | Implementação atual |
+Autoridade define qual processo calcula ou confirma uma alteração.
+
+| Aspecto | Responsável |
 | --- | --- |
-| Entrada e deslocamento | Cliente calcula e envia estado |
-| Posição usada pelo servidor | Derivada dos estados enviados pelo cliente |
-| Apresentação remota | Cliente interpola snapshots |
-| Resultado dos tiros | Servidor faz raycasts em representações históricas |
-| Munição | Saldo autoritativo no servidor, com previsão local e confirmação |
-| Dano e pontuação | Servidor |
-| Granadas | Física e explosão no servidor; apresentação replicada |
-| Cadência de tiros | Intervalo aplicado localmente no cliente |
-| Coletáveis | Servidor valida e aplica o recurso |
+| Entrada e deslocamento | Cliente local |
+| Posição no servidor | Estado informado pelo cliente |
+| Apresentação remota | Cliente que recebe snapshots |
+| Resultado dos disparos | Servidor, usando colisões históricas |
+| Munição | Servidor, com antecipação local |
+| Dano, vida e pontuação | Servidor |
+| Granadas | Física e explosão no servidor |
+| Cadência de tiros | Cliente local |
+| Coletáveis | Servidor |
 
-O servidor **não simula toda a movimentação a partir de entradas** e não possui reconciliação completa por repetição de comandos. A validação de payload não equivale a detectar teleporte, velocidade impossível ou timestamps maliciosos.
+O servidor não reexecuta as entradas de movimentação nem implementa reconciliação completa. Validar o formato de um estado não confirma a legitimidade do deslocamento. Veja [Limitações](./limitations.mdx).
 
-Continue em [Interpolação](./interpolation.mdx), [Compensação de latência](./lag-compensation.mdx) e [Limitações](./limitations.mdx).
-
-<Source paths={['initial_project/Client/server/server.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/shared/net/net_keys.gd', 'initial_project/shared/net/net_payloads.gd']} />
+<Source paths={["initial_project/Client/server/server.gd","initial_project/Client/server/lobby.gd","initial_project/Server/server/lobby.gd","initial_project/shared/net/net_keys.gd","initial_project/shared/net/net_payloads.gd"]} />

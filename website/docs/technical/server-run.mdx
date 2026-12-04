@@ -1,10 +1,10 @@
 ---
-title: Executar um servidor pronto
+title: Executar um servidor
 ---
 
 import {Source} from '@site/src/components/Media';
 
-# Executar um servidor pronto
+# Executar um servidor
 
 Este guia é para quem vai hospedar uma partida usando os executáveis distribuídos. Para modificar e executar o código na Godot, siga [Ambiente de desenvolvimento](./environment.mdx).
 
@@ -57,8 +57,8 @@ No terminal que mantém o servidor em primeiro plano, pressione `Ctrl+C`. Os cli
 
 ## Próximos passos
 
-- [Build, publicação e hospedagem](./infrastructure.mdx): exportação própria, contêiner e VPS.
-- [Métricas e ensaios](./experiments.mdx): coleta opcional para observar o servidor.
-- [Limitações](./limitations.mdx): restrições de autoridade e dos ensaios de capacidade.
+- [CI/CD e publicação](./reference/publishing.md): exportação própria, contêiner e VPS.
+- [Métricas e diagnóstico](./reference/metrics.md): coleta opcional para observar o servidor.
+- [Limitações](./limitations.mdx): restrições de autoridade e lotação.
 
 <Source paths={['scripts/build_release.py', 'initial_project/shared/network_config.gd', 'initial_project/shared/match_preset_registry.gd', 'docs/build.md', 'docs/configuration.md']} />

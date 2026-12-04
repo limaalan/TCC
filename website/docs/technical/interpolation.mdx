@@ -2,28 +2,22 @@
 title: Snapshots e interpolação
 ---
 
+# Snapshots e interpolação
+
 import {InterpolationDemo} from '@site/src/components/NetworkDemos';
 import {Source} from '@site/src/components/Media';
 
-# Snapshots e interpolação
-
-Snapshots chegam em momentos discretos. Exibir sempre a última posição recebida produz pequenos saltos. A interpolação apresenta uma posição intermediária entre dois estados que envolvem um instante de apresentação.
+Snapshots representam posições discretas. Mostrar apenas o último estado recebido faz o personagem remoto avançar em pequenos saltos. Interpolar entre dois estados produz movimento mais suave, ao custo de um atraso intencional na apresentação.
 
 <InterpolationDemo />
 
 ## Experimente
 
-1. Observe a simulação, que começa automaticamente com **20 Hz**, trânsito de ida de **60 ms** e buffer de **150 ms**.
-2. Compare o movimento em degraus do último snapshot com a posição interpolada.
-3. Reduza a frequência para **5 Hz**. Há mais distância temporal entre amostras.
-4. Reduza o buffer para **0 ms** ou aumente a latência. Observe a falta de um par que envolva o instante alvo.
-5. Reinicie para observar o aquecimento antes de chegar o primeiro snapshot. Use Pausar para inspecionar as posições e Iniciar para retomar.
+Reduza a frequência de snapshots para perceber melhor os saltos. Aumente a latência de ida ou reduza o buffer para observar quando deixa de existir um par válido. Pause para inspecionar os estados.
 
-O padrão de 150 ms da demonstração facilita observar um par disponível com 60 ms de trânsito e snapshots a cada 50 ms. **No jogo, o buffer fixo é 100 ms.** Experimente esse valor e observe que ele nem sempre garante um par válido com qualquer atraso.
+## Cálculo
 
-## O cálculo
-
-Todos os tempos abaixo usam a referência do servidor:
+Todos os tempos usam a referência do servidor:
 
 ```text
 instante_alvo = agora_convertido − buffer_de_apresentação
@@ -31,18 +25,12 @@ instante_alvo = agora_convertido − buffer_de_apresentação
 posição = posição_A + (posição_B − posição_A) × α
 ```
 
-O buffer é um atraso intencional de **apresentação**. Ele oferece margem para já ter recebido um estado posterior ao instante alvo. A latência de transporte determina quando cada estado chega; não é somada automaticamente ao buffer na expressão do jogo.
+O buffer não é a latência da conexão: ele atrasa intencionalmente a apresentação para que um estado posterior ao instante alvo já tenha chegado.
 
-## O que o cliente faz
+## Implementação
 
-`Client/server/lobby.gd` mantém `world_state_buffer`, exige pelo menos dois estados e remove estados antigos enquanto avança a apresentação. Calcula o fator com `remap` e atualiza as geometrias dos jogadores remotos.
+O cliente mantém `world_state_buffer` e calcula o instante alvo com um buffer fixo de **100 ms**. Remove estados antigos, calcula o fator com `remap` e atualiza a geometria dos jogadores remotos.
 
-A implementação atual **não limita explicitamente α entre 0 e 1**. Quando o alvo fica fora do intervalo disponível, o fator pode sair desse intervalo e a apresentação pode extrapolar. Ter dois elementos no buffer não garante que o instante alvo esteja entre eles.
+O simulador começa com 150 ms de buffer para facilitar a comparação a 20 Hz com latência de ida de 60 ms. Ele oculta a posição interpolada quando não há par válido. O jogo não limita explicitamente α entre 0 e 1 e pode extrapolar quando o instante alvo sai do intervalo disponível.
 
-Nesta demonstração, a decisão é mais explícita para fins didáticos: o marcador interpolado fica oculto quando não existe um par que envolva o alvo, e uma mensagem informa o motivo. Essa diferença é intencional e não representa uma correção já aplicada ao jogo.
-
-## Escopo da simulação
-
-São produzidas posições amostradas, cada uma com timestamp e horário de recepção. Apenas estados já recebidos entram no cálculo. O movimento do servidor segue uma função sintética e não há perda, jitter, deriva de relógio, física, colisão ou jogadores reais.
-
-<Source paths={['initial_project/Client/server/lobby.gd', 'initial_project/Client/player/remote/player_remote.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Client/server/server.gd']} />
+<Source paths={["initial_project/Client/server/lobby.gd","initial_project/Client/player/remote/player_remote.gd","initial_project/Server/server/lobby.gd","initial_project/Client/server/server.gd"]} />

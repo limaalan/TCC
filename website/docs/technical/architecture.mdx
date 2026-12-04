@@ -2,16 +2,16 @@
 title: Arquitetura e repositório
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
-
 # Arquitetura e repositório
 
-O código de jogo fica em **initial_project/**. A raiz concentra documentação, ferramentas e recursos de autoria.
+import {Source} from '@site/src/components/Media';
+
+O cliente recebe comandos e apresenta a partida; o servidor administra conexões, salas e regras. Os projetos compartilham definições de dados, mas executam de forma independente.
 
 ```mermaid
 flowchart LR
-  A["Client · entrada e apresentação"] <-->|"ENet / UDP"| B["Server · salas e regras"]
-  C["shared · contratos e configurações"] --> A
+  A["Cliente: entrada e apresentação"] <-->|"ENet / UDP"| B["Servidor: salas e regras"]
+  C["shared: contratos e configurações"] --> A
   C --> B
   A --> D["Interface, áudio e jogadores remotos"]
   B --> E["Combate, recursos e pontuação"]
@@ -19,38 +19,39 @@ flowchart LR
 
 ## Organização do repositório
 
-| Caminho | Conteúdo |
+| Caminho | Responsabilidade |
 | --- | --- |
-| `initial_project/Client/` | Projeto visual, entrada, movimentação local, menus e áudio |
-| `initial_project/Server/` | Projeto dedicado, conexões, salas, combate e regras |
-| `initial_project/shared/` | Payloads, chaves, enums, configurações e catálogo |
-| `docs/` | Guias técnicos e relatório acadêmico |
-| `scripts/` | Build, validação, smoke, deploy e piloto de carga |
-| `docker/` e `compose*.yaml` | Builder e runtime |
-| `.github/workflows/` | CI, release do jogo e publicação da documentação |
-| `website/` | Portal independente, estático |
+| `initial_project/Client/` | Entrada, movimento local, menus, áudio e apresentação |
+| `initial_project/Server/` | Conexões, salas, regras, colisões e combate |
+| `initial_project/shared/` | Payloads, enums, configurações e catálogo de armas |
+| `docs/` | Guias e relatório acadêmico |
+| `scripts/`, `docker/`, `compose*.yaml` | Build, testes e distribuição |
+| `.github/workflows/` | CI e publicação |
+| `website/` | Portal de documentação |
 
-## Entradas reais
+## Módulos principais
 
-Os dois `project.godot` apontam para `res://game/main_game.tscn`. No **cliente**, `game/local_game_scene_manager.gd` carrega imediatamente o menu principal. No **servidor**, a inicialização da rede está no autoload `server/server.gd`.
+Os caminhos são relativos a `initial_project/`.
 
-Ambos possuem um autoload chamado **Server** e uma classe **Lobby**. Os nomes iguais pertencem a projetos diferentes; um caminho `res://` só tem significado dentro do projeto correspondente.
+| Sistema | Ponto de entrada |
+| --- | --- |
+| Conexões e salas | `server/server.gd` em cada projeto |
+| Partida e replicação | `server/lobby.gd` em cada projeto |
+| Jogador local | `Client/player/local/player_local.gd` |
+| Regras | `Server/game_modes/` |
+| Armas e inventário | `shared/weapons/` |
+| Coletáveis e melhorias | `Server/player/pickups/`, `shared/powerups/` |
+| Mapas | `maps/` em cada projeto |
+| Interface | `Client/ui/` |
+| Áudio | `Client/game/audio/` |
+| Contratos | `shared/net/` |
 
-## Conexões, salas e partidas
+Os dois projetos iniciam em `game/main_game.tscn`. No cliente, o gerenciador de cenas abre o menu; no servidor, o autoload inicializa a rede. Ambos possuem classes de lobby e autoloads com nomes iguais, mas implementações próprias.
 
-| Estado | Responsabilidade | Próxima transição |
-| --- | --- | --- |
-| IDLE | Recebe pedidos de entrada compatíveis | Lotação atingida: LOCKED |
-| LOCKED | Prepara mapa e seleção de armas | Participantes prontos: GAME |
-| GAME | Atualiza a partida e suas regras | Meta, tempo ou encerramento: FINISHED |
-| FINISHED | Envia o resultado | Limpeza da sala |
+## Código compartilhado
 
-O servidor admite entrada somente em **IDLE**. `MAX_CLIENTS = 64` e `MAX_LOBBIES = 4` são limites configurados, sem equivaler a capacidade comprovada. As predefinições atuais admitem dois jogadores por sala.
+`Client/shared` e `Server/shared` apontam para a origem comum no desenvolvimento. O builder materializa os arquivos em cada exportação. Edite apenas `initial_project/shared/` para manter os contratos compatíveis.
 
-O cliente mantém as cenas de apresentação; o servidor cria representações para regras, colisão e consulta histórica. Grupos e métodos de integração de UI são centralizados em `Client/game/client_names.gd`.
+A [divisão de autoridade](./network.mdx#quem-decide-o-quê) detalha quem calcula ou confirma cada alteração.
 
-<GameImage src="/img/arquitetura-geral.png" alt="Diagrama de arquitetura do projeto com cliente, servidor e elementos compartilhados" caption="Diagrama técnico existente, preservado como referência visual complementar." />
-
-A divisão de autoridade é detalhada em [Comunicação em rede](./network.mdx). Consulte também o [guia de arquitetura original](./reference/architecture.md).
-
-<Source paths={['initial_project/Client/project.godot', 'initial_project/Server/project.godot', 'initial_project/Client/game/local_game_scene_manager.gd', 'initial_project/Server/server/server.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Client/game/client_names.gd']} />
+<Source paths={["initial_project/Client/project.godot","initial_project/Server/project.godot","initial_project/Client/game/local_game_scene_manager.gd","initial_project/Server/server/server.gd","initial_project/Server/server/lobby.gd","initial_project/shared","initial_project/Client/game/client_names.gd"]} />

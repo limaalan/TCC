@@ -1,38 +1,28 @@
 ---
-title: Vida, coletáveis e melhorias
+title: Coletáveis e melhorias
 ---
+
+# Coletáveis e melhorias
 
 import {GameImage} from '@site/src/components/Media';
 import PickupGallery from '@site/src/components/PickupGallery';
 
-# Vida, coletáveis e melhorias
-
-O personagem nasce com **100 de vida**. Ao chegar a zero, morre e aguarda **5 segundos** antes de receber novamente a seleção de arma. Depois da escolha, pode retornar enquanto a partida estiver em andamento.
-
 <PickupGallery />
 
-## Recursos pelo mapa
+Passe pelos coletáveis para recuperar recursos ou receber melhorias temporárias. Eles reaparecem depois de um intervalo.
 
-Passe pelos coletáveis para recuperar recursos. Depois da coleta, o item desaparece por um intervalo antes de reaparecer.
+| Recurso | Efeito |
+| --- | --- |
+| Vida | Recupera parte da vida perdida. |
+| Munição | Abastece a arma equipada. |
+| Granada | Repõe uma granada. |
+| Melhoria de dano | Aumenta o dano dos tiros temporariamente. |
+| Melhoria de cadência | Reduz o intervalo entre disparos temporariamente. |
 
-| Recurso | O que você recebe | Reaparece após |
-| --- | --- | --- |
-| Vida | Recupera até 75, limitado a 100 de vida | 10 s |
-| Munição | Adiciona até 30 à arma equipada, limitado à reserva máxima | 10 s |
-| Granada | Adiciona uma granada | 10 s |
-| Melhoria de dano | Aumenta o dano de tiro em 50% por 10 s | 15 s |
-| Melhoria de cadência | Reduz o tempo entre disparos em 40% por 10 s | 15 s |
+Vida e munição não são consumidas quando o recurso correspondente já está cheio. Os indicadores no HUD mostram a duração restante dos efeitos.
 
-Esses são os efeitos dos itens atuais. Um item de vida não é consumido se sua vida já está cheia. O de munição só é consumido quando aumenta o saldo da arma equipada.
+<GameImage src="/img/buffs-ativos-anotados.png" alt="Indicadores de melhorias ativas no HUD" caption="Melhorias temporárias ativas." />
 
-## Reconheça as melhorias temporárias
+## Morte e renascimento
 
-As melhorias aparecem no HUD com duração restante e também afetam a apresentação do personagem. Dano permite causar mais dano em cada acerto; cadência permite disparar com menos espera entre os tiros.
-
-Aproveite o tempo indicado na tela: o efeito acaba depois de dez segundos. A munição continua sendo consumida a cada disparo.
-
-<GameImage src="/img/buffs-ativos-anotados.png" alt="Interface do jogo destacando os indicadores de melhorias temporárias e seus tempos restantes" caption="Indicadores de efeitos temporários durante a partida." />
-
-## Após retornar
-
-Ao retornar, você recebe a munição inicial da arma escolhida. Os recursos acumulados não são uma progressão permanente entre vidas ou partidas.
+Ao perder toda a vida, aguarde a seleção de arma para retornar à partida. Você renasce com vida e granadas, além da munição inicial da arma escolhida. Não há progressão permanente de recursos entre vidas ou partidas.

@@ -2,51 +2,27 @@
 title: Visão geral do projeto
 ---
 
-import {Source} from '@site/src/components/Media';
-
 # Visão geral do projeto
 
-Jump’n’Shoot é um FPS multijogador 3D desenvolvido como TCC do Bacharelado em Ciência da Computação da UTFPR, campus Campo Mourão. Combina combate em equipes, deslocamento por plataformas e identidade visual low-poly colorida.
+Jump’n’Shoot usa dois projetos Godot 4.5.1 independentes: cliente gráfico e servidor dedicado. O código compartilhado mantém contratos de rede e configurações comuns.
 
-Esta documentação descreve a organização do código, a execução local, a comunicação em rede e os sistemas do jogo. A reutilização de componentes depende dos contratos, das cenas e das limitações descritos nas páginas técnicas.
+## Entender o projeto
 
-## Acesso por objetivo
-
-- **Quero hospedar uma partida:** siga [Executar um servidor pronto](./server-run.mdx), usando os pacotes distribuídos.
-- **Quero estudar ou modificar o jogo:** use a sequência abaixo, com Godot e o código-fonte.
-- **Quero jogar:** use o [Manual do jogador](../manual/overview.mdx).
-
-## Sequência de leitura
-
-| Etapa | Conteúdo |
+| Assunto | Conteúdo |
 | --- | --- |
-| [1. Conceitos](./foundations.mdx) | Cena, script, recurso, estado, evento e autoridade |
-| [2. Ambiente](./environment.mdx) | Abrir os dois projetos e formar uma partida local |
-| [3. Ciclo da partida](./match-flow.mdx) | Conexão, formação da sala, carregamento do mapa e início |
-| [4. Arquitetura](./architecture.mdx) | Localizar as responsabilidades de Client, Server e shared |
-| [5. Replicação das ações](./movement-flow.mdx) | Envio de estados, distribuição de snapshots e atualização dos jogadores remotos |
-| [6. Rede e interpolação](./network.mdx) | RPCs, sincronização de relógios e interpolação entre snapshots |
-| [7. Disparos](./shot-flow.mdx) | Pedido de disparo, consumo de munição, colisões e aplicação de dano |
-| [8. Compensação de latência](./lag-compensation.mdx) | Consulta ao histórico de posições durante o processamento de disparos |
+| [Arquitetura](./architecture.mdx) | Organização do código e responsabilidades |
+| [Conceitos da Godot](./foundations.mdx) | Nós, cenas, recursos e grupos |
+| [Comunicação em rede](./network.mdx) | RPCs, autoridade, replicação e sincronização |
+| [Sistemas de jogo](./player.mdx) | Jogadores, combate, recursos, modos e mapas |
 
-As páginas de [Sistemas de jogo](./systems.mdx) detalham cada sistema. [Manutenção e contribuição](./contributing.mdx) descreve alterações de atributos e inclusão de recursos. As seções de produção audiovisual e infraestrutura documentam a criação dos recursos, o build e a distribuição.
+Os simuladores de [interpolação](./interpolation.mdx) e [compensação de latência](./lag-compensation.mdx) permitem experimentar essas técnicas no navegador.
 
-## Ferramentas e tecnologias
+## Desenvolver ou hospedar
 
-| Tecnologia | Papel |
-| --- | --- |
-| Godot 4.5.1 standard e GDScript | Projetos independentes de cliente e servidor dedicado |
-| Blender | Autoria de geometria, materiais e animações |
-| Git e GitHub | Código, histórico e distribuição |
-| Python e PowerShell | Ferramentas de build, testes e manutenção |
-| GitHub Actions | Validação e publicação das versões |
-| Docker, GHCR e VPS | Preparação, distribuição e hospedagem do servidor |
-| Docusaurus, React e MDX | Portal estático de documentação |
+- [Ambiente de desenvolvimento](./environment.mdx): executar os projetos na Godot.
+- [Extensão e manutenção](./contributing.mdx): modificar atributos, acrescentar armas, mapas e modos.
+- [Testes com bots](./testing.mdx): automatizar partidas.
+- [Executar um servidor](./server-run.mdx): hospedar com pacotes prontos.
+- [Build e exportação](./reference/build.md): gerar executáveis.
 
-## Relação com as fontes
-
-O portal complementa o relatório acadêmico preservado em `docs/report/`. As páginas técnicas indicam os arquivos relacionados à implementação. Os seis guias operacionais originais aparecem em **Referência operacional**, sincronizados a partir dos arquivos do repositório; as fichas de armas são extraídas de seus recursos compartilhados.
-
-As demonstrações de rede são simulações didáticas; não executam a Godot nem medem o servidor real. A página de [limitações](./limitations.mdx) descreve as restrições da implementação e dos ensaios realizados.
-
-<Source paths={['README.md', 'docs/architecture.md', 'docs/report/main.tex']} />
+A seção audiovisual descreve a integração de modelos, animações e áudio. Consulte [Limitações](./limitations.mdx) para conhecer as restrições atuais. O [relatório acadêmico](https://github.com/limaalan/TCC/tree/doc-site/docs/report) concentra fundamentação, metodologia e resultados.

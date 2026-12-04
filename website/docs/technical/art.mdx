@@ -1,79 +1,29 @@
 ---
-title: Arte, personagens e interface
+title: Direção artística e modelagem
 ---
 
-import {ImageGallery, GameImage, Source} from '@site/src/components/Media';
+# Direção artística e modelagem
+
+import {GameImage, Source} from '@site/src/components/Media';
 import {ModelExplorer} from '@site/src/components/ModelExplorer';
 
-# Arte, personagens e interface
+A direção visual combina geometria low-poly, cores vivas e elementos lúdicos. Lovely Planet é uma das referências do projeto. A silhueta flutuante, sem pernas, distingue os personagens e acompanha a movimentação por plataformas.
 
-A identidade visual usa geometria low-poly, cores vivas e personagens flutuantes. Lovely Planet é uma das referências documentadas no trabalho acadêmico. Esta página descreve a modelagem, os materiais, as animações e a integração dos recursos visuais no cliente.
+<GameImage src="/img/concept-map.png" alt="Estudo de ilhas, torres e plataformas" caption="Estudo conceitual anterior a Highrise." />
 
-## Referências e arte conceitual
+## Personagens
 
-<GameImage src="/img/concept-map.png" alt="Estudo histórico com ilhas, torres e plataformas" caption="Exploração visual preservada no projeto; não representa o Highrise atual." />
-
-O estudo registra uma exploração de volumes e circulação por plataformas. Highrise adota uma arena urbana em construção. A geometria dos pavimentos é apresentada em [Mapas](./maps.mdx), junto dos elementos necessários à simulação.
-
-## Modelagem e integração dos personagens
-
-| Etapa | Resultado no projeto |
-| --- | --- |
-| Modelagem | Corpo, cabeça, braços e anéis com silhueta estilizada, sem pernas |
-| Materiais | Variações de equipe e superfícies de expressão facial |
-| Animação | Estados de repouso, deslocamento e movimento no ar |
-| Importação | Recursos de modelo usados pelo cliente |
-| Montagem na Godot | Cenas combinam corpo, anéis, materiais e controladores |
-| Durante a partida | Entrada e estados recebidos orientam a apresentação do personagem |
-
-As fontes de autoria são preservadas em `assets/` e nos pacotes de recursos. Os arquivos consumidos pelo cliente ficam sob `initial_project/Client/assets/`. Cenas wrapper `.tscn` acrescentam materiais, scripts e outros elementos ao modelo importado.
-
-### Corpo, anéis e equipes
-
-`assets/meus_assets/char/complete_char.tscn`, dentro do cliente, reúne o corpo importado e os anéis ligados ao personagem. A separação permite coordenar sua apresentação sem transformar os anéis em parte da colisão do jogador.
-
-Os materiais dos times usam aproximadamente **#86AFFF** e **#F06763**. As cores distinguem as equipes; o formato flutuante mantém a identidade comum.
+O modelo separa corpo, braços, cabeça e anéis. As variações de cor identificam os times mantendo a mesma silhueta.
 
 <ModelExplorer group="characters" />
 
-### Animação e orientação
+## Armas e coletáveis
 
-O jogador local escolhe a animação conforme seu estado de movimento. Orientação do corpo, inclinação da cabeça e animação são enviadas nos estados do jogador; os demais clientes usam essas informações na apresentação remota. O envio e a recepção desses dados são descritos em [Replicação das ações dos jogadores](./movement-flow.mdx).
-
-### Controle das expressões faciais
-
-`FaceController` troca texturas para comunicar a condição do personagem. A expressão base considera a vida, com limiar de vida baixa em **40%**. Dano e cura também acionam reações temporárias antes de resolver novamente a expressão base.
-
-<ImageGallery images={[
-{src: '/img/face-normal.png', alt: 'Expressão normal', caption: 'Expressão base.'},
-{src: '/img/face-pain.png', alt: 'Expressão de dor', caption: 'Reação a dano.'},
-{src: '/img/face-healed.png', alt: 'Expressão de cura', caption: 'Reação à recuperação de vida.'},
-{src: '/img/face-cry.png', alt: 'Expressão de choro', caption: 'Expressão associada à vida baixa.'},
-{src: '/img/face-angry.png', alt: 'Expressão de raiva', caption: 'Variação usada nas reações do controlador.'}
-]} />
-
-## Modelos e apresentação das armas
-
-O modelo comunica a identidade da arma. Cena, recuo, efeito de boca de cano, ícone e som compõem sua apresentação no cliente. Os dados de dano e munição pertencem às definições compartilhadas, estudadas em [Combate e inventário](./combat.mdx).
+As armas têm formas distintas para facilitar seu reconhecimento. Caixas, estrelas, raios e a granada em forma de tomate comunicam a identidade dos recursos por silhueta e cor.
 
 <ModelExplorer group="weapons" />
-
-## Modelos dos coletáveis
-
-As caixas, a estrela e o raio ajudam a reconhecer diferentes recursos. Cenas wrapper aplicam materiais faciais aos modelos. O efeito e a disponibilidade são decididos pelo sistema de [Coletáveis e melhorias](./resources.mdx).
-
 <ModelExplorer group="pickups" />
 
-## Interface durante a partida
+As fontes de autoria ficam em `assets/` e os recursos utilizados pela Godot em `initial_project/Client/assets/`. O [inventário de materiais](https://github.com/limaalan/TCC/blob/doc-site/assets/documentation/README.md) registra a procedência e preparação dos modelos de consulta.
 
-Menu, seleção de arma, HUD e resultado são cenas em `Client/ui/`. A interface apresenta vida, reservas, tempo, placar e objetivos a partir do fluxo do jogo. Grupos e métodos centralizados em `ClientNames` conectam essas cenas aos consumidores.
-
-<GameImage src="/img/hud-geral-anotada.png" alt="HUD do jogo com identificação de vida, placar, tempo, granadas e munição" caption="Os indicadores reúnem a situação do jogador e o andamento da partida." />
-
-## Alteração de recursos visuais
-
-Ao trocar um recurso, confira primeiro sua cena wrapper e os materiais aplicados. Depois teste animações, expressões e comportamento em partida. O [guia de manutenção](./reference/maintenance.md) documenta a organização dos recursos.
-
-Os modelos desta página são cópias estáticas para consulta, com iluminação própria e escala normalizada. Fontes, transformações e arquivos para o relatório estão descritos no [README dos materiais](https://github.com/limaalan/TCC/blob/doc-site/assets/documentation/README.md); autoria e licenças ficam em [Créditos](./credits.mdx).
-
-<Source paths={['docs/report/capitulos/cap-produtos-similares.tex', 'initial_project/Client/assets/meus_assets/char/complete_char.tscn', 'initial_project/Client/assets/materials/blue_team_material.tres', 'initial_project/Client/assets/materials/red_team_material.tres', 'initial_project/Client/player/character/face_controller.gd', 'initial_project/Client/player/weapons/weapon_presentation_data.gd', 'initial_project/Client/game/client_names.gd']} />
+<Source paths={["initial_project/Client/assets/meus_assets/char/complete_char.tscn","initial_project/Client/assets/materials/blue_team_material.tres","initial_project/Client/assets/materials/red_team_material.tres","initial_project/Client/player/weapons/weapon_presentation_data.gd"]} />

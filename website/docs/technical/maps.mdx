@@ -2,50 +2,25 @@
 title: Mapas no cliente e no servidor
 ---
 
-import {GameImage, Source} from '@site/src/components/Media';
-import {ModelExplorer} from '@site/src/components/ModelExplorer';
-
 # Mapas no cliente e no servidor
 
-Highrise usa cenas distintas:
+import {Source} from '@site/src/components/Media';
 
-| Projeto | Cena registrada |
+Cada mapa tem uma cena de apresentação no cliente e outra funcional no servidor. Highrise usa:
+
+| Projeto | Cena |
 | --- | --- |
 | Cliente | `res://maps/highrise/map_highrise.tscn` |
 | Servidor | `res://maps/highrise/server_map_highrise.tscn` |
 
-Os caminhos são relativos aos projetos Godot correspondentes. Cada lado tem seu próprio `maps/map_registry.gd`, e ambas as predefinições atuais selecionam `highrise`.
+Os respectivos `MapRegistry` associam o mesmo identificador à cena de cada projeto.
 
-<GameImage src="/img/mapa_vertical.png" alt="Pavimentos e estrutura vertical de Highrise" caption="Organização espacial da arena Highrise." />
+## Separação de responsabilidades
 
-## Estrutura de Highrise
+A cena do cliente contém geometria visual, materiais, iluminação e representações locais. A cena do servidor mantém colisões, pontos de nascimento, coletáveis, plataformas e objetivos necessários às regras.
 
-<ModelExplorer group="map" />
+Identificadores de entidades replicadas precisam ser estáveis e compatíveis entre as representações. O mapa atual tem quatro pontos iniciais de nascimento por equipe; aumentar a lotação exige considerar essa restrição.
 
-Gire o modelo para observar a sobreposição dos andares e as aberturas entre eles. Esta exportação reúne os três pavimentos e os pilares nas transformações de `highRisePlayableArea.tscn`. É um recorte estrutural: não carrega objetos de partida, cenário de fundo, colisões nem scripts. O arquivo não substitui as cenas Godot descritas abaixo.
+O [visualizador de Highrise](../manual/highrise.mdx) apresenta a organização espacial. Para sincronizar cenas ou registrar um novo mapa, veja [Extensão e manutenção](./contributing.mdx).
 
-Os pavimentos usam os materiais amarelo, azul e vermelho preservados em `source/highRise.blend`, com pilares neutros, para identificar as alturas como na referência de autoria. Essa escolha é específica da representação documental: os GLBs de execução atuais têm os dois pisos inferiores neutros. Nenhum material do jogo foi alterado.
-
-## Elementos da cena do servidor
-
-O servidor depende da geometria de colisão, dos pontos de nascimento, dos coletáveis, das plataformas e dos objetivos. Recursos visuais não substituem esses elementos funcionais.
-
-A cena padrão possui **quatro pontos iniciais de nascimento por equipe**. `spawn_players()` precisa de pontos suficientes para os participantes admitidos. Subir o limite da predefinição exige revisar o mapa e o fluxo; não habilita entrada em partida em andamento.
-
-O piloto de carga pode reutilizar âncoras em cenários experimentais acima de oito participantes. Essa opção não descreve a configuração normal do mapa.
-
-## Sincronizar Highrise
-
-Após alterar geometria e fechar cenas que possam regravar o arquivo, execute da raiz:
-
-```powershell
-.\initial_project\generate_highrise_server_map.ps1
-```
-
-Reabra a cena do servidor e confira colisões, nascimentos, plataformas, coletáveis e a zona KOTH. Teste nos dois modos. Consulte o [guia de manutenção](./reference/maintenance.md) antes de alterar o processo.
-
-## Adição de mapas
-
-Um novo mapa precisa de cenas próprias nos dois projetos, registros correspondentes e uma predefinição que o selecione. Identificadores de entidades devem ser estáveis e coincidir entre as representações quando usados em mensagens de rede.
-
-<Source paths={['initial_project/Client/maps/map_registry.gd', 'initial_project/Server/maps/map_registry.gd', 'initial_project/generate_highrise_server_map.ps1', 'initial_project/Server/maps/highrise/server_map_highrise.tscn', 'initial_project/shared/network_entity.gd']} />
+<Source paths={["initial_project/Client/maps/map_registry.gd","initial_project/Server/maps/map_registry.gd","initial_project/generate_highrise_server_map.ps1","initial_project/Server/maps/highrise/server_map_highrise.tscn","initial_project/shared/network_entity.gd"]} />

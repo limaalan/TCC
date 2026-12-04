@@ -131,3 +131,14 @@ h1,h2,h3,h4 {letter-spacing: -.035em;}
   .weapon-card {padding: 1rem;}
 }
 @media (prefers-reduced-motion: reduce) {html {scroll-behavior: auto;}}
+
+/* Player-facing weapon comparison: no absolute balance numbers. */
+.weapon-grid-player .weapon-card {min-width: 0;}
+.weapon-stat {margin: .65rem 0; font-size: .82rem; font-weight: 600;}
+.weapon-stat-track {height: .55rem; background: var(--site-border); border-radius: 999px; overflow: hidden;}
+.weapon-stat-track>span {display: block; height: 100%; background: var(--ifm-color-primary); border-radius: inherit;}
+.source-note ul {list-style: none; padding: 0;}
+.source-note li {padding: .55rem 0; border-bottom: 1px solid var(--site-border);}
+.source-note a {font-weight: 600;}
+.source-path {display:block; padding-left: 1.45rem; font-size: .74rem; color: var(--site-muted);}
+.source-file-icon {display:inline-block; width: 1rem; height: 1rem; vertical-align: -.15rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M10 12l-2 2 2 2 M14 12l2 2-2 2'/%3E%3C/svg%3E") center / contain no-repeat;}

@@ -1,10 +1,10 @@
 ---
-title: Coletáveis, melhorias e objetivos
+title: Coletáveis e melhorias
 ---
 
 import {Source} from '@site/src/components/Media';
 
-# Coletáveis, melhorias e objetivos
+# Coletáveis e melhorias
 
 O servidor controla a disponibilidade e os efeitos dos coletáveis. Os clientes recebem as alterações e atualizam os modelos, sons e indicadores correspondentes.
 
@@ -24,7 +24,7 @@ flowchart LR
 
 Vida e munição só consomem o item quando há ganho: vida cheia mantém o coletável disponível; munição usa a arma equipada e respeita a capacidade da reserva. A coleta de granada acrescenta a quantidade configurada.
 
-As quantidades e os tempos vêm dos recursos em `Server/player/pickups/data/`. A [tabela do manual](../manual/resources.mdx) apresenta os efeitos para quem joga; uma cena pode selecionar dados próprios.
+As quantidades e tempos vêm dos recursos em `Server/player/pickups/data/`. Os padrões são: vida +75 (limitada a 100), munição +30 (limitada à reserva máxima) e uma granada; cada item reaparece após 10 s. Uma cena pode selecionar dados próprios.
 
 ## Melhorias temporárias
 
@@ -39,25 +39,4 @@ As melhorias usam dados compartilhados de efeito e um controlador ligado ao joga
 
 O multiplicador de dano participa do cálculo no servidor. O multiplicador de intervalo é usado na cadência local da arma. Essa diferença acompanha a divisão de responsabilidades do [combate](./combat.mdx).
 
-## Objetivos e pontuação
-
-`BaseGameMode` oferece operações de início, atualização, morte e encerramento. A sala escolhe a implementação a partir de `MatchConfig` e encaminha os eventos da partida.
-
-| Modo | Origem dos pontos | O que acompanhar |
-| --- | --- | --- |
-| TDM | Mortes da equipe adversária | Evento de morte, placar e condição de término |
-| KOTH | Tempo de controle exclusivo da zona | Presença dos times, estado da área e pontuação acumulada |
-
-No KOTH, controle exclusivo gera um ponto por segundo; área vazia ou disputada suspende o ganho. Os presets atuais de ambos os modos usam dois participantes, limite de 300 segundos e meta de 20 pontos.
-
-## Verifique cada transição
-
-1. Com vida cheia, passe por um item de vida; depois repita após receber dano.
-2. Colete munição com uma reserva incompleta e compare o saldo nos dois lados.
-3. Observe o desaparecimento e o retorno do mesmo item nos dois clientes.
-4. Ative uma melhoria e acompanhe sua expiração no HUD e no combate.
-5. No KOTH, compare zona vazia, ocupada por uma equipe e disputada.
-
-Para estender esses sistemas, mantenha IDs e mensagens compatíveis entre os projetos e use o [guia de contribuição](./contributing.mdx).
-
-<Source paths={['initial_project/Server/player/pickups/pickup.gd', 'initial_project/Server/player/pickups/data', 'initial_project/shared/powerups', 'initial_project/Server/player/powerups/player_powerup_controller.gd', 'initial_project/Server/game_modes', 'initial_project/shared/match_preset_registry.gd']} />
+<Source paths={['initial_project/Server/player/pickups/pickup.gd', 'initial_project/Server/player/pickups/data', 'initial_project/shared/powerups', 'initial_project/Server/player/powerups/player_powerup_controller.gd']} />

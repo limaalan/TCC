@@ -2,26 +2,20 @@
 title: Interface durante a partida
 ---
 
-import {GameImage} from '@site/src/components/Media';
-
 # Interface durante a partida
 
-A interface reúne sua condição atual e o andamento da partida. A mira fica no centro; os elementos de sobrevivência e recursos ficam na parte inferior.
+import {GameImage} from '@site/src/components/Media';
 
-<GameImage src="/img/hud-geral-anotada.png" alt="HUD anotada: vida embaixo à esquerda, placar e relógio no topo, granadas e munição embaixo à direita e meta no alto à esquerda" caption="Captura anotada do jogo: 1 — vida; 2 — placar e tempo; 3 — granadas e munição; 4 — meta de pontos." />
+<GameImage src="/img/hud-geral-anotada.png" alt="HUD anotado com vida, placar, relógio, munição, granadas e meta" caption="1 — vida; 2 — placar e tempo; 3 — granadas e munição; 4 — meta de pontos." />
 
-| Elemento | Como usar |
-| --- | --- |
-| Barra de vida | Acompanhe quanto dano ainda pode receber. |
-| Placar azul/vermelho | Compare a pontuação dos times. |
-| Relógio | Confira o tempo restante da partida. |
-| Munição | Mostra o saldo da arma equipada; muda ao trocar de arma. |
-| Granadas | Mostra quantas você ainda pode lançar. |
-| Melhorias | Ícones e contagem regressiva indicam efeitos temporários ativos. |
-| Indicadores de granada | Alertam sobre granadas próximas. |
+A munição exibida corresponde à arma equipada. Os ícones de melhorias temporárias mostram o tempo restante dos efeitos. Indicadores de granadas alertam sobre explosões próximas.
 
-## No King of the Hill
+## King of the Hill
 
-Além do placar, o HUD informa a situação da zona. Uma área vazia ou disputada **não gera pontos**. O controle por uma única equipe é o que faz a pontuação avançar.
+<GameImage src="/img/hud-koth-anotada.png" alt="HUD com situação da zona de controle" caption="O indicador informa a situação da zona no KOTH." />
 
-<GameImage src="/img/hud-koth-anotada.png" alt="Interface KOTH com indicação do estado da zona de controle" caption="Informações específicas do modo King of the Hill." />
+Veja as regras de pontuação em [Modos de jogo](./tdm.mdx).
+
+## Resultado
+
+<GameImage src="/img/resultado-partida.png" alt="Placar final e estatísticas individuais" caption="Resultado da partida." />

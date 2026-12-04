@@ -29,9 +29,9 @@
   },
   {
     "id": "shotgun",
-    "title": "Espingarda",
+    "title": "Escopeta",
     "group": "weapons",
-    "alt": "Renderização de espingarda a partir do modelo do jogo",
+    "alt": "Renderização de escopeta a partir do modelo do jogo",
     "note": "Materiais e texturas incorporados no arquivo."
   },
   {

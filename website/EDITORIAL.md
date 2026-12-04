@@ -41,3 +41,12 @@ Manual: 11 páginas. Técnica: 23 páginas editoriais e seis guias operacionais 
 ## Escopo
 
 Mudanças em `website/` e na redação de escopo dos workflows em `docs/publishing.md`. Jogo, relatório acadêmico, workflows, modelos e imagens não foram alterados. A captura KOTH já existia e foi reutilizada. O estudo local do ícone permanece separado desta revisão. Sem push ou publicação desta atualização editorial.
+
+
+## Revisão de organização e conteúdo — 2026-12-04
+
+O portal permanece com as duas entradas originais. O manual tem nove páginas e usa barras relativas de dano potencial por disparo, cadência (disparos por segundo) e precisão, normalizadas pelo maior atributo da categoria entre as armas atuais. Os valores técnicos permanecem nas fichas da seção de combate. Instalação e conexão, TDM e KOTH foram consolidados. Highrise fica em Mapas.
+
+A parte técnica contém 23 páginas editoriais e quatro referências geradas, distribuídas por assunto. Conceitos da Godot permanecem para programadores que não conhecem a engine. Foram separadas as explicações de rede, os sistemas e os procedimentos. Os resultados exploratórios permanecem no relatório acadêmico; o piloto com bots tem um guia próprio. Os guias originais continuam no repositório. As rotas descontinuadas recebem redirecionamentos estáticos.
+
+A animação de interpolação permanece ativa e os valores do par aparecem apenas durante a pausa. Não houve alteração da lógica do jogo. A validação desta revisão é executada pelo workflow de documentação.

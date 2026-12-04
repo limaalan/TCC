@@ -2,37 +2,27 @@
 title: Armas e granadas
 ---
 
-import {ModelExplorer} from '@site/src/components/ModelExplorer';
-import {WeaponStats, AudioPreview} from '@site/src/components/Media';
-
 # Armas e granadas
 
-Você pode escolher entre pistola, SMG e espingarda. Compare o ritmo de disparo e a munição nas fichas abaixo. Os números representam os atributos base das armas.
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
+import {WeaponStats} from '@site/src/components/Media';
+
+As barras comparam as armas entre si: dano potencial por disparo, cadência e precisão. A escopeta distribui o dano entre vários projéteis, portanto o dano efetivo depende dos acertos e da distância.
+
+Arraste os modelos para girá-los.
 
 <WeaponStats />
 
-O dano listado é **por impacto**, antes de distância, região atingida e melhorias. A espingarda espalha seis projéteis por disparo; nem todos atingem necessariamente o mesmo alvo. Cada disparo consome uma unidade de munição, inclusive na espingarda.
+- **Pistola:** disparos individuais, com maior precisão.
+- **SMG:** disparo contínuo enquanto o botão está pressionado.
+- **Escopeta:** vários projéteis por disparo; mais adequada a alvos próximos.
 
-## Qual arma experimentar?
+Ao nascer, você recebe munição apenas para a arma escolhida. Cada arma tem sua própria reserva; não há recarga de pente. Colete munição com a arma que deseja abastecer equipada.
 
-- **Pistola:** disparos individuais, com dano base maior por impacto que a SMG. Boa para experimentar o ritmo de mirar e clicar.
-- **SMG:** mantém o disparo enquanto o botão está pressionado. O intervalo de 0,1 s pode consumir a reserva rapidamente.
-- **Espingarda:** espalha seis projéteis em um disparo; o intervalo entre acionamentos é maior.
+## Granada
 
-Você recebe munição inicial para a **arma escolhida no nascimento**. As outras reservas começam zeradas. É possível trocar de arma com os comandos de seleção; acompanhe o saldo e use coletáveis para abastecer a arma equipada. Não existe ação de recarga de pente: você usa uma reserva de munição para cada arma.
+<ModelExplorer group="weapons" modelId="grenade" audience="player" />
 
-## Observe as armas
+Use `Q` ou `LB` / `B` para lançar. A granada explode após um curto intervalo e causa mais dano perto do centro da explosão. Pode atingir você e seus aliados.
 
-Gire os modelos para observar as três armas e a granada. Use a seleção para trocar o objeto exibido.
-
-<ModelExplorer group="weapons" audience="player" />
-
-## Granadas
-
-O personagem começa com **duas granadas**. Use `Q` ou `LB` / `B` para lançar. Ela explode após aproximadamente **2 segundos** e pode causar até **150 de dano** a quem estiver perto, com redução conforme a distância.
-
-Não permaneça perto da explosão. Ela pode atingir você e seus aliados. Os indicadores na tela ajudam a perceber granadas próximas.
-
-<AudioPreview src="/audio/pistol_sound.ogg" title="Som da pistola" description="Ouça o som do disparo da pistola." />
-
-[Veja como recuperar vida, munição e granadas](./resources.mdx).
+Veja [Coletáveis e melhorias](./resources.mdx) para repor recursos.

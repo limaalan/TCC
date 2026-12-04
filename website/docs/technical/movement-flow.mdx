@@ -1,65 +1,39 @@
 ---
-title: Como as ações dos jogadores são replicadas
-sidebar_label: Replicação das ações dos jogadores
+title: Replicação de movimento
 ---
+
+# Replicação de movimento
 
 import {Source} from '@site/src/components/Media';
 
-# Como as ações dos jogadores são replicadas
+O cliente calcula o próprio deslocamento imediatamente e envia seu estado ao servidor. O servidor reúne os estados recebidos e os distribui aos demais clientes.
 
-O cliente calcula o movimento, a orientação e a animação do jogador local. Esses estados são enviados ao servidor, que os reúne em snapshots e os distribui aos demais clientes. Esta página descreve o envio dos estados e a atualização dos jogadores remotos. O processamento dos disparos é descrito em [Processamento e replicação dos disparos](./shot-flow.mdx).
-
-## 1. Movimentação no cliente local
-
-Em `Client/player/local/player_local.gd`, `_physics_process()` lê a entrada e chama `move()`. Corrida, gravidade, salto duplo e colisões compõem o movimento do jogador local. A câmera responde nesse cliente, sem esperar a volta de uma confirmação do servidor.
-
-O servidor recebe as posições calculadas pelo cliente. A implementação não inclui previsão de comandos com reconciliação: o servidor não repete as entradas para corrigir o deslocamento.
-
-## 2. Envio do estado ao servidor
-
-Durante a partida, `Client/server/lobby.gd` chama `send_player_state()` em cada ciclo de física. `create_player_data()` usa o contrato compartilhado para reunir posição, rotação do corpo, inclinação da cabeça e animação.
-
-```gdscript title="Trecho de Client/server/lobby.gd"
-func send_player_state()->void:
-    if (get_local_player() == null):
-        return
-    c_send_player_state.rpc_id(1, create_player_data())
+```mermaid
+sequenceDiagram
+  participant A as Cliente A
+  participant S as Servidor
+  participant B as Cliente B
+  A->>A: Calcula movimento local
+  A->>S: Posição, orientação e animação
+  S->>S: Valida formato e atualiza representação
+  S->>B: Snapshot do mundo
+  B->>B: Interpola representação remota
 ```
 
-A mensagem contém o estado calculado pelo cliente, em vez de uma sequência de entradas para simulação no servidor.
+## Estado local
 
-## 3. Recepção e atualização do estado no servidor
+O jogador local processa entrada, gravidade, salto, corrida e colisões. A câmera acompanha esse movimento sem esperar a confirmação do servidor. O estado inclui posição, rotação do corpo, inclinação da cabeça e animação.
 
-No RPC de mesmo nome em `Server/server/lobby.gd`, o servidor identifica o remetente, verifica a existência do jogador e valida o formato do payload. Então guarda o estado e atualiza posição, rotação e animação de sua representação.
+## Distribuição
 
-```gdscript title="Trecho do receptor em Server/server/lobby.gd"
-current_world_state[NetKeys.WORLD_PLAYERS][client_id] = playerState
-server_players.get(client_id).real.position = playerState[NetKeys.POS]
-```
+O cliente envia seu estado em cada ciclo de física. O servidor identifica o remetente, valida o payload e atualiza a representação correspondente. A cada três ciclos de física, distribui o estado do mundo: cerca de **20 snapshots/s** com física a 60 Hz.
 
-Validar o formato não demonstra que o deslocamento é possível. Esse é um limite relevante ao adaptar o código para um cenário com clientes não confiáveis.
+A frequência de snapshots é independente da taxa de quadros renderizados. Estados enviados regularmente podem chegar com atraso ou irregularidade.
 
-## 4. Distribuição de snapshots
+## Apresentação remota
 
-O servidor distribui `current_world_state` a cada três ciclos de física: aproximadamente 20 vezes por segundo quando a física executa a 60 Hz. Essa frequência é diferente da taxa de quadros desenhados na tela.
+O cliente receptor mantém um buffer de estados e apresenta os jogadores remotos em um instante ligeiramente anterior ao presente. Esse atraso permite calcular posições intermediárias, em vez de saltar para cada novo snapshot.
 
-Enviar um estado a cada quadro renderizado não garantiria movimento suave: a rede introduz atraso e irregularidade. O cliente precisa decidir como apresentar os estados discretos recebidos.
+A [simulação de interpolação](./interpolation.mdx) permite observar essa diferença.
 
-## 5. Interpolação nos clientes remotos
-
-`handle_world_state()` mantém um buffer e calcula um instante de apresentação na referência temporal do servidor, cerca de 100 ms atrás do relógio ajustado. Com dois estados, calcula um peso e chama `update_body_geometry()` do jogador remoto.
-
-Esse atraso é intencional: oferece espaço para encontrar um par de amostras. Não deve ser confundido com o tempo de ida e volta da conexão. A implementação Godot atual não limita explicitamente o peso ao intervalo de zero a um.
-
-## Responsabilidades na replicação
-
-| Operação | Responsável |
-| --- | --- |
-| Cálculo da posição | Cliente do jogador local |
-| Envio do estado com posição e orientação | Cliente do jogador local |
-| Agrupamento dos estados dos jogadores | Servidor |
-| Interpolação das posições remotas | Cliente que recebe os snapshots |
-
-Os modos de envio e a divisão de autoridade são descritos em [Transporte, RPCs e autoridade](./network.mdx). O uso dos snapshots pode ser observado na [demonstração de interpolação](./interpolation.mdx).
-
-<Source paths={['initial_project/Client/player/local/player_local.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/remote/player_remote.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/shared/net/net_payloads.gd']} />
+<Source paths={["initial_project/Client/player/local/player_local.gd","initial_project/Client/server/lobby.gd","initial_project/Client/player/remote/player_remote.gd","initial_project/Server/server/lobby.gd","initial_project/shared/net/net_payloads.gd"]} />

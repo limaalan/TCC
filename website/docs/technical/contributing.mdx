@@ -1,81 +1,58 @@
 ---
-title: Manutenção e contribuição
+title: Extensão e manutenção
 ---
+
+# Extensão e manutenção
 
 import {Source} from '@site/src/components/Media';
 
-# Manutenção e contribuição
+Prepare o [ambiente de desenvolvimento](./environment.mdx) antes de modificar os projetos. Edite definições compartilhadas na origem `initial_project/shared/`.
 
-O exercício abaixo altera o dano base da pistola para verificar o uso de um atributo compartilhado. As seções seguintes descrevem a inclusão de armas, mapas e modos de jogo. Execute uma partida local antes de alterar o código para ter uma referência de comparação.
+## Alterar atributos
 
-## Primeira alteração: dano base da pistola
+| O que alterar | Caminho relativo a initial_project |
+| --- | --- |
+| Armas e munição | `shared/weapons/data/` |
+| Lotação, duração e meta | `shared/match_preset_registry.gd` |
+| Controles | InputMap em `Client/project.godot` |
+| Preferências iniciais | `Client/default_settings.cfg` |
+| Coletáveis | `Server/player/pickups/data/` |
+| Melhorias | `shared/powerups/` |
 
-**Objetivo:** acompanhar uma definição até seu efeito no combate. Este é um exercício em uma cópia de desenvolvimento; os números apresentados como padrão no restante da documentação continuam sendo os originais.
-
-### 1. Localize o recurso
-
-Com o ambiente de [desenvolvimento](./environment.mdx) preparado, abra:
-
-```text
-initial_project/shared/weapons/data/pistol_definition.tres
-```
-
-A definição da pistola contém `damage = 35`. O catálogo carrega esse recurso para os dois projetos. A apresentação visual da arma é registrada separadamente no cliente.
-
-### 2. Faça uma alteração isolada
-
-Em uma branch de estudo, altere somente este atributo:
-
-```diff
--damage = 35
-+damage = 40
-```
-
-Preserve identificador, slot, munição, precisão e intervalo. Isso permite atribuir a mudança observada ao dano base.
-
-### 3. Reabra os processos e compare
-
-Reinicie servidor e clientes para carregar o recurso alterado. Forme uma partida e escolha a pistola. Compare disparos na mesma região do alvo e à mesma distância, sem melhoria de dano ativa. Distância, região atingida e efeitos temporários também participam do resultado.
-
-O esperado é mudar o dano base usado pelo servidor, mantendo modelo, som, cadência e reserva de munição. Confira o saldo, a vida do alvo e os consoles dos dois projetos.
-
-### 4. Encerre o exercício
-
-Volte `damage` para 35 e reinicie os processos. Confira o diff antes de registrar qualquer mudança. Se estiver documentando uma alteração real de balanceamento, revise as informações relacionadas; `npm run sync` em `website/` atualiza as fichas a partir dos recursos.
+A [configuração](./reference/configuration.md) distingue preferências salvas, valores de build e opções de hospedagem.
 
 ## Adicionar uma arma
 
-Uma arma nova envolve mais que um valor:
+1. Defina um identificador e um recurso `WeaponDefinition` em `shared/weapons/data/`, com slot único.
+2. Registre-o em `WeaponCatalog.WEAPON_DEFINITION_PATHS`.
+3. Crie cena, ícone e som e associe-os ao identificador em `Client/player/weapons/weapon_registry.gd`.
+4. Atualize consumidores de seleção e troca de armas, incluindo teclado e controle.
+5. Confira acesso à definição pelo servidor e consumo de munição.
 
-1. Defina um identificador consistente nos enums e um `WeaponDefinition` em `shared/weapons/data/`, com slot único e os atributos de combate.
-2. Registre o recurso em `WeaponCatalog.WEAPON_DEFINITION_PATHS`; IDs e slots duplicados são rejeitados na carga.
-3. Crie cena, dados visuais, ícone e som no cliente e registre-os em `Client/player/weapons/weapon_registry.gd`.
-4. Confira seleção inicial, troca por teclado/controle e consumidores do identificador.
-5. Verifique acesso à definição, gasto de munição e dano no servidor.
-6. Teste nascimento, coleta, disparo sem saldo, troca e retorno após morte nos dois clientes.
-
-As fichas do portal usam uma lista explícita em `website/scripts/sync-sources.mjs`. Para incluir uma nova arma documentada, acrescente-a nessa lista.
+Para documentar a nova arma, inclua-a no gerador de fichas `website/scripts/sync-sources.mjs` e no manifesto de modelos.
 
 ## Adicionar um mapa
 
-Crie a cena visual do cliente e a cena funcional do servidor. Registre ambas nos respectivos `MapRegistry`, forneça nascimentos suficientes por equipe e configure coletáveis, plataformas e objetivos.
+Crie cenas de cliente e servidor e registre-as nos respectivos `MapRegistry`. Inclua nascimentos suficientes, colisões, coletáveis, plataformas e objetivos requeridos pelo modo. Use identificadores de rede compatíveis e registre um preset que selecione o mapa.
 
-Adicione uma predefinição que selecione o mapa. KOTH também precisa de uma zona válida. O script de geração existente atende Highrise; outros mapas exigem avaliar ou adaptar esse processo.
+Para regenerar a cena do servidor de Highrise após alterar a geometria, feche cenas que podem regravar o arquivo e execute na raiz:
 
-Confira colisão, queda, retorno, identidades de rede e término dos modos suportados. [Mapas](./maps.mdx) explica os elementos funcionais, e o [guia de manutenção](./reference/maintenance.md) mantém o procedimento operacional.
+```powershell
+.\initial_project\generate_highrise_server_map.ps1
+```
 
-## Expandir modos de jogo
+O script atende Highrise; novos mapas podem exigir adaptação. Reabra a cena e inspecione os elementos funcionais.
 
-Use `Server/game_modes/base_game_mode.gd` como contrato e examine TDM e KOTH como exemplos. Implemente início, atualização, pontuação, mortes e resultado. Atualize enums, configuração e seleção na sala, além dos metadados e da interface no cliente.
+## Adicionar um modo
 
-Defina o encerramento por tempo, meta e desconexão. Entrada em uma partida já iniciada exige alterações específicas no fluxo da sala, além da quantidade de participantes.
+Implemente o contrato de [BaseGameMode](./modes.mdx), registre enum, preset e seleção na sala. Adapte a interface para objetivo e resultado. Defina encerramento por tempo, pontuação e desconexão.
 
-## Contratos e conferência final
+## Recursos visuais e áudio
 
-Edite os arquivos comuns em `initial_project/shared/`. Mantenha chaves de payload, RPCs e consumidores compatíveis. Grupos e métodos do cliente são centralizados em `ClientNames`; o fluxo de liberação usa `METHOD_UNFREEZE` e `PlayerLocal.set_processing_enabled`.
+Preserve cenas wrapper e identificadores dos consumidores. Ao substituir um modelo, confira materiais, texturas, colisores e camadas. Para áudio, localize o recurso na biblioteca, mantenha o identificador e confira volume e reprodução posicional.
 
-Os testes Python de `scripts/tests/` cobrem ferramentas. Smoke e `scripts/test_exports.py` verificam fluxos exportados em headless. Complete a verificação com controles, imagem, áudio, combate e objetivos numa partida real.
+## Compatibilidade
 
-Siga as orientações do repositório para contribuir. O README registra mensagens de commit com número de tarefa, como `2. Criação do modelo de personagem`. Descreva a alteração, seu motivo e as verificações executadas.
+Mudanças em payloads, RPCs e grupos devem considerar os consumidores nos dois projetos. Use [Testes com bots](./testing.mdx) e a verificação manual. O [guia de manutenção](https://github.com/limaalan/TCC/blob/doc-site/docs/maintenance.md) contém detalhes adicionais sobre organização dos recursos.
 
-<Source paths={['initial_project/shared/weapons/data/pistol_definition.tres', 'initial_project/shared/weapons/weapon_catalog.gd', 'initial_project/Client/player/weapons/weapon_registry.gd', 'initial_project/Server/game_modes/base_game_mode.gd', 'initial_project/Client/game/client_names.gd', 'docs/maintenance.md', 'README.md']} />
+<Source paths={["initial_project/shared/weapons/weapon_catalog.gd","initial_project/Client/player/weapons/weapon_registry.gd","initial_project/Server/game_modes/base_game_mode.gd","initial_project/Client/game/client_names.gd","initial_project/generate_highrise_server_map.ps1"]} />

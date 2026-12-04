@@ -6,8 +6,6 @@ import {Source} from '@site/src/components/Media';
 
 # Limitações e possibilidades de evolução
 
-Esta página reúne as limitações da implementação e dos ensaios realizados, com suas consequências e possibilidades de correção ou expansão.
-
 ## Autoridade e comunicação
 
 | Aspecto | Fronteira atual | Possibilidade de evolução |
@@ -26,19 +24,8 @@ Salas aceitam entrada apenas em IDLE; a versão atual não permite entrada em um
 
 `MAX_CLIENTS` e `MAX_LOBBIES` são limites configurados. Não representam capacidade de desempenho comprovada. As predefinições normais e os ajustes experimentais do piloto têm finalidades diferentes.
 
-## Avaliação realizada
+## Capacidade e validação
 
-O [ensaio exploratório](./experiments.mdx) foi local, sem isolamento de processos e com uma execução por quantidade de participantes. Seus resultados não determinam capacidade da VPS ou fluidez gráfica. Repetições em máquinas separadas e condições de rede controladas permitiriam ampliar essa análise.
-
-Smoke e testes de partida em headless verificam caminhos específicos. Controles, imagem, áudio e experiência de jogo também precisam de observação manual. Perda, jitter e variação de relógios são cenários relevantes para novos ensaios de rede.
-
-## Alcance dos recursos deste portal
-
-- As demonstrações interativas usam dados sintéticos no navegador e não executam a Godot.
-- Os modelos 3D são cópias estáticas, com escala e iluminação de consulta. Highrise é um recorte estrutural com as omissões identificadas na página.
-- O vídeo é incorporado do YouTube e depende de sua disponibilidade; os executáveis são distribuídos pelo GitHub Releases.
-- A publicação do conteúdo estático usa GitHub Pages e um workflow próprio, separado da infraestrutura do jogo.
-
-Mudanças futuras no código exigem revisão dos textos. A sincronização dos guias e dos atributos das armas cobre essas fontes, mas não atualiza automaticamente todas as explicações editoriais.
+Os limites configurados não equivalem à capacidade medida. Os ensaios locais do relatório não comprovam fluidez gráfica nem capacidade da VPS. Testes com processos isolados, rede controlada e repetições permitiriam ampliar a avaliação.
 
 <Source paths={['initial_project/Server/server/lobby.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/local_weapon_holder.gd', 'docs/report/capitulos/cap-desenvolvimento-resultados.tex', '.github/workflows/docs.yml']} />

@@ -1,0 +1,36 @@
+---
+title: Animação e apresentação
+---
+
+# Animação e apresentação
+
+import {ImageGallery, GameImage, Source} from '@site/src/components/Media';
+import {CharacterPreview} from '@site/src/components/CharacterPreview';
+
+## Personagens e animações
+
+<CharacterPreview />
+
+As cenas wrapper da Godot combinam modelos importados, materiais e controladores. Os anéis são elementos de apresentação, separados da colisão. O jogador local seleciona a animação conforme o estado de movimento; orientação e animação são transmitidas aos jogadores remotos.
+
+## Expressões faciais
+
+`FaceController` escolhe texturas para comunicar o estado do personagem. A expressão base considera a vida (limiar de 40%); dano e cura acionam reações temporárias antes de retornar à expressão apropriada.
+
+<ImageGallery images={[
+{src: '/img/face-normal.png', alt: 'Expressão normal', caption: 'Repouso.'},
+{src: '/img/face-pain.png', alt: 'Expressão de dor', caption: 'Dano.'},
+{src: '/img/face-healed.png', alt: 'Expressão de cura', caption: 'Cura.'},
+{src: '/img/face-cry.png', alt: 'Expressão de choro', caption: 'Vida baixa.'},
+{src: '/img/face-angry.png', alt: 'Expressão de raiva', caption: 'Reação.'}
+]} />
+
+## Armas e interface
+
+Cenas de armas associam modelos, recuo, efeitos de disparo, sons e ícones a um identificador compartilhado. A apresentação é separada dos atributos de combate.
+
+Menus, seleção de arma, HUD e resultado ficam em `Client/ui/`. Grupos e métodos centralizados em `ClientNames` conectam a interface aos eventos da partida.
+
+<GameImage src="/img/hud-geral-anotada.png" alt="HUD de Jump’n’Shoot" caption="Interface da partida." />
+
+<Source paths={["initial_project/Client/assets/meus_assets/char/complete_char.tscn","initial_project/Client/player/character/face_controller.gd","initial_project/Client/player/weapons/weapon_presentation_data.gd","initial_project/Client/game/client_names.gd","initial_project/Client/ui"]} />
