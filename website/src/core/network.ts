@@ -49,3 +49,25 @@ export function rewind(shot: number, latency: number, buffer: number) {
     currentHit: Math.abs(current - presented) <= tolerance,
     historicalHit: Math.abs(historical.position - presented) <= tolerance};
 }
+
+// A repeating, slowed-down replay of one shot. The shot and rewind calculation
+// stay fixed while the presentation clock advances through the three phases.
+export function lagReplayFrame(elapsed: number, latency: number, buffer: number) {
+  const shot = 10000;
+  const approach = 2200;
+  const flight = latency > 0 ? 1200 : 0;
+  const hold = 2300;
+  const phaseTime = Math.max(0, elapsed) % (approach + flight + hold);
+  const result = rewind(shot, latency, buffer);
+  const phase = phaseTime < approach ? 'approach' : phaseTime < approach + flight ? 'flight' : 'result';
+  const now = phase === 'approach' ? shot - approach + phaseTime
+    : phase === 'flight' ? shot + latency * (phaseTime - approach) / flight
+    : result.received;
+  return {
+    phase, result,
+    current: positionAt(now),
+    presented: phase === 'approach' ? positionAt(now - buffer) : result.presented,
+    aim: phase === 'approach' ? null : result.presented,
+    historical: phase === 'result' ? result.historical.position : null,
+  };
+}

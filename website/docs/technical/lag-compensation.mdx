@@ -11,6 +11,8 @@ Quando um disparo chega ao servidor, o alvo pode já ter saído da posição que
 
 <LagCompensationDemo />
 
+O ciclo mostra o alvo em movimento, o instante do disparo e a recepção no servidor. Durante o trânsito, exibido em câmera lenta, a mira permanece fixa. A terceira trilha apresenta a posição histórica somente quando o disparo chega. Altere os controles para comparar os resultados; pause durante o resultado para inspecionar os timestamps.
+
 ## Referência temporal
 
 A referência é o timestamp do clique na escala temporal do servidor, não a hora de recepção. Se o clique ocorreu em 10,000 s e a apresentação usava 100 ms de buffer, o instante alvo é 9,900 s. Alterar a latência de ida muda a posição corrente na recepção, mas não o instante alvo.

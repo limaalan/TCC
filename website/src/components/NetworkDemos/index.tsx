@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {interpolationFrame, rewind, type Snapshot} from '../../core/network';
+import {interpolationFrame, lagReplayFrame, type Snapshot} from '../../core/network';
 import {useDemoClock} from '../../core/useDemoClock';
 import {svgX, seconds, hitLabel} from '../../core/presentation';
 
@@ -56,21 +56,29 @@ export function InterpolationDemo() {
 }
 
 export function LagCompensationDemo() {
-  const [latency, setLatency] = useState(60);
+  const [latency, setLatency] = useState(160);
   const [buffer, setBuffer] = useState(100);
-  const frame = rewind(10000, latency, buffer);
+  const clock = useDemoClock();
+  const replay = lagReplayFrame(clock.now, latency, buffer);
+  const frame = replay.result;
+  const finished = replay.phase === 'result';
+  const status = replay.phase === 'approach' ? 'Alvo em movimento: o atirador observa uma posição atrasada.'
+    : replay.phase === 'flight' ? 'Disparo enviado: a mira permanece fixa enquanto o alvo se move.'
+    : 'Disparo recebido: compare a posição corrente com a posição histórica.';
   return <section className="network-demo" aria-label="Simulação de compensação de latência">
-    <div className="demo-heading"><span className="eyebrow">Simulação didática</span><h3>Compensação de latência dos disparos</h3><p>Compare a verificação do disparo contra a posição corrente e contra o estado histórico. Altere a latência e o buffer de apresentação nos controles.</p></div>
-    <div className="demo-controls"><Range id="lag-latency" label="Latência de ida" value={latency} max={300} change={setLatency}/><Range id="lag-buffer" label="Buffer de apresentação" value={buffer} max={250} change={setBuffer}/></div>
-    <ol className="event-timeline"><li><b>{seconds(frame.target)}</b><span>Instante apresentado / alvo da consulta</span></li><li><b>{seconds(frame.shot)}</b><span>Disparo no cliente</span></li><li><b>{seconds(frame.received)}</b><span>Recepção no servidor</span></li></ol>
+    <div className="demo-heading"><span className="eyebrow">Simulação didática</span><h3>Compensação de latência dos disparos</h3><p>Acompanhe o alvo, o disparo e a consulta ao histórico. O ciclo se repete automaticamente.</p></div>
+    <div className="demo-controls"><Range id="lag-latency" label="Latência de ida" value={latency} max={300} change={value => {setLatency(value); clock.reset();}}/><Range id="lag-buffer" label="Buffer de apresentação" value={buffer} max={250} change={value => {setBuffer(value); clock.reset();}}/></div>
+    <div className="demo-actions"><button className="button button--primary" onClick={clock.toggle}>{clock.label}</button><button className="button button--secondary" onClick={clock.reset}>Reiniciar</button></div>
+    <div className="demo-legend"><span>● Posição corrente</span><span>■ Alvo visto pelo atirador</span><span>◇ Estado histórico</span></div>
     <div className="demo-viewport" tabIndex={0} role="region" aria-label="Trilhas do disparo; role horizontalmente em telas pequenas"><svg className="demo-track" viewBox="0 0 700 240" role="img" aria-label="Comparação da posição corrente, posição vista e estado histórico do alvo">
       <path d="M32 35H668 M32 115H668 M32 195H668" className="track-line"/>
-      <path d={`M${svgX(frame.presented)} 22V225`} className="aim-line"/>
-      <text x="32" y="18">Servidor · na recepção</text><text x="32" y="98">Atirador · posição vista</text><text x="32" y="178">Servidor · estado histórico consultado</text>
-      <Marker position={frame.current} y={35} className="marker-server"/><Marker position={frame.presented} y={115} className="marker-latest"/><Marker position={frame.historical.position} y={195} className="marker-interpolated"/>
+      {replay.aim != null && <path d={`M${svgX(replay.aim)} 22V225`} className="aim-line"/>}
+      <text x="32" y="18">Servidor · posição corrente</text><text x="32" y="98">Atirador · posição vista</text><text x="32" y="178">Servidor · estado histórico consultado</text>
+      <Marker position={replay.current} y={35} className="marker-server"/><Marker position={replay.presented} y={115} className="marker-latest"/><Marker position={replay.historical} y={195} className="marker-interpolated"/>
     </svg></div>
-    <div className="demo-results"><p><b>Estado corrente</b><br/>{hitLabel(frame.currentHit)}</p><p><b>Estado histórico</b><br/>{hitLabel(frame.historicalHit)}</p></div>
-    <p className="demo-detail">Consulta: {seconds(frame.shot)} − {buffer} ms = <b>{seconds(frame.target)}</b>. Estado discreto selecionado: <b>{seconds(frame.historical.time)}</b>.</p>
-    <p className="demo-note">Simulação sintética: a linha tracejada representa a mira e a tolerância é ilustrativa. O histórico usa amostras de 50 ms; o jogo usa buffer fixo de 100 ms.</p>
+    <p className="demo-status" role="status">{status}</p>
+    <div className="demo-results"><p><b>Estado corrente</b><br/>{finished ? hitLabel(frame.currentHit) : 'Aguardando disparo'}</p><p><b>Estado histórico</b><br/>{finished ? hitLabel(frame.historicalHit) : 'Aguardando consulta'}</p></div>
+    {finished && !clock.playing && <p className="demo-detail">Consulta: {seconds(frame.shot)} − {buffer} ms = <b>{seconds(frame.target)}</b>. Estado discreto selecionado: <b>{seconds(frame.historical.time)}</b>.</p>}
+    <p className="demo-note">Simulação sintética em câmera lenta durante o trânsito do disparo. A linha tracejada indica a mira congelada. O histórico usa amostras de 50 ms e tolerância geométrica ilustrativa; o jogo usa buffer fixo de 100 ms.</p>
   </section>;
 }
