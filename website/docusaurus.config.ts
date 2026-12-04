@@ -14,6 +14,7 @@ const config: Config = {
   markdown: {mermaid: true, hooks: {onBrokenMarkdownLinks: 'throw'}},
   i18n: {defaultLocale: 'pt-BR', locales: ['pt-BR']},
   themes: ['@docusaurus/theme-mermaid'],
+  plugins: ['./plugins/local-search.cjs'],
   presets: [['classic', {
     docs: {sidebarPath: './sidebars.ts', routeBasePath: '/', editUrl: 'https://github.com/limaalan/TCC/edit/doc-site/website/'},
     blog: false,
