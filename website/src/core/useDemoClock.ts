@@ -2,13 +2,13 @@ import {useEffect, useState} from 'react';
 
 export function useDemoClock() {
   const [now, setNow] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   useEffect(() => {
     if (!playing) return;
     let previous = performance.now();
     let id: number;
     const tick = (time: number) => {
-      const delta = Math.min(time - previous, 100);
+      const delta = Math.max(0, Math.min(time - previous, 100));
       previous = time;
       setNow(value => value + delta);
       id = requestAnimationFrame(tick);
@@ -16,7 +16,7 @@ export function useDemoClock() {
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
   }, [playing]);
-  const reset = () => {setNow(0); setPlaying(false);};
+  const reset = () => {setNow(0);};
   const toggle = () => setPlaying(value => !value);
   let label = 'Iniciar';
   if (playing) label = 'Pausar';

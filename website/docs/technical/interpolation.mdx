@@ -13,11 +13,11 @@ Snapshots chegam em momentos discretos. Exibir sempre a última posição recebi
 
 ## Experimente
 
-1. Inicie a simulação com **20 Hz**, trânsito de ida de **60 ms** e buffer de **150 ms**.
+1. Observe a simulação, que começa automaticamente com **20 Hz**, trânsito de ida de **60 ms** e buffer de **150 ms**.
 2. Compare o movimento em degraus do último snapshot com a posição interpolada.
 3. Reduza a frequência para **5 Hz**. Há mais distância temporal entre amostras.
 4. Reduza o buffer para **0 ms** ou aumente a latência. Observe a falta de um par que envolva o instante alvo.
-5. Reinicie para observar o aquecimento antes de chegar o primeiro snapshot.
+5. Reinicie para observar o aquecimento antes de chegar o primeiro snapshot. Use Pausar para inspecionar as posições e Iniciar para retomar.
 
 O padrão de 150 ms da demonstração facilita observar um par disponível com 60 ms de trânsito e snapshots a cada 50 ms. **No jogo, o buffer fixo é 100 ms.** Experimente esse valor e observe que ele nem sempre garante um par válido com qualquer atraso.
 

@@ -51,7 +51,7 @@ export function InterpolationDemo() {
     </svg></div>
     <p className="demo-status" role="status">{frame.interpolated.status}</p>
     <PairInfo pair={frame.interpolated.pair} alpha={frame.interpolated.alpha}/>
-    <p className="demo-note">Simulação didática em React; não executa a Godot. Sem perda, jitter ou desvio de relógio. O buffer é contado a partir de agora, separado do trânsito de ida. Use Iniciar para animar; Reiniciar mostra o aquecimento.</p>
+    <p className="demo-note">Simulação didática em React; não executa a Godot. Sem perda, jitter ou desvio de relógio. O buffer é contado a partir de agora, separado do trânsito de ida. A animação começa automaticamente. Use Pausar para inspecionar os estados e Reiniciar para observar o aquecimento.</p>
   </section>;
 }
 
