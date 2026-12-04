@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useRef} from 'react';
+import lightboxStyles from './lightbox.module.css';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {ModelExplorer} from '../ModelExplorer';
@@ -75,7 +76,28 @@ export function Source({paths}: {paths: string[]}) {
 
 export function GameImage({src, alt, caption}: {src: string; alt: string; caption: React.ReactNode}) {
   const url = useBaseUrl(src);
-  return <figure className="game-image"><a href={url} target="_blank" rel="noreferrer" aria-label={`Ampliar: ${alt}`}><img src={url} alt={alt} loading="lazy"/></a><figcaption>{caption} <span>Abra a imagem para ampliar.</span></figcaption></figure>;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLAnchorElement>(null);
+  const open = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const modal = dialog.current;
+    // Keep the original image link usable without JS, in older browsers,
+    // and when the reader explicitly requests a new tab.
+    if (!modal || typeof modal.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (!modal.open) modal.showModal();
+  };
+  const close = () => dialog.current?.close();
+  return <figure className="game-image">
+    <a ref={trigger} href={url} target="_blank" rel="noreferrer" onClick={open} className={lightboxStyles.trigger} aria-label={`Ampliar: ${alt}`}><img src={url} alt={alt} loading="lazy"/></a>
+    <dialog ref={dialog} className={lightboxStyles.dialog} aria-label={`Imagem ampliada: ${alt}`} onClick={event => {if (event.target === event.currentTarget) close();}} onClose={() => trigger.current?.focus({preventScroll: true})}>
+      <div className={lightboxStyles.content}>
+        <button type="button" className={lightboxStyles.close} onClick={close} aria-label="Fechar imagem ampliada">Fechar <span aria-hidden="true">×</span></button>
+        <img src={url} alt={alt} loading="lazy" className={lightboxStyles.image}/>
+        <div className={lightboxStyles.caption}>{caption}</div>
+      </div>
+    </dialog>
+    <figcaption>{caption} <span>Clique na imagem para ampliar.</span></figcaption>
+  </figure>;
 }
 
 export function ImageGallery({images}: {images: {src: string; alt: string; caption: string}[]}) {
