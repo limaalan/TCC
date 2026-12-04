@@ -1,6 +1,6 @@
 export type Snapshot = {time: number; position: number};
 export type PairResult = {position: number | null; pair: Snapshot[]; alpha: number | null; status: string};
-export const positionAt = (time: number): number => 0.5 + 0.36 * Math.sin(time / 1100);
+export const positionAt = (time: number): number => 0.5 + 0.38 * Math.sin(time / 1050);
 
 export function interpolate(states: Snapshot[], target: number): PairResult {
   const missing = (status: string): PairResult => ({position: null, pair: [], alpha: null, status});
@@ -35,39 +35,50 @@ export function interpolationFrame(now: number, latency: number, buffer: number,
     interpolated: interpolate(states, now - buffer)};
 }
 
+// Linear trajectory makes the difference between the three positions visible.
+export const lagPositionAt = (time: number): number => 0.52 + (time - 9900) * 0.00042;
+export const lagTolerance = 0.027;
+export const interpolationParameters = {latency: 100, buffer: 200, hz: 10} as const;
+export const lagParameters = {latency: 200, buffer: 100} as const;
+
 export function rewind(shot: number, latency: number, buffer: number) {
   const target = shot - buffer;
   const received = shot + latency;
-  // Strictly older, as in calculate_shot_results; 20 Hz timestamp quantization
-  // approximates WORLD_TIME_MS, which changes once every three physics ticks.
+  // Strictly older, as in calculate_shot_results; 50 ms timestamp quantization.
   const time = (Math.ceil(target / 50) - 1) * 50;
-  const historical = {time, position: positionAt(time)};
-  const presented = positionAt(target);
-  const current = positionAt(received);
-  const tolerance = 0.022;
+  const historical = {time, position: lagPositionAt(time)};
+  const presented = lagPositionAt(target);
+  const current = lagPositionAt(received);
   return {shot, received, target, historical, presented, current,
-    currentHit: Math.abs(current - presented) <= tolerance,
-    historicalHit: Math.abs(historical.position - presented) <= tolerance};
+    currentHit: Math.abs(current - presented) <= lagTolerance,
+    historicalHit: Math.abs(historical.position - presented) <= lagTolerance};
 }
 
-// A repeating, slowed-down replay of one shot. The shot and rewind calculation
-// stay fixed while the presentation clock advances through the three phases.
+export function lagReplayTiming(latency: number) {
+  const approach = 2400, flight = Math.max(0, latency) * 7, hold = 3300;
+  return {approach, flight, hold, cycle: approach + flight + hold};
+}
+
 export function lagReplayFrame(elapsed: number, latency: number, buffer: number) {
   const shot = 10000;
-  const approach = 2200;
-  const flight = latency > 0 ? 1200 : 0;
-  const hold = 2300;
-  const phaseTime = Math.max(0, elapsed) % (approach + flight + hold);
+  const {approach, flight, cycle} = lagReplayTiming(latency);
+  const phaseTime = Math.max(0, elapsed) % cycle;
   const result = rewind(shot, latency, buffer);
   const phase = phaseTime < approach ? 'approach' : phaseTime < approach + flight ? 'flight' : 'result';
-  const now = phase === 'approach' ? shot - approach + phaseTime
+  const now = phase === 'approach' ? shot - 1000 + 1000 * phaseTime / approach
     : phase === 'flight' ? shot + latency * (phaseTime - approach) / flight
     : result.received;
   return {
     phase, result,
-    current: positionAt(now),
-    presented: phase === 'approach' ? positionAt(now - buffer) : result.presented,
-    aim: phase === 'approach' ? null : result.presented,
+    current: lagPositionAt(now),
+    presented: phase === 'approach' ? lagPositionAt(now - buffer) : result.presented,
+    aim: result.presented,
     historical: phase === 'result' ? result.historical.position : null,
   };
+}
+
+export function nextLagReplayPhase(elapsed: number, latency: number): number {
+  const {approach, flight, cycle} = lagReplayTiming(latency);
+  const phaseTime = Math.max(0, elapsed) % cycle;
+  return phaseTime < approach ? approach : phaseTime < approach + flight ? approach + flight : 0;
 }

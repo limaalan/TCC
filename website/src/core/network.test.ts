@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {interpolate, snapshotsReceived, rewind, lagReplayFrame, positionAt} from './network.ts';
+import {interpolate, snapshotsReceived, rewind, lagReplayFrame, lagPositionAt, lagReplayTiming, nextLagReplayPhase, interpolationFrame, interpolationParameters, lagParameters} from './network.ts';
 
 test('interpola somente entre dois snapshots recebidos que envolvem o instante alvo', () => {
   const frame = interpolate([{time: 100, position: 0.2}, {time: 200, position: 0.8}], 125);
@@ -39,30 +39,48 @@ test('verificação histórica preserva o alvo visto e difere da posição corre
 });
 
 
-test('replay move o alvo antes do disparo e fixa a mira durante o trânsito', () => {
-  const a = lagReplayFrame(0, 160, 100);
-  const b = lagReplayFrame(1000, 160, 100);
+test('replay linear tem mira fixa desde o início e congela a posição vista durante o trânsito', () => {
+  const a = lagReplayFrame(0, 200, 100);
+  const b = lagReplayFrame(1200, 200, 100);
   assert.equal(a.phase, 'approach');
-  assert.notEqual(a.current, b.current);
-  assert.notEqual(a.presented, b.presented);
-  assert.equal(a.aim, null);
-  const shot = lagReplayFrame(2200, 160, 100);
-  const flight = lagReplayFrame(2800, 160, 100);
+  assert.ok(b.current > a.current);
+  assert.ok(b.presented > a.presented);
+  assert.equal(a.aim, b.aim);
+  const shot = lagReplayFrame(2400, 200, 100);
+  const flight = lagReplayFrame(3100, 200, 100);
   assert.equal(flight.phase, 'flight');
   assert.equal(shot.aim, flight.aim);
   assert.equal(shot.presented, flight.presented);
-  assert.notEqual(shot.current, flight.current);
+  assert.equal(shot.presented, shot.aim);
+  assert.ok(shot.current > shot.aim);
+  assert.ok(flight.current > shot.current);
   assert.equal(flight.historical, null);
 });
-test('replay mostra a consulta histórica somente na recepção e reinicia o ciclo', () => {
-  const frame = lagReplayFrame(3400, 160, 100);
-  const result = rewind(10000, 160, 100);
+test('replay mostra histórico somente na recepção e reinicia o ciclo', () => {
+  const {latency, buffer} = lagParameters;
+  const {approach, flight, cycle} = lagReplayTiming(latency);
+  const frame = lagReplayFrame(approach + flight, latency, buffer);
+  const result = rewind(10000, latency, buffer);
   assert.equal(frame.phase, 'result');
   assert.equal(frame.current, result.current);
   assert.equal(frame.historical, result.historical.position);
   assert.equal(frame.aim, result.presented);
-  assert.equal(lagReplayFrame(5700, 160, 100).phase, 'approach');
-  const immediate = lagReplayFrame(2200, 0, 100);
+  assert.equal(result.currentHit, false);
+  assert.equal(result.historicalHit, true);
+  assert.equal(lagReplayFrame(cycle, latency, buffer).phase, 'approach');
+  const immediate = lagReplayFrame(approach, 0, 100);
   assert.equal(immediate.phase, 'result');
-  assert.equal(immediate.current, positionAt(10000));
+  assert.equal(immediate.current, lagPositionAt(10000));
+  assert.equal(nextLagReplayPhase(0, latency), approach);
+  assert.equal(nextLagReplayPhase(approach, latency), approach + flight);
+  assert.equal(nextLagReplayPhase(approach + flight, latency), 0);
+});
+test('cenário fixo de interpolação possui par recebido após o aquecimento', () => {
+  const {latency, buffer, hz} = interpolationParameters;
+  assert.equal(interpolationFrame(0, latency, buffer, hz).interpolated.position, null);
+  for (let now = 300; now < 3000; now += 7) {
+    const frame = interpolationFrame(now, latency, buffer, hz);
+    assert.notEqual(frame.interpolated.position, null);
+    assert.ok(frame.interpolated.pair.every(s => s.time + latency <= now));
+  }
 });

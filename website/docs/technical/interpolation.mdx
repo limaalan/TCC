@@ -11,9 +11,7 @@ Snapshots representam posições discretas. Mostrar apenas o último estado rece
 
 <InterpolationDemo />
 
-## Experimente
-
-Reduza a frequência de snapshots para perceber melhor os saltos. Aumente a latência de ida ou reduza o buffer para observar quando deixa de existir um par válido. Pause para inspecionar os estados.
+A trilha intermediária mostra a posição do último snapshot recebido; a terceira calcula posições entre dois estados. O painel temporal inferior usa os mesmos parâmetros, mas é reproduzido separadamente em câmera lenta. Pause para inspecionar os timestamps ou reinicie para observar o preenchimento do buffer.
 
 ## Cálculo
 
@@ -31,6 +29,6 @@ O buffer não é a latência da conexão: ele atrasa intencionalmente a apresent
 
 O cliente mantém `world_state_buffer` e calcula o instante alvo com um buffer fixo de **100 ms**. Remove estados antigos, calcula o fator com `remap` e atualiza a geometria dos jogadores remotos.
 
-O simulador começa com 150 ms de buffer para facilitar a comparação a 20 Hz com latência de ida de 60 ms. Ele oculta a posição interpolada quando não há par válido. O jogo não limita explicitamente α entre 0 e 1 e pode extrapolar quando o instante alvo sai do intervalo disponível.
+O simulador usa um cenário fixo de 100 ms de latência de ida, 200 ms de buffer e 10 Hz de snapshots, para facilitar a comparação visual. Não simula jitter nem perda de pacotes. Ele oculta a posição interpolada quando não há par válido. O jogo não limita explicitamente α entre 0 e 1 e pode extrapolar quando o instante alvo sai do intervalo disponível.
 
 <Source paths={["initial_project/Client/server/lobby.gd","initial_project/Client/player/remote/player_remote.gd","initial_project/Server/server/lobby.gd","initial_project/Client/server/server.gd"]} />
