@@ -21,7 +21,8 @@ const config: Config = {
     sitemap: false,
   } satisfies Options]],
   themeConfig: {
-    image: 'img/hud-geral-anotada.png',
+    image: 'img/jumpnshoot-icon.png',
+    metadata: [{name: 'twitter:card', content: 'summary'}],
     colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
     navbar: {
       title: 'Jump’n’Shoot', logo: {alt: '', src: 'img/jumpnshoot-icon.png'},
