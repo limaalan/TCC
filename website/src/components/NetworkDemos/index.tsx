@@ -96,7 +96,7 @@ export function LagCompensationDemo() {
   const finished=replay.phase==='result';
   const phase=replay.phase==='approach'?0:replay.phase==='flight'?1:2;
   const aimX=x(replay.aim), currentX=x(result.current), historicX=x(result.historical.position);
-  const arrowId=useId(),directionId=useId();
+  const arrowId=useId();
   const status=phase===0?'O alvo se aproxima da linha de disparo. O servidor apresenta uma posição mais adiantada.':phase===1?'Disparo enviado. A mira permanece fixa enquanto o alvo avança no servidor.':'Disparo recebido. O servidor consulta o histórico para validar o acerto.';
   return <section className={styles.demo} aria-label="Simulação de compensação de latência">
     <h3>Compensação de latência dos disparos</h3>
@@ -105,9 +105,7 @@ export function LagCompensationDemo() {
     <Actions clock={clock} next={()=>clock.pauseAt(nextLagReplayPhase(clock.now,latency))}/>
     <ol className={styles.phases}>{['1. Aproximação','2. Disparo enviado','3. Validação'].map((label,i)=><li key={label} className={i===phase?styles.activePhase:undefined} aria-current={i===phase?'step':undefined}>{label}</li>)}</ol>
     <div className={styles.viewport}><svg viewBox="0 0 640 316" role="img" aria-label="Posição corrente, posição vista pelo atirador e consulta histórica">
-      <defs><marker id={directionId} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" className={styles.directionLine}/></marker><marker id={arrowId} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" className={styles.rewindLine}/></marker></defs>
-      <text x="25" y="21" className={styles.mutedText}>DIREÇÃO DO MOVIMENTO</text>
-      <path d="M167 17H220" className={styles.directionLine} markerEnd={`url(#${directionId})`}/>
+      <defs><marker id={arrowId} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" className={styles.rewindLine}/></marker></defs>
       <path d="M25 108H615M25 204H615" className={styles.separator}/>
       <rect x={aimX-lagTolerance*590} y="43" width={lagTolerance*1180} height="247" className={styles.aimZone}/>
       <line x1={aimX} y1="43" x2={aimX} y2="290" className={styles.aimLine}/>

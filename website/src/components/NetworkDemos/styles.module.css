@@ -56,7 +56,6 @@
 .phases {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px;padding:0;}
 .phases li {margin:0;padding:9px 3px;border-bottom:2px solid var(--nd-border);text-align:center;color:var(--nd-muted);font-size:11px;}
 .phases .activePhase {border-color:var(--nd-blue);color:var(--nd-text);background:var(--nd-button);font-weight:600;}
-.directionLine {stroke:var(--nd-muted);stroke-width:1.4;fill:none;}
 .rewindLine {stroke:var(--nd-green-stroke);stroke-width:1.5;fill:none;}
 .aimZone {fill:var(--nd-muted);opacity:.08;}
 .aimLine {stroke:var(--nd-muted);stroke-width:1.5;stroke-dasharray:5 5;}
