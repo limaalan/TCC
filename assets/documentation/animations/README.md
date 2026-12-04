@@ -19,4 +19,4 @@ python assets/documentation/scripts/prepare_character_orbit.py
 
 Os PNGs intermediários ficam em `tmp/content-production/character-orbit/frames/`, ignorados pelo Git. Use `-- --preview` no comando Blender para conferir três ângulos antes do render completo; a preparação recusa uma sequência marcada como prévia.
 
-O componente `CharacterPreview` mostra um único personagem em largura máxima de 12rem, sem prancha dos times. A pessoa pode pausar a animação; a preferência `prefers-reduced-motion` seleciona a imagem estática. A prancha original é preservada entre os materiais de relatório.
+O componente `CharacterPreview` mostra um único personagem em largura máxima de 12rem, sem prancha dos times. A animação é exibida em loop, sem botão de pausa; a preferência `prefers-reduced-motion` seleciona a imagem estática. A prancha original é preservada entre os materiais de relatório.

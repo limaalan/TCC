@@ -1,5 +1,2 @@
 .preview {max-width: 12rem; margin: var(--site-space) auto; text-align: center;}
 .preview img {display: block; width: 100%; height: auto;}
-.toggle {min-height: 2.75rem; padding: .35rem .6rem; color: var(--site-muted); background: transparent; border: 1px solid var(--site-border); border-radius: var(--ifm-global-radius); font: inherit; font-size: .75rem; cursor: pointer;}
-.toggle:hover {color: var(--ifm-color-primary); border-color: var(--ifm-color-primary);}
-@media (prefers-reduced-motion: reduce) {.toggle {display: none;}}

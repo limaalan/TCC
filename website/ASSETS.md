@@ -47,7 +47,7 @@ O componente usa `@google/model-viewer` 4.4.0 (Apache-2.0), instalado pelo npm e
 
 ## Apresentação animada do personagem
 
-`static/img/produced/character-idle-orbit.webp` substitui a prancha de dois times na visão geral do manual. Foi renderizado no Blender a partir de `char.glb` e `char_rings.glb`, com as ações de idle originais, materiais azuis e câmera orbital. São 75 quadros, seis segundos e transparência. `character-idle-orbit-poster.webp` oferece a apresentação estática ao pausar ou preferir movimento reduzido. GIF, poster PNG, parâmetros e procedência ficam em `assets/documentation/animations/`; scripts de render e preparo ficam junto aos demais materiais.
+`static/img/produced/character-idle-orbit.webp` substitui a prancha de dois times na visão geral do manual. Foi renderizado no Blender a partir de `char.glb` e `char_rings.glb`, com as ações de idle originais, materiais azuis e câmera orbital. São 75 quadros, seis segundos e transparência, exibidos em loop sem botão de pausa. `character-idle-orbit-poster.webp` oferece a apresentação estática ao preferir movimento reduzido. GIF, poster PNG, parâmetros e procedência ficam em `assets/documentation/animations/`; scripts de render e preparo ficam junto aos demais materiais.
 
 ## Diagrama do controle
 
