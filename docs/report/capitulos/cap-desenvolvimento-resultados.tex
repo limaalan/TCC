@@ -496,23 +496,23 @@ Os clientes automatizados registraram 724, 1.453 e 2.692 disparos nas rodadas co
 
 Para a demonstração do cenário com 32 participantes, um jogador substitui um dos participantes automatizados.
 
-\subsection{Comparação entre proposta e entrega}\label{sec:5.3.3}
+\subsection{Comparação entre proposta e implementado}\label{sec:5.3.3}
 
-A proposta do TCC1 previa que um jogador hospedasse a partida. A versão entregue usa um servidor dedicado para centralizar as regras e permitir que a partida seja hospedada em um processo separado. O trabalho concentrou o desenvolvimento e a verificação em uma arena, Highrise, com dois modos. A Tabela~\ref{tab:tcc2-6} reúne as principais diferenças entre a proposta e a entrega.
+Esta seção compara as funcionalidades e as decisões técnicas previstas na proposta com a implementação realizada. A Tabela~\ref{tab:tcc2-6} apresenta, para cada aspecto, o que estava planejado e o que foi desenvolvido, identificando os itens mantidos, modificados e não implementados. A comparação também registra a coleta de métricas e o ensaio de carga, acrescentados durante o desenvolvimento.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.18}
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.23\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.35\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.42\textwidth-2\tabcolsep\relax}}
-\caption{Evolução do escopo}\label{tab:tcc2-6}\\
+\caption{Comparação entre proposta e implementado}\label{tab:tcc2-6}\\
 \toprule
-Tema & Proposta do TCC1 & Entrega descrita \\
+Aspecto & Proposto & Implementado \\
 \midrule
 \endfirsthead
-\multicolumn{3}{l}{\small Evolução do escopo (continuação)}\\
+\multicolumn{3}{l}{\small Comparação entre proposta e implementado (continuação)}\\
 \toprule
-Tema & Proposta do TCC1 & Entrega descrita \\
+Aspecto & Proposto & Implementado \\
 \midrule
 \endhead
 \midrule
@@ -520,17 +520,17 @@ Tema & Proposta do TCC1 & Entrega descrita \\
 \endfoot
 \bottomrule
 \endlastfoot
-Arquitetura & Participante hospedeiro, descrito como peer-to-peer. & Processo dedicado e divisão cliente/servidor; movimento originado no cliente. \\
-Sincronização & Uso de MultiplayerSynchronizer no protótipo. & RPCs próprias, snapshots e interpolação. \\
-Modos & CTF, mata-mata e Rei do Pedaço. & TDM e KOTH selecionáveis; CTF fora do escopo. \\
-Configuração & Parâmetros definidos pelo hospedeiro. & Predefinições compartilhadas. \\
-Armamento & Pistola, rifle, canhão laser e lança-foguetes. & Pistola, SMG, espingarda e granadas. \\
-Munição & Pistola com munição infinita. & Munição finita para todas as armas. \\
-Melhorias temporárias & Dano e velocidade de movimentação. & Dano e cadência de tiro. \\
-Plataformas & Fixas, móveis, quebradiças e de impulso. & Salto duplo e plataformas de impulso integrados a Highrise; demais tipos fora do escopo entregue. \\
-Vidas & Possibilidade de contagem limitada. & Predefinições sem limite de vidas e retorno após seleção de arma. \\
-Arena & Protótipo associado às referências iniciais. & Highrise selecionável; mapa protótipo preservado para desenvolvimento. \\
-Registro técnico & Sem a atual infraestrutura de coleta descrita. & Coleta em CSV e ensaio exploratório local com participantes automatizados. \\
+Arquitetura & Partida hospedada por um dos jogadores. & Servidor dedicado, executado separadamente dos clientes, com regras de combate e pontuação centralizadas. O movimento é informado pelo cliente. \\
+Sincronização & Replicação de estados pelo nó MultiplayerSynchronizer da Godot, em conjunto com RPCs. & Mensagens próprias por RPCs, envio de snapshots, interpolação e consulta ao histórico para validar disparos. \\
+Modos de jogo & Captura de bandeira, mata-mata em equipes e Rei do Pedaço. & Mata-mata em equipes (TDM) e Rei do Pedaço (KOTH). Captura de bandeira não foi implementada. \\
+Configuração & Modo e parâmetros da partida escolhidos pelo jogador hospedeiro. & Seleção do modo pelo jogador e uso de predefinições compartilhadas de mapa, tempo, pontuação e quantidade de participantes. \\
+Armamento & Pistola, rifle automático, canhão laser e lança-foguetes. & Pistola, submetralhadora, espingarda e granadas. Canhão laser e lança-foguetes não foram implementados. \\
+Munição & Pistola com munição infinita e demais armas com munição limitada. & Munição finita para todas as armas, com reposição por coletáveis. \\
+Melhorias temporárias & Aumento de dano e de velocidade de movimentação. & Aumento de dano e de cadência de tiro. A melhoria de velocidade de movimentação não foi implementada. \\
+Plataformas & Fixas, móveis, quebradiças e de impulso. & Plataformas fixas e de impulso na arena Highrise. Plataformas móveis e quebradiças não foram implementadas. \\
+Vidas & Contagem limitada de vidas no mata-mata e retorno após um intervalo definido pelo hospedeiro. & Partidas sem limite de vidas nos dois modos, com retorno após a seleção de arma. \\
+Arena & Protótipo de mapa para captura de bandeira, inspirado em Facing Worlds. & Arena Highrise utilizada nos dois modos. O mapa protótipo foi preservado para desenvolvimento. \\
+Avaliação técnica & Coleta de métricas e ensaio de carga não previstos na proposta. & Registro de métricas em CSV e ensaio exploratório local com participantes automatizados. \\
 \end{longtable}
 \endgroup
 
