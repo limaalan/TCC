@@ -36,7 +36,7 @@ O [guia de teste de carga](docs/how_to/run-load-pilot.md) explica como executar 
 - `initial_project/Client/` e `initial_project/Server/`: projetos Godot independentes.
 - `initial_project/shared/`: contratos e definições comuns; não editar pelas junções dentro dos projetos.
 - `scripts/`, `docker/` e `.github/workflows/`: ferramentas de build, verificação e publicação.
-- [TCC2](docs/report/LEIA-ME.md): fontes LaTeX atuais; compilação a partir de `main.tex`.
+- [TCC2](output/pdf/jumpnshoot-tcc-correcoes-banca.pdf): versão atual em PDF, com as correções da banca.
 - [TCC1](docs/tcc/TCC1.pdf): versão original em PDF.
 
 Os testes headless cobrem fluxos específicos e complementam a conferência manual de controles, imagem, áudio e combate. Tarefas do projeto são acompanhadas no GitHub Projects; o padrão de commit é prefixado pelo número da tarefa, por exemplo `2. Criação do modelo de personagem`.
