@@ -1,0 +1,20 @@
+{
+  "id": "shotgun",
+  "title": "Espingarda",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/weapons/shotgun/import/shotgun_variation.glb"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 101248,
+  "glbSha256": "28fed5256f2aeac6dad3b9b44a64aae65be571214105a423b38b3e983b189bf1",
+  "vertices": 1759,
+  "triangles": 2106,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/weapons/shotgun/import/shotgun_variation.glb": "280e3366e8b0f5ee891b86240c67af8d9a195893a62416f31321c184778749c5"
+  }
+}

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="900" viewBox="0 0 960 900" role="img" aria-labelledby="title description">
+  <title id="title">Controles de Jump’n’Shoot no layout Xbox</title>
+  <desc id="description">Analógico esquerdo para mover e, ao pressionar, correr; direito para mirar; A para saltar; LB ou B para granada; RT ou RB para disparar; direcional esquerdo e direito para trocar arma; Menu para pausa.</desc>
+  <style>
+    text {font-family:Arial,Helvetica,sans-serif;fill:#26364b}
+    .action {font-size:30px;font-weight:700}
+    .hint {font-size:23px;fill:#52637b}
+    .key {font-size:25px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .line {fill:none;stroke:#526f98;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .shell {fill:#dfe8f7;stroke:#526f98;stroke-width:4}
+    .button {fill:#fdfefe;stroke:#526f98;stroke-width:3}
+    .target {fill:#526f98}
+  </style>
+  <rect width="960" height="900" rx="24" fill="#f4f6fa"/>
+
+  <!-- Silhueta e disposição inspiradas no desenho original do autor no Google Slides. -->
+  <path class="shell" d="M296 290 Q245 290 221 341 Q183 432 169 625 Q162 700 213 732 Q247 756 269 715 L337 598 Q349 579 381 579 H579 Q611 579 623 598 L691 715 Q713 756 747 732 Q798 700 791 625 Q777 432 739 341 Q715 290 664 290Z"/>
+  <rect class="button" x="264" y="226" width="118" height="41" rx="14"/>
+  <text class="key" x="323" y="246" fill="#738097">LT</text>
+  <rect x="264" y="272" width="118" height="40" rx="9" fill="#f4c7b9" stroke="#a45a4f" stroke-width="3"/>
+  <text class="key" x="323" y="292">LB</text>
+  <rect x="578" y="226" width="118" height="41" rx="14" fill="#b8d2f6" stroke="#526f98" stroke-width="3"/>
+  <text class="key" x="637" y="246">RT</text>
+  <rect x="578" y="272" width="118" height="40" rx="9" fill="#b8d2f6" stroke="#526f98" stroke-width="3"/>
+  <text class="key" x="637" y="292">RB</text>
+
+  <circle class="button" cx="323" cy="397" r="61"/>
+  <circle cx="323" cy="397" r="40" fill="#bacce7" stroke="#526f98" stroke-width="3"/>
+  <text class="key" x="323" y="397">L</text>
+  <circle class="button" cx="588" cy="515" r="61"/>
+  <circle cx="588" cy="515" r="40" fill="#bacce7" stroke="#526f98" stroke-width="3"/>
+  <text class="key" x="588" y="515">R</text>
+
+  <path class="button" d="M389 452 H423 V489 H460 V523 H423 V560 H389 V523 H352 V489 H389Z"/>
+  <path class="line" d="M365 506 H384 M365 506 L373 498 M365 506 L373 514 M447 506 H428 M447 506 L439 498 M447 506 L439 514"/>
+  <rect class="button" x="438" y="371" width="30" height="22" rx="4"/>
+  <rect class="button" x="491" y="367" width="33" height="30" rx="5"/>
+  <path class="line" d="M499 375 H516 M499 382 H516 M499 389 H516"/>
+
+  <circle class="button" cx="638" cy="355" r="25"/>
+  <text class="key" x="638" y="355">Y</text>
+  <circle class="button" cx="587" cy="407" r="25"/>
+  <text class="key" x="587" y="407">X</text>
+  <circle cx="689" cy="407" r="25" fill="#f4c7b9" stroke="#a45a4f" stroke-width="3"/>
+  <text class="key" x="689" y="407">B</text>
+  <circle cx="638" cy="459" r="25" fill="#c4dfce" stroke="#4c7964" stroke-width="3"/>
+  <text class="key" x="638" y="459">A</text>
+
+  <!-- Cada chamada identifica uma ação; a tabela do manual fornece alternativa textual. -->
+  <g class="line">
+    <path d="M160 111 H236 L323 272"/>
+    <path d="M800 111 H724 L637 226"/>
+    <path d="M480 190 V333 L507 367"/>
+    <path d="M66 296 V349 L267 387"/>
+    <path d="M894 296 V428 L663 459"/>
+    <path d="M128 679 H200 L323 426"/>
+    <path d="M832 679 H759 L630 550"/>
+    <path d="M480 799 V644 L406 544"/>
+  </g>
+  <g class="target">
+    <circle cx="323" cy="272" r="5"/><circle cx="637" cy="226" r="5"/>
+    <circle cx="507" cy="367" r="5"/><circle cx="267" cy="387" r="5"/>
+    <circle cx="663" cy="459" r="5"/><circle cx="323" cy="426" r="5"/>
+    <circle cx="630" cy="550" r="5"/><circle cx="406" cy="544" r="5"/>
+  </g>
+  <text class="action" x="40" y="58">Granada</text>
+  <text class="hint" x="40" y="91">LB ou B</text>
+  <text class="action" x="920" y="58" text-anchor="end">Disparar</text>
+  <text class="hint" x="920" y="91" text-anchor="end">RT ou RB</text>
+  <text class="action" x="480" y="151" text-anchor="middle">Pausa</text>
+  <text class="hint" x="480" y="181" text-anchor="middle">Menu / Start</text>
+  <text class="action" x="40" y="251">Mover</text>
+  <text class="hint" x="40" y="281">Analógico L</text>
+  <text class="action" x="920" y="251" text-anchor="end">Saltar</text>
+  <text class="hint" x="920" y="281" text-anchor="end">A</text>
+  <text class="action" x="40" y="777">Correr</text>
+  <text class="hint" x="40" y="811">Pressionar L (L3)</text>
+  <text class="action" x="920" y="777" text-anchor="end">Olhar / mirar</text>
+  <text class="hint" x="920" y="811" text-anchor="end">Analógico R</text>
+  <text class="action" x="480" y="837" text-anchor="middle">Trocar arma</text>
+  <text class="hint" x="480" y="871" text-anchor="middle">Direcional esquerdo / direito</text>
+</svg>

@@ -1,0 +1,28 @@
+---
+title: Coletáveis e melhorias
+---
+
+# Coletáveis e melhorias
+
+import {GameImage} from '@site/src/components/Media';
+import PickupGallery from '@site/src/components/PickupGallery';
+
+<PickupGallery />
+
+Passe pelos coletáveis para recuperar recursos ou receber melhorias temporárias. Eles reaparecem depois de um intervalo.
+
+| Recurso | Efeito |
+| --- | --- |
+| Vida | Recupera parte da vida perdida. |
+| Munição | Abastece a arma equipada. |
+| Granada | Repõe uma granada. |
+| Melhoria de dano | Aumenta o dano dos tiros temporariamente. |
+| Melhoria de cadência | Reduz o intervalo entre disparos temporariamente. |
+
+Vida e munição não são consumidas quando o recurso correspondente já está cheio. Os indicadores no HUD mostram a duração restante dos efeitos.
+
+<GameImage src="/img/buffs-ativos-anotados.png" alt="Indicadores de melhorias ativas no HUD" caption="Melhorias temporárias ativas." />
+
+## Morte e renascimento
+
+Ao perder toda a vida, aguarde a seleção de arma para retornar à partida. Você renasce com vida e granadas, além da munição inicial da arma escolhida. Não há progressão permanente de recursos entre vidas ou partidas.

@@ -1,0 +1,60 @@
+---
+title: Modos de jogo e regras
+---
+
+# Modos de jogo e regras
+
+import {Source} from '@site/src/components/Media';
+
+O servidor separa regras de pontuação da infraestrutura de conexão, carregamento e replicação. A sala escolhe um modo a partir de `MatchConfig` e delega eventos e atualizações a uma instância de `BaseGameMode`.
+
+```mermaid
+classDiagram
+  class Lobby
+  class BaseGameMode {
+    +start_match()
+    +physics_process(delta)
+    +handle_player_death(dead_player_id, killer_id)
+    +update_scores()
+    +should_end_after_disconnect()
+    +make_end_match_payload()
+    +on_match_timer_finished()
+  }
+  class TeamDeathmatchMode
+  class KingOfTheHillMode
+  class HillZone
+  Lobby --> BaseGameMode : delega regras
+  BaseGameMode <|-- TeamDeathmatchMode
+  BaseGameMode <|-- KingOfTheHillMode
+  KingOfTheHillMode --> HillZone : consulta ocupação
+```
+
+## Contrato do modo
+
+| Método | Responsabilidade |
+| --- | --- |
+| `start_match` | Inicializar regras e solicitar nascimentos |
+| `physics_process` | Atualizar objetivos dependentes de tempo; opcional |
+| `handle_player_death` | Registrar morte e atribuir eliminações ou pontos |
+| `update_scores` | Distribuir o placar |
+| `should_end_after_disconnect` | Decidir se a desconexão encerra o confronto |
+| `make_end_match_payload` | Preparar o resultado |
+| `on_match_timer_finished` | Encerrar por tempo; a base chama `lobby.end_match()` |
+
+A classe base é um `RefCounted` que recebe a referência da sala. Alguns métodos sinalizam erro quando não implementados; outros oferecem comportamento padrão. Não é uma classe abstrata imposta pelo compilador.
+
+## Implementações atuais
+
+**Team Deathmatch:** calcula o placar a partir das mortes da equipe adversária e verifica a meta após cada morte. Não precisa acumular pontuação por ciclo de física.
+
+**King of the Hill:** consulta `HillZone` a cada atualização. Controle exclusivo soma pontos usando `delta` (1 ponto/s). Zona vazia ou disputada não pontua. Placar e estado da zona são enviados em intervalos de 0,25 s. A interface mostra a parte inteira da pontuação acumulada.
+
+Os dois modos encerram por tempo, meta ou ausência de participantes conectados em uma equipe.
+
+## Configuração e extensão
+
+`MatchPresetRegistry` converte o identificador solicitado em um `MatchConfig` contendo modo, mapa, lotação, duração e meta. Os presets atuais usam Highrise, dois participantes, 300 s e 20 pontos.
+
+Para adicionar um modo, implemente o contrato da classe base, mantendo a sala responsável pela infraestrutura comum. Registre o modo e seu preset, adapte o cliente para apresentar o objetivo e o resultado e inclua entidades de mapa quando necessárias. Veja [Extensão e manutenção](./contributing.mdx).
+
+<Source paths={["initial_project/Server/game_modes/base_game_mode.gd","initial_project/Server/game_modes/team_deathmatch_mode.gd","initial_project/Server/game_modes/king_of_the_hill_mode.gd","initial_project/Server/game_modes/objectives/hill_zone.gd","initial_project/Server/server/lobby.gd","initial_project/shared/match_preset_registry.gd"]} />

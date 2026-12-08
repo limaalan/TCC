@@ -1,0 +1,30 @@
+{
+  "id": "character-blue",
+  "title": "Personagem azul",
+  "kind": "character",
+  "team": "blue",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/char/import/char.glb",
+    "initial_project/Client/assets/meus_assets/char/import/char_rings.glb",
+    "initial_project/Client/assets/materials/blue_team_material.tres",
+    "initial_project/Client/assets/materials/blue_ring_material.tres",
+    "initial_project/Client/assets/meus_assets/char/complete_char.tscn"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 216296,
+  "glbSha256": "b38e5b369886286b1c1757a7e7849fbf1a64aeed9406a75864a19a6f5761dd0e",
+  "vertices": 2383,
+  "triangles": 2112,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/char/import/char.glb": "530c7c9b1bbd481c1d884717066a551007e157b3248efc1fc6fd67d20850a4f1",
+    "initial_project/Client/assets/meus_assets/char/import/char_rings.glb": "00d09a0ba9ea452607cce37b896711a0a24f137472c45451bef86677ff6efb65",
+    "initial_project/Client/assets/materials/blue_team_material.tres": "57e65ed0d27e2f96f06d9ce5d231e3f07d8cf37eeb150bd9cd330a49d68de814",
+    "initial_project/Client/assets/materials/blue_ring_material.tres": "31d924f401b57d43faff77cd2f2f8eba276711253c25b394000b01ba99e31a4f",
+    "initial_project/Client/assets/meus_assets/char/complete_char.tscn": "1e9b8c0e4795749c2be5b0bb05550f971385e437280d5df69fad04b15e07af9c"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "Render de origem do ícone aprovado para o site; aplicação ao executável em etapa própria",
+  "blender": "5.0.1",
+  "projection": "orthographic",
+  "size": [
+    1024,
+    1024
+  ],
+  "expression": "normal, existente no jogo",
+  "variants": [
+    {
+      "file": "head-three-quarter.png",
+      "azimuth": -70,
+      "elevation": 20
+    },
+    {
+      "file": "head-isometric.png",
+      "azimuth": -45,
+      "elevation": 35.264389682754654
+    }
+  ],
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/char/import/char.glb": "530c7c9b1bbd481c1d884717066a551007e157b3248efc1fc6fd67d20850a4f1",
+    "initial_project/Client/assets/materials/blue_team_material.tres": "57e65ed0d27e2f96f06d9ce5d231e3f07d8cf37eeb150bd9cd330a49d68de814",
+    "initial_project/Client/assets/meus_assets/char/expressions/normal.png": "cf2c5f0135edf976dee33ea87b49aa6fb32211aeb1134844590322a3edef1bab"
+  }
+}

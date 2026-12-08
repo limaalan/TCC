@@ -1,0 +1,41 @@
+---
+title: Jogador e ciclo de vida
+---
+
+# Jogador e ciclo de vida
+
+import {Source} from '@site/src/components/Media';
+
+O mesmo participante possui representações distintas nos processos do jogo.
+
+```mermaid
+flowchart TD
+  P["Jogador"] --> C["Cliente"]
+  P --> S["Servidor"]
+  C --> L["Local: entrada e movimento"]
+  C --> R["Remoto: apresentação interpolada"]
+  S --> A["Corrente: estado e regras"]
+  S --> H["Histórica: colisões dos disparos"]
+```
+
+## Movimentação local
+
+O jogador local processa entrada, câmera, caminhada (3 unidades/s), corrida (5 unidades/s), gravidade e colisões. A condição de corrida é atualizada no chão e preservada no ar.
+
+O salto duplo usa uma contagem de acionamentos restaurada ao pousar. Plataformas aplicam impulso vertical, podem acrescentar direção horizontal e restauram essa contagem.
+
+A [replicação de movimento](./movement-flow.mdx) explica como os estados locais chegam às outras representações.
+
+## Ciclo de vida
+
+| Etapa | Comportamento |
+| --- | --- |
+| Nascimento | Servidor prepara vida (100), granadas (2) e munição da arma escolhida |
+| Partida | Servidor mantém vida e aplica dano; cliente apresenta alterações |
+| Morte | Sala informa o modo e comunica o evento |
+| Espera | Após 5 s, abre a seleção de arma se a partida continuar |
+| Renascimento | Servidor escolhe um ponto do time e reinicializa recursos |
+
+A seleção do ponto de nascimento considera distâncias dos outros jogadores. As âncoras necessárias ficam na cena do mapa.
+
+<Source paths={["initial_project/Client/player/local/player_local.gd","initial_project/Client/player/remote/player_remote.gd","initial_project/Server/player/player_server_real.gd","initial_project/Server/player/player_server_dummy.gd","initial_project/Server/server/lobby.gd","initial_project/Client/platforms/jump_pad.gd"]} />

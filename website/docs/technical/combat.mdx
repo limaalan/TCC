@@ -1,0 +1,51 @@
+---
+title: Armas, combate e inventário
+---
+
+import {WeaponStats, Source} from '@site/src/components/Media';
+
+# Armas, combate e inventário
+
+As armas usam definições compartilhadas de atributos, recursos de apresentação no cliente e cálculos de combate no servidor.
+
+## Dados, apresentação e lógica de combate
+
+| Parte | Papel |
+| --- | --- |
+| `shared/weapons/` | Identificadores, definições e operações do inventário |
+| `Client/player/weapons/` | Cenas, ícones, sons e efeitos associados às armas |
+| `Server/server/lobby.gd` | Consumo confirmado de munição, consulta histórica e resultado dos tiros |
+
+Os recursos `WeaponDefinition` ficam em `shared/weapons/data/` e são carregados pelo catálogo. O cliente usa `WeaponRegistry` para associar esses IDs à apresentação.
+
+<WeaponStats showSources />
+
+## Cálculo de colisões e dano
+
+No cálculo de colisão, cada projétil executa um raycast de até **100 unidades**. A precisão da definição influencia a dispersão; na escopeta, um acionamento produz seis projéteis.
+
+O dano combina dano base, melhoria temporária, região atingida e redução pela distância. Essa redução começa em **10 unidades**, chega a **0,4 do dano em 20 unidades** e é limitada ao intervalo de 0,4 a 1. O caminho dos tiros ignora hitboxes do mesmo time.
+
+## Inventário e confirmação de munição
+
+`WeaponAmmoInventory` mantém uma reserva por identificador de arma. Limita o saldo ao máximo e consome uma unidade por disparo, inclusive para os seis projéteis da escopeta. Ao nascer, zera as reservas e preenche apenas a da arma escolhida.
+
+O cliente antecipa o consumo para atualizar a resposta local. O servidor mantém o saldo confirmado, recusa o disparo sem munição e envia atualizações do inventário. O intervalo entre tiros é aplicado localmente; a ausência de validação equivalente no servidor é registrada em [Limitações](./limitations.mdx).
+
+## Simulação e dano das granadas
+
+A granada é um `RigidBody3D` criado no servidor. Recebe impulso, é simulado pela física e explode após o tempo de vida. Os padrões são:
+
+| Parâmetro | Valor |
+| --- | --- |
+| Tempo de vida | 2 s |
+| Impulso | 20 |
+| Dano máximo | 150 |
+| Raio | 4 unidades |
+| Exceção inicial de colisão com o lançador | 1 s |
+
+O cálculo da distância de dano considera um deslocamento vertical de 0,8 na posição do personagem. O identificador do lançador permanece disponível para atribuição mesmo após troca da instância do personagem.
+
+A explosão aplica dano de área aos jogadores sobrepostos, incluindo aliados e o lançador. Sua regra de equipe difere da usada pelos tiros. A posição da granada é apresentada nos clientes a partir dos estados recebidos. Para o fluxo de solicitação e confirmação, veja [Processamento de disparos](./shot-flow.mdx).
+
+<Source paths={['initial_project/shared/weapons/weapon_catalog.gd', 'initial_project/shared/weapons/weapon_ammo_inventory.gd', 'initial_project/Client/player/weapons/weapon_registry.gd', 'initial_project/Server/server/lobby.gd', 'initial_project/Server/player/grenade/grenade.gd']} />

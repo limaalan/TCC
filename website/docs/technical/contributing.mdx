@@ -1,0 +1,58 @@
+---
+title: Extensão e manutenção
+---
+
+# Extensão e manutenção
+
+import {Source} from '@site/src/components/Media';
+
+Prepare o [ambiente de desenvolvimento](./environment.mdx) antes de modificar os projetos. Edite definições compartilhadas na origem `initial_project/shared/`.
+
+## Alterar atributos
+
+| O que alterar | Caminho relativo a initial_project |
+| --- | --- |
+| Armas e munição | `shared/weapons/data/` |
+| Lotação, duração e meta | `shared/match_preset_registry.gd` |
+| Controles | InputMap em `Client/project.godot` |
+| Preferências iniciais | `Client/default_settings.cfg` |
+| Coletáveis | `Server/player/pickups/data/` |
+| Melhorias | `shared/powerups/` |
+
+A [configuração](./reference/configuration.md) distingue preferências salvas, valores de build e opções de hospedagem.
+
+## Adicionar uma arma
+
+1. Defina um identificador e um recurso `WeaponDefinition` em `shared/weapons/data/`, com slot único.
+2. Registre-o em `WeaponCatalog.WEAPON_DEFINITION_PATHS`.
+3. Crie cena, ícone e som e associe-os ao identificador em `Client/player/weapons/weapon_registry.gd`.
+4. Atualize consumidores de seleção e troca de armas, incluindo teclado e controle.
+5. Confira acesso à definição pelo servidor e consumo de munição.
+
+Para documentar a nova arma, inclua-a no gerador de fichas `website/scripts/sync-sources.mjs` e no manifesto de modelos.
+
+## Adicionar um mapa
+
+Crie cenas de cliente e servidor e registre-as nos respectivos `MapRegistry`. Inclua nascimentos suficientes, colisões, coletáveis, plataformas e objetivos requeridos pelo modo. Use identificadores de rede compatíveis e registre um preset que selecione o mapa.
+
+Para regenerar a cena do servidor de Highrise após alterar a geometria, feche cenas que podem regravar o arquivo e execute na raiz:
+
+```powershell
+.\initial_project\generate_highrise_server_map.ps1
+```
+
+O script atende Highrise; novos mapas podem exigir adaptação. Reabra a cena e inspecione os elementos funcionais.
+
+## Adicionar um modo
+
+Implemente o contrato de [BaseGameMode](./modes.mdx), registre enum, preset e seleção na sala. Adapte a interface para objetivo e resultado. Defina encerramento por tempo, pontuação e desconexão.
+
+## Recursos visuais e áudio
+
+Preserve cenas wrapper e identificadores dos consumidores. Ao substituir um modelo, confira materiais, texturas, colisores e camadas. Para áudio, localize o recurso na biblioteca, mantenha o identificador e confira volume e reprodução posicional.
+
+## Compatibilidade
+
+Mudanças em payloads, RPCs e grupos devem considerar os consumidores nos dois projetos. Use [Testes com bots](./testing.mdx) e a verificação manual. O [guia de manutenção](https://github.com/limaalan/TCC/blob/doc-site/docs/maintenance.md) contém detalhes adicionais sobre organização dos recursos.
+
+<Source paths={["initial_project/shared/weapons/weapon_catalog.gd","initial_project/Client/player/weapons/weapon_registry.gd","initial_project/Server/game_modes/base_game_mode.gd","initial_project/Client/game/client_names.gd","initial_project/generate_highrise_server_map.ps1"]} />

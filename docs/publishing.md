@@ -1,6 +1,6 @@
 # CI, releases e deploy
 
-Os workflows estão em `.github/workflows/ci.yml` e `release.yml`. Usam o mesmo builder da [execução local](build.md).
+Os workflows do jogo estão em `.github/workflows/ci.yml` e `release.yml`. Usam o mesmo builder da [execução local](build.md).
 
 | Gatilho | Validação | Publicação |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Os workflows estão em `.github/workflows/ci.yml` e `release.yml`. Usam o mesmo 
 | Release manual | Validação completa. | Não. |
 | Tag `vMAJOR.MINOR.PATCH` ou pré-release | Validação completa, integridade e identidade dos artefatos. | Release, imagem e deploy. |
 
-Mudanças apenas documentais não disparam o CI automaticamente. Os filtros e nomes dos jobs no YAML são a referência para regras de proteção da branch. Alterações de exportação específicas de Windows devem passar pela validação completa.
+Mudanças apenas documentais não disparam esses workflows do jogo automaticamente. A publicação do portal tem um fluxo separado em `.github/workflows/docs.yml`, com gatilhos próprios. Os filtros e nomes dos jobs no YAML são a referência para regras de proteção da branch. Alterações de exportação específicas de Windows devem passar pela validação completa.
 
 ## Publicar uma versão
 
@@ -29,7 +29,7 @@ O workflow exige que o commit da tag pertença à `main` e rejeita uma release j
 | Variável `VPS_DEPLOY_DIR` | Diretório remoto; padrão `/opt/jumpnshoot`. |
 | Variável `VPS_GAME_PORT` | Porta UDP publicada; padrão `7777`. |
 
-`scripts/deploy-vps.sh` chama o procedimento de deploy; `scripts/deploy_server.py` administra a imagem, verifica o serviço e oferece rollback. `compose.prod.yaml` recebe a imagem pronta por `SERVER_IMAGE`. Não inclua credenciais no repositório.
+O deploy via SSH executa na VPS o procedimento de atualização do contêiner com a imagem já publicada. `scripts/deploy-vps.sh` chama o procedimento de deploy; `scripts/deploy_server.py` administra a imagem, verifica o serviço e oferece rollback. `compose.prod.yaml` recebe a imagem pronta por `SERVER_IMAGE`. Não inclua credenciais no repositório.
 
 ## Cache e diagnóstico
 

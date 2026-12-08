@@ -1,0 +1,28 @@
+---
+title: Compensação de latência
+---
+
+# Compensação de latência
+
+import {LagCompensationDemo} from '@site/src/components/NetworkDemos';
+import {Source} from '@site/src/components/Media';
+
+Quando um disparo chega ao servidor, o alvo pode já ter saído da posição que aparecia na mira do atirador. Consultar o histórico permite testar o disparo contra uma posição mais próxima da que o cliente observou.
+
+<LagCompensationDemo />
+
+O ciclo mostra o alvo em movimento, o instante do disparo e a recepção no servidor. Durante o trânsito, exibido em câmera lenta, a mira permanece fixa. A terceira trilha apresenta a posição histórica somente quando o disparo chega. Use Próxima etapa para acompanhar o disparo e a validação separadamente; pause durante o resultado para inspecionar os timestamps.
+
+## Referência temporal
+
+A referência é o timestamp do clique na escala temporal do servidor, não a hora de recepção. Se o clique ocorreu em 10,000 s e a apresentação usava 100 ms de buffer, o instante alvo é 9,900 s. Com 200 ms de latência de ida, o pedido chega em 10,200 s. A consulta usa a referência de 9,900 s, e não a posição corrente na recepção.
+
+## Implementação
+
+`calculate_shot_results()` subtrai 100 ms do timestamp informado, procura o primeiro estado estritamente anterior ao alvo e reposiciona os corpos auxiliares de colisão (dummies). Os dados do atirador vêm da solicitação. Depois de um ciclo de física, realiza os raycasts.
+
+O histórico mantém até 60 registros, alimentados a cada ciclo de física. Como o timestamp é atualizado no envio de snapshots a cada três ciclos, registros podem compartilhar timestamps. A consulta é discreta, sem interpolação histórica.
+
+Não há rollback da partida inteira: somente as representações auxiliares são reposicionadas. Caso não exista estado utilizável, o acerto não é calculado; a munição já foi consumida. A validação temporal continua entre as [limitações](./limitations.mdx).
+
+<Source paths={["initial_project/Client/server/lobby.gd","initial_project/Server/server/lobby.gd","initial_project/Server/player/player_server_dummy.gd"]} />

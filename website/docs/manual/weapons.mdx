@@ -1,0 +1,28 @@
+---
+title: Armas e granadas
+---
+
+# Armas e granadas
+
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
+import {WeaponStats} from '@site/src/components/Media';
+
+As barras comparam as armas entre si: dano potencial por disparo, cadência e precisão. A escopeta distribui o dano entre vários projéteis, portanto o dano efetivo depende dos acertos e da distância.
+
+Arraste os modelos para girá-los.
+
+<WeaponStats />
+
+- **Pistola:** disparos individuais, com maior precisão.
+- **SMG:** disparo contínuo enquanto o botão está pressionado.
+- **Escopeta:** vários projéteis por disparo; mais adequada a alvos próximos.
+
+Ao nascer, você recebe munição apenas para a arma escolhida. Cada arma tem sua própria reserva; não há recarga de pente. Colete munição com a arma que deseja abastecer equipada.
+
+## Granada
+
+<ModelExplorer group="weapons" modelId="grenade" audience="player" />
+
+Use `Q` ou `LB` / `B` para lançar. A granada explode após um curto intervalo e causa mais dano perto do centro da explosão. Pode atingir você e seus aliados.
+
+Veja [Coletáveis e melhorias](./resources.mdx) para repor recursos.

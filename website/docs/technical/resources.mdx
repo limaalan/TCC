@@ -1,0 +1,42 @@
+---
+title: Coletáveis e melhorias
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Coletáveis e melhorias
+
+O servidor controla a disponibilidade e os efeitos dos coletáveis. Os clientes recebem as alterações e atualizam os modelos, sons e indicadores correspondentes.
+
+## Ciclo de um coletável
+
+```mermaid
+flowchart LR
+  A[Disponível] --> B[Contato de um jogador]
+  B --> C{Há efeito aplicável?}
+  C -->|Sim| D[Aplica recurso e comunica coleta]
+  C -->|Não| A
+  D --> E[Indisponível durante cooldown]
+  E -->|Timer termina| A
+```
+
+`Server/player/pickups/pickup.gd` trata o contato, consulta seus dados e aplica o efeito. O `network_id` identifica o item nas mensagens de indisponibilidade e reaparecimento. A sala comunica a mudança aos clientes.
+
+Vida e munição só consomem o item quando há ganho: vida cheia mantém o coletável disponível; munição usa a arma equipada e respeita a capacidade da reserva. A coleta de granada acrescenta a quantidade configurada.
+
+As quantidades e tempos vêm dos recursos em `Server/player/pickups/data/`. Os padrões são: vida +75 (limitada a 100), munição +30 (limitada à reserva máxima) e uma granada; cada item reaparece após 10 s. Uma cena pode selecionar dados próprios.
+
+## Melhorias temporárias
+
+As melhorias usam dados compartilhados de efeito e um controlador ligado ao jogador no servidor:
+
+| Efeito padrão | Alteração | Duração | Reaparecimento do item |
+| --- | --- | --- | --- |
+| Dano | Multiplicador de 1,5 | 10 s | 15 s |
+| Cadência | Multiplicador de 0,6 no intervalo de tiro | 10 s | 15 s |
+
+`PlayerPowerupController` guarda o efeito ativo e seu token. Quando o tempo termina, confere o token antes de remover o efeito, evitando que uma expiração anterior remova uma ativação mais recente. A sala comunica início e fim para atualizar os indicadores do cliente.
+
+O multiplicador de dano participa do cálculo no servidor. O multiplicador de intervalo é usado na cadência local da arma. Essa diferença acompanha a divisão de responsabilidades do [combate](./combat.mdx).
+
+<Source paths={['initial_project/Server/player/pickups/pickup.gd', 'initial_project/Server/player/pickups/data', 'initial_project/shared/powerups', 'initial_project/Server/player/powerups/player_powerup_controller.gd']} />

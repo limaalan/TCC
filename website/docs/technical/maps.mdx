@@ -1,0 +1,26 @@
+---
+title: Mapas no cliente e no servidor
+---
+
+# Mapas no cliente e no servidor
+
+import {Source} from '@site/src/components/Media';
+
+Cada mapa tem uma cena de apresentação no cliente e outra funcional no servidor. Highrise usa:
+
+| Projeto | Cena |
+| --- | --- |
+| Cliente | `res://maps/highrise/map_highrise.tscn` |
+| Servidor | `res://maps/highrise/server_map_highrise.tscn` |
+
+Os respectivos `MapRegistry` associam o mesmo identificador à cena de cada projeto.
+
+## Separação de responsabilidades
+
+A cena do cliente contém geometria visual, materiais, iluminação e representações locais. A cena do servidor mantém colisões, pontos de nascimento, coletáveis, plataformas e objetivos necessários às regras.
+
+Identificadores de entidades replicadas precisam ser estáveis e compatíveis entre as representações. O mapa atual tem quatro pontos iniciais de nascimento por equipe; aumentar a lotação exige considerar essa restrição.
+
+O [visualizador de Highrise](../manual/highrise.mdx) apresenta a organização espacial. Para sincronizar cenas ou registrar um novo mapa, veja [Extensão e manutenção](./contributing.mdx).
+
+<Source paths={["initial_project/Client/maps/map_registry.gd","initial_project/Server/maps/map_registry.gd","initial_project/generate_highrise_server_map.ps1","initial_project/Server/maps/highrise/server_map_highrise.tscn","initial_project/shared/network_entity.gd"]} />

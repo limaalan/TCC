@@ -1,0 +1,48 @@
+---
+title: Transporte e autoridade
+---
+
+# Transporte e autoridade
+
+import {Source} from '@site/src/components/Media';
+
+Cliente e servidor usam ENet sobre UDP pela API multijogador da Godot. Uma **RPC** (Remote Procedure Call) permite chamar uma função em outro participante pela rede. O modo de transferência é definido em cada RPC.
+
+Um **estado** representa uma situação, como posição e orientação; um **evento** representa uma ocorrência, como escolher uma arma; um **snapshot** reúne estados do mundo associados a um instante.
+
+## Modos de envio
+
+| Mensagem | Modo | Finalidade |
+| --- | --- | --- |
+| Estado do jogador | `unreliable_ordered` | Estados recentes substituem os antigos |
+| Snapshot do mundo | `unreliable_ordered` | Atualização recorrente da apresentação |
+| Solicitação de disparo | `unreliable` | Pedido de combate com timestamp |
+| Criação, inventário e resultado | `reliable` | Entrega de eventos necessários ao fluxo |
+
+Entrega confiável não significa conteúdo válido. O servidor ainda precisa verificar remetente, estado da sala e formato da mensagem. Chaves e estruturas dos payloads ficam em `shared/net/`.
+
+## Sincronização de relógios
+
+O cliente consulta o relógio do servidor e estima o instante local correspondente à resposta pelo ponto médio entre envio e recebimento locais. A diferença suavizada é armazenada em `clock_deviation_ms`.
+
+Para apresentar jogadores remotos ou enviar um disparo, o cliente converte o horário local para a referência do servidor subtraindo esse desvio. A estimativa não mede separadamente latências de ida e volta.
+
+## Autoridade {#quem-decide-o-quê}
+
+Autoridade define qual processo calcula ou confirma uma alteração.
+
+| Aspecto | Responsável |
+| --- | --- |
+| Entrada e deslocamento | Cliente local |
+| Posição no servidor | Estado informado pelo cliente |
+| Apresentação remota | Cliente que recebe snapshots |
+| Resultado dos disparos | Servidor, usando colisões históricas |
+| Munição | Servidor, com antecipação local |
+| Dano, vida e pontuação | Servidor |
+| Granadas | Física e explosão no servidor |
+| Cadência de tiros | Cliente local |
+| Coletáveis | Servidor |
+
+O servidor não reexecuta as entradas de movimentação nem implementa reconciliação completa. Validar o formato de um estado não confirma a legitimidade do deslocamento. Veja [Limitações](./limitations.mdx).
+
+<Source paths={["initial_project/Client/server/server.gd","initial_project/Client/server/lobby.gd","initial_project/Server/server/lobby.gd","initial_project/shared/net/net_keys.gd","initial_project/shared/net/net_payloads.gd"]} />

@@ -1,0 +1,34 @@
+---
+title: Snapshots e interpolação
+---
+
+# Snapshots e interpolação
+
+import {InterpolationDemo} from '@site/src/components/NetworkDemos';
+import {Source} from '@site/src/components/Media';
+
+Snapshots representam posições discretas. Mostrar apenas o último estado recebido faz o personagem remoto avançar em pequenos saltos. Interpolar entre dois estados produz movimento mais suave, ao custo de um atraso intencional na apresentação.
+
+<InterpolationDemo />
+
+A trilha intermediária mostra a posição do último snapshot recebido; a terceira calcula posições entre dois estados. O painel temporal inferior usa os mesmos parâmetros, mas é reproduzido separadamente em câmera lenta. Pause para inspecionar os timestamps ou reinicie para observar o preenchimento do buffer.
+
+## Cálculo
+
+Todos os tempos usam a referência do servidor:
+
+```text
+instante_alvo = agora_convertido − buffer_de_apresentação
+α = (instante_alvo − tempo_A) / (tempo_B − tempo_A)
+posição = posição_A + (posição_B − posição_A) × α
+```
+
+O buffer não é a latência da conexão: ele atrasa intencionalmente a apresentação para que um estado posterior ao instante alvo já tenha chegado.
+
+## Implementação
+
+O cliente mantém `world_state_buffer` e calcula o instante alvo com um buffer fixo de **100 ms**. Remove estados antigos, calcula o fator com `remap` e atualiza a geometria dos jogadores remotos.
+
+O simulador usa um cenário fixo de 100 ms de latência de ida, 200 ms de buffer e 10 Hz de snapshots, para facilitar a comparação visual. Não simula jitter nem perda de pacotes. Ele oculta a posição interpolada quando não há par válido. O jogo não limita explicitamente α entre 0 e 1 e pode extrapolar quando o instante alvo sai do intervalo disponível.
+
+<Source paths={["initial_project/Client/server/lobby.gd","initial_project/Client/player/remote/player_remote.gd","initial_project/Server/server/lobby.gd","initial_project/Client/server/server.gd"]} />

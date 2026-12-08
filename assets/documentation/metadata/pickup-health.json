@@ -1,0 +1,23 @@
+{
+  "id": "pickup-health",
+  "title": "Vida",
+  "faceOverride": "yellow",
+  "sources": [
+    "initial_project/Client/assets/meus_assets/health_pickup/import/health_pickup.glb",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 72172,
+  "glbSha256": "26d2843c6415698332d2dc5837ce4af00f49be75d624d543d70aeb4f91e82262",
+  "vertices": 1820,
+  "triangles": 996,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/health_pickup/import/health_pickup.glb": "583391e7fb7367117d34da6c389fa13c704cb0dc2913fcef5465614dab1072a9",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png": "271c8c9013b3fdb797e45c08429ce7eae9159a4a165d6c5bf4bb39d43b29779c"
+  }
+}

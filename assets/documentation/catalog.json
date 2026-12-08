@@ -1,0 +1,122 @@
+{
+  "sourceCommit": "c756bfb29f38e6207bd63ac3d44f6b967d2f57e7",
+  "models": [
+    {
+      "id": "character-blue",
+      "title": "Personagem azul",
+      "kind": "character",
+      "team": "blue",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/char/import/char.glb",
+        "initial_project/Client/assets/meus_assets/char/import/char_rings.glb",
+        "initial_project/Client/assets/materials/blue_team_material.tres",
+        "initial_project/Client/assets/materials/blue_ring_material.tres",
+        "initial_project/Client/assets/meus_assets/char/complete_char.tscn"
+      ]
+    },
+    {
+      "id": "character-red",
+      "title": "Personagem vermelho",
+      "kind": "character",
+      "team": "red",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/char/import/char.glb",
+        "initial_project/Client/assets/meus_assets/char/import/char_rings.glb",
+        "initial_project/Client/assets/materials/red_team_material.tres",
+        "initial_project/Client/assets/materials/red_ring_material.tres",
+        "initial_project/Client/assets/meus_assets/char/complete_char.tscn"
+      ]
+    },
+    {
+      "id": "pistol",
+      "title": "Pistola",
+      "rotateZ": 90,
+      "sources": [
+        "initial_project/Client/assets/meus_assets/weapons/pistol/import/pistol_dart1.glb"
+      ]
+    },
+    {
+      "id": "smg",
+      "title": "Submetralhadora",
+      "rotateZ": 180,
+      "sources": [
+        "initial_project/Client/assets/meus_assets/weapons/smg/import/smg.glb"
+      ]
+    },
+    {
+      "id": "shotgun",
+      "title": "Espingarda",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/weapons/shotgun/import/shotgun_variation.glb"
+      ]
+    },
+    {
+      "id": "grenade",
+      "title": "Granada",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/weapons/grenade/import/tomato.glb"
+      ]
+    },
+    {
+      "id": "pickup-health",
+      "title": "Vida",
+      "faceOverride": "yellow",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/health_pickup/import/health_pickup.glb",
+        "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png"
+      ]
+    },
+    {
+      "id": "pickup-ammo",
+      "title": "Munição",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/ammo_pickup/import/ammo_pickup.glb"
+      ]
+    },
+    {
+      "id": "pickup-damage",
+      "title": "Melhoria de dano",
+      "rotateX": 90,
+      "faceOverride": "yellow",
+      "materialOverrides": {
+        "inner": "assets/documentation/materials/pickup-damage-inner.tres"
+      },
+      "sources": [
+        "initial_project/Client/assets/meus_assets/damage_pickup/import/damage_pickup.glb",
+        "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png",
+        "assets/documentation/materials/pickup-damage-inner.tres"
+      ]
+    },
+    {
+      "id": "pickup-fire-rate",
+      "title": "Melhoria de cadência",
+      "rotateX": 90,
+      "faceOverride": "black-alpha",
+      "sources": [
+        "initial_project/Client/assets/meus_assets/fire_rate_pickup/import/fire_rate_pickup.glb",
+        "initial_project/Client/assets/meus_assets/shared/textures/happy_face_black_alpha.png"
+      ]
+    },
+    {
+      "id": "highrise-structure",
+      "title": "Estrutura de Highrise",
+      "kind": "map",
+      "sources": [
+        "initial_project/Client/maps/highrise/highRisePlayableArea.tscn",
+        "initial_project/Client/maps/highrise/source/base_floor.glb",
+        "initial_project/Client/maps/highrise/source/first_floor.glb",
+        "initial_project/Client/maps/highrise/source/second_floor.glb",
+        "initial_project/Client/assets/meus_assets/pilar/pilar.tscn",
+        "initial_project/Client/maps/highrise/source/Material.005.tres",
+        "initial_project/Client/maps/highrise/source/highRise.blend"
+      ],
+      "materialLibrary": "initial_project/Client/maps/highrise/source/highRise.blend",
+      "floorMaterials": {
+        "BaseFloor": "Material.002",
+        "FirstFloor": "Material.003",
+        "SecondFloor": "Material.004"
+      },
+      "pillarMaterial": "Material"
+    }
+  ]
+}

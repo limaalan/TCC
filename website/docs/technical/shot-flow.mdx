@@ -1,0 +1,24 @@
+---
+title: Processamento de disparos
+---
+
+# Processamento de disparos
+
+import {Source} from '@site/src/components/Media';
+import ShotFlow from '@site/src/components/ShotFlow';
+
+O feedback de um disparo é imediato no cliente, mas seu resultado depende do servidor.
+
+<ShotFlow />
+
+## Contrato do disparo
+
+A solicitação contém o timestamp convertido para o relógio do servidor e o estado do atirador. O servidor identifica o remetente, recupera sua arma equipada, valida o formato e confirma o consumo de munição. Sem saldo, interrompe a solicitação e comunica o inventário.
+
+## Colisões e resultado
+
+O servidor consulta representações históricas dos alvos, aguarda a atualização de física e executa os raycasts. A [compensação de latência](./lag-compensation.mdx) explica a escolha do instante histórico; [Combate e inventário](./combat.mdx) detalha dispersão, dano e recursos.
+
+As atualizações de munição, vida e efeitos chegam aos clientes por mensagens específicas. A cadência permanece local, conforme a [tabela de autoridade](./network.mdx#quem-decide-o-quê).
+
+<Source paths={["initial_project/Client/player/local/player_local.gd","initial_project/Client/server/lobby.gd","initial_project/Client/player/weapons","initial_project/Server/server/lobby.gd","initial_project/shared/weapons/weapon_ammo_inventory.gd"]} />

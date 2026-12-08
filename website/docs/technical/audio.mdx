@@ -1,0 +1,32 @@
+---
+title: Produção e integração de áudio
+---
+
+import {AudioPreview, Source} from '@site/src/components/Media';
+
+# Produção e integração de áudio
+
+Disparo, aterrissagem e coleta produzem respostas sonoras que ajudam a reconhecer ações durante a partida. O cliente reúne esses recursos em uma biblioteca e usa um gerenciador para reproduzi-los.
+
+## Origem dos efeitos
+
+Os avisos do projeto registram que os áudios foram gerados pelo autor com **Stable Audio Open 1.0 executado localmente**. A geração local permite experimentar efeitos antes de selecionar os arquivos para integração. O repositório preserva os arquivos usados no jogo; os termos e a procedência estão em [Créditos e recursos](./credits.mdx).
+
+## Integração dos recursos de áudio
+
+1. O arquivo de áudio é importado como recurso no cliente.
+2. `AudioLibrary` associa recursos às categorias de música, interface, armas, jogador, coletáveis e granadas.
+3. O código do evento solicita o som pelo gerenciador de áudio.
+4. A reprodução usa o caminho comum ou posicional conforme a chamada.
+5. Os volumes geral, de música e de efeitos seguem as preferências salvas do cliente.
+
+Por exemplo, a apresentação do disparo escolhe o efeito da arma; o ritmo da SMG vem da repetição de disparos no jogo. A amostra de som isolada não define sua cadência ou seu dano.
+
+## Amostras de efeitos
+
+<AudioPreview src="/audio/pistol_sound.ogg" title="Pistola" description="Efeito usado na apresentação do disparo da pistola." />
+<AudioPreview src="/audio/smg_sound.wav" title="Submetralhadora" description="Amostra da SMG; a repetição acompanha os disparos." />
+<AudioPreview src="/audio/shotgun_sound.wav" title="Escopeta" description="Efeito associado ao disparo da escopeta." />
+<AudioPreview src="/audio/jump_land.ogg" title="Aterrissagem" description="Resposta ao voltar ao chão após um salto." />
+
+<Source paths={['initial_project/Client/game/audio', 'initial_project/Client/assets/audio/sfx', 'initial_project/Client/game/settings_manager.gd', 'THIRD_PARTY_NOTICES.md']} />

@@ -1,0 +1,40 @@
+{
+  "id": "highrise-structure",
+  "title": "Estrutura de Highrise",
+  "kind": "map",
+  "sources": [
+    "initial_project/Client/maps/highrise/highRisePlayableArea.tscn",
+    "initial_project/Client/maps/highrise/source/base_floor.glb",
+    "initial_project/Client/maps/highrise/source/first_floor.glb",
+    "initial_project/Client/maps/highrise/source/second_floor.glb",
+    "initial_project/Client/assets/meus_assets/pilar/pilar.tscn",
+    "initial_project/Client/maps/highrise/source/Material.005.tres",
+    "initial_project/Client/maps/highrise/source/highRise.blend"
+  ],
+  "materialLibrary": "initial_project/Client/maps/highrise/source/highRise.blend",
+  "floorMaterials": {
+    "BaseFloor": "Material.002",
+    "FirstFloor": "Material.003",
+    "SecondFloor": "Material.004"
+  },
+  "pillarMaterial": "Material",
+  "blender": "5.0.1",
+  "glbBytes": 74072,
+  "glbSha256": "429fef50b74ff70d5c5a53bb1d601dc422de9d0c69c697e3b354b896fe3e1342",
+  "vertices": 594,
+  "triangles": 704,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/maps/highrise/highRisePlayableArea.tscn": "48efa064a1cf499008f88439e854ee32b102b28f6a023eddae2ec740749c6039",
+    "initial_project/Client/maps/highrise/source/base_floor.glb": "f88de48d06ffc01d610c60a13355b76dd53635605e3d98b91cb67ba7437c5659",
+    "initial_project/Client/maps/highrise/source/first_floor.glb": "fc9865a1e3666066197fdbe22b1827be68fd2eb7efd216cf96828aa48be367c8",
+    "initial_project/Client/maps/highrise/source/second_floor.glb": "7ba7091bd7271fa9c7356d96c49bf51a8113ccd8e2f5dd9c33fbe1ce17292e0d",
+    "initial_project/Client/assets/meus_assets/pilar/pilar.tscn": "a98b67e087eccd87a3f16ed1dfaf736721aa37c092bf16144d150dd7f8f08bf0",
+    "initial_project/Client/maps/highrise/source/Material.005.tres": "12630d464dd942d7032b5d9fa9c87ebed0e0366f71bec33794cfd39c753ddf94",
+    "initial_project/Client/maps/highrise/source/highRise.blend": "eefc766d4d6b2f1378bcd573680298d2845604b8147a85d6122a0749451054f9"
+  }
+}

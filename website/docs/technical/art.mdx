@@ -1,0 +1,29 @@
+---
+title: Direção artística e modelagem
+---
+
+# Direção artística e modelagem
+
+import {GameImage, Source} from '@site/src/components/Media';
+import {ModelExplorer} from '@site/src/components/ModelExplorer';
+
+A direção visual combina geometria low-poly, cores vivas e elementos lúdicos. Lovely Planet é uma das referências do projeto. A silhueta flutuante, sem pernas, distingue os personagens e acompanha a movimentação por plataformas.
+
+<GameImage src="/img/concept-map.png" alt="Estudo de ilhas, torres e plataformas" caption="Estudo conceitual anterior a Highrise." />
+
+## Personagens
+
+O modelo separa corpo, braços, cabeça e anéis. As variações de cor identificam os times mantendo a mesma silhueta.
+
+<ModelExplorer group="characters" />
+
+## Armas e coletáveis
+
+As armas têm formas distintas para facilitar seu reconhecimento. Caixas, estrelas, raios e a granada em forma de tomate comunicam a identidade dos recursos por silhueta e cor.
+
+<ModelExplorer group="weapons" />
+<ModelExplorer group="pickups" />
+
+As fontes de autoria ficam em `assets/` e os recursos utilizados pela Godot em `initial_project/Client/assets/`. O [inventário de materiais](https://github.com/limaalan/TCC/blob/doc-site/assets/documentation/README.md) registra a procedência e preparação dos modelos de consulta.
+
+<Source paths={["initial_project/Client/assets/meus_assets/char/complete_char.tscn","initial_project/Client/assets/materials/blue_team_material.tres","initial_project/Client/assets/materials/red_team_material.tres","initial_project/Client/player/weapons/weapon_presentation_data.gd"]} />

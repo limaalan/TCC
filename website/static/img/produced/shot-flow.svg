@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1255" viewBox="0 0 1500 1255" role="img"><title>Do clique ao acerto</title><rect width="100%" height="100%" fill="#f7f8fb"/>
+<text x="70" y="93" font-family="Segoe UI, sans-serif" font-size="48" font-weight="700" fill="#253249">Do clique ao acerto</text>
+<text x="70" y="142" font-family="Segoe UI, sans-serif" font-size="27" font-weight="400" fill="#253249">A apresentação local responde antes da confirmação do resultado.</text>
+<rect x="70" y="210" width="1360" height="155" rx="16" fill="#e5efff"/>
+<text x="100" y="251" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">01 · Cliente</text>
+<text x="420" y="257" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Dar resposta imediata</text>
+<text x="420" y="300" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Verifica o intervalo local e antecipa o gasto de munição.</text>
+<text x="420" y="338" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Reproduz o disparo e envia dados com timestamp ajustado.</text>
+<path d="M200 368v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="395" width="1360" height="155" rx="16" fill="#fce9e5"/>
+<text x="100" y="436" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">02 · Servidor</text>
+<text x="420" y="442" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Validar o pedido e consumir munição</text>
+<text x="420" y="485" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Identifica o remetente e verifica dados e saldo.</text>
+<text x="420" y="523" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">O intervalo entre tiros não é validado aqui de forma equivalente.</text>
+<path d="M200 553v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="580" width="1360" height="155" rx="16" fill="#fce9e5"/>
+<text x="100" y="621" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">03 · Servidor</text>
+<text x="420" y="627" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Consultar o histórico</text>
+<text x="420" y="670" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Referência buscada: timestamp do tiro menos 100 ms.</text>
+<text x="420" y="708" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Reposiciona hitboxes auxiliares; não retrocede toda a física.</text>
+<path d="M200 738v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="765" width="1360" height="155" rx="16" fill="#fce9e5"/>
+<text x="100" y="806" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">04 · Servidor</text>
+<text x="420" y="812" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Testar colisões e calcular dano</text>
+<text x="420" y="855" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Raycasts usam arma, dispersão e região atingida.</text>
+<text x="420" y="893" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Aplica dano e, quando necessário, morte e pontuação.</text>
+<path d="M200 923v22m-7 -7l7 7 7 -7" fill="none" stroke="#65748c" stroke-width="3"/>
+<rect x="70" y="950" width="1360" height="155" rx="16" fill="#e5efff"/>
+<text x="100" y="991" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#253249">05 · Cliente + servidor</text>
+<text x="420" y="997" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#253249">Apresentar as consequências</text>
+<text x="420" y="1040" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Servidor comunica munição, impactos e vida.</text>
+<text x="420" y="1078" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#253249">Cada cliente atualiza a interface e os efeitos correspondentes.</text>
+<text x="70" y="1199" font-family="Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#253249">Compensação temporal não significa autoridade completa: a movimentação recebida vem do cliente.</text>
+</svg>

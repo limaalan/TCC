@@ -1,0 +1,47 @@
+---
+title: Conceitos da Godot
+---
+
+# Conceitos da Godot
+
+import {Source} from '@site/src/components/Media';
+
+Se você já programa, mas não trabalha com desenvolvimento de jogos, estes conceitos ajudam a entender como o código se integra às cenas da Godot.
+
+## Nós, cenas e scripts
+
+Um **nó** é uma unidade da árvore da cena: pode representar um objeto 3D, câmera, corpo físico ou elemento de interface. Uma **cena** (`.tscn`) reúne nós e propriedades e pode ser instanciada em outras cenas. Um **script** (`.gd`) acrescenta comportamento a um nó.
+
+```mermaid
+flowchart TD
+  A["Cena do jogador"] --> B["Corpo físico"]
+  A --> C["Câmera e apresentação"]
+  A --> D["Scripts de comportamento"]
+```
+
+Por exemplo, a cena do jogador local combina corpo, câmera e scripts de entrada. O método `_physics_process(delta)` é chamado nos ciclos de física; `_process(delta)` acompanha os quadros renderizados. O parâmetro `delta` representa o tempo transcorrido, em segundos.
+
+## Recursos e caminhos
+
+Um **recurso** (`.tres`) armazena dados reutilizáveis, como uma definição de arma. Cenas podem referenciar o mesmo recurso sem duplicar sua configuração.
+
+- `res://` aponta para a raiz do projeto Godot aberto. Cliente e servidor têm raízes próprias.
+- `user://` aponta para o diretório de dados persistidos do aplicativo. As preferências do cliente ficam nele.
+- Um **autoload** é carregado automaticamente ao iniciar o projeto. Os dois projetos possuem um autoload chamado `Server`, com implementações distintas.
+
+## Sinais e grupos
+
+**Sinais** notificam outros objetos de um evento sem exigir que o emissor conheça todos os consumidores. **Grupos** associam nós a um nome, permitindo localizar instâncias ou invocar métodos sem depender do caminho exato na árvore.
+
+```gdscript
+# Exemplo genérico de chamada a um grupo.
+get_tree().call_group("jogadores", "atualizar_interface")
+```
+
+O exemplo demonstra o mecanismo, não nomes reais do jogo. No cliente, `ClientNames` centraliza nomes de grupos e métodos usados na integração entre jogo e interface.
+
+## Cliente e servidor
+
+Cada jogador executa seu próprio cliente. O servidor dedicado executa separadamente, administra salas e calcula as regras de combate. A comunicação entre processos usa RPCs, descritas em [Transporte e autoridade](./network.mdx).
+
+<Source paths={["initial_project/Client/game/client_names.gd","initial_project/Client/project.godot","initial_project/Server/project.godot","initial_project/Client/player/local/player_local.gd"]} />

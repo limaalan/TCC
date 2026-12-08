@@ -1,0 +1,28 @@
+---
+title: Visão geral do projeto
+---
+
+# Visão geral do projeto
+
+Jump’n’Shoot usa dois projetos Godot 4.5.1 independentes: cliente gráfico e servidor dedicado. O código compartilhado mantém contratos de rede e configurações comuns.
+
+## Entender o projeto
+
+| Assunto | Conteúdo |
+| --- | --- |
+| [Arquitetura](./architecture.mdx) | Organização do código e responsabilidades |
+| [Conceitos da Godot](./foundations.mdx) | Nós, cenas, recursos e grupos |
+| [Comunicação em rede](./network.mdx) | RPCs, autoridade, replicação e sincronização |
+| [Sistemas de jogo](./player.mdx) | Jogadores, combate, recursos, modos e mapas |
+
+Os simuladores de [interpolação](./interpolation.mdx) e [compensação de latência](./lag-compensation.mdx) permitem experimentar essas técnicas no navegador.
+
+## Desenvolver ou hospedar
+
+- [Ambiente de desenvolvimento](./environment.mdx): executar os projetos na Godot.
+- [Extensão e manutenção](./contributing.mdx): modificar atributos, acrescentar armas, mapas e modos.
+- [Testes com bots](./testing.mdx): automatizar partidas.
+- [Executar um servidor](./server-run.mdx): hospedar com pacotes prontos.
+- [Build e exportação](./reference/build.md): gerar executáveis.
+
+A seção audiovisual descreve a integração de modelos, animações e áudio. Consulte [Limitações](./limitations.mdx) para conhecer as restrições atuais. O [relatório acadêmico](https://github.com/limaalan/TCC/tree/doc-site/docs/report) concentra fundamentação, metodologia e resultados.

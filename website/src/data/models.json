@@ -1,0 +1,79 @@
+[
+  {
+    "id": "character-blue",
+    "title": "Personagem azul",
+    "group": "characters",
+    "alt": "Renderização de personagem azul a partir do modelo do jogo",
+    "note": "Pose estática de repouso; corpo e anéis montados a partir dos recursos do personagem."
+  },
+  {
+    "id": "character-red",
+    "title": "Personagem vermelho",
+    "group": "characters",
+    "alt": "Renderização de personagem vermelho a partir do modelo do jogo",
+    "note": "Pose estática de repouso; corpo e anéis montados a partir dos recursos do personagem."
+  },
+  {
+    "id": "pistol",
+    "title": "Pistola",
+    "group": "weapons",
+    "alt": "Renderização de pistola a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "smg",
+    "title": "Submetralhadora",
+    "group": "weapons",
+    "alt": "Renderização de submetralhadora a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "shotgun",
+    "title": "Escopeta",
+    "group": "weapons",
+    "alt": "Renderização de escopeta a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "grenade",
+    "title": "Granada",
+    "group": "weapons",
+    "alt": "Renderização de granada a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "pickup-health",
+    "title": "Vida",
+    "group": "pickups",
+    "alt": "Renderização de vida a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "pickup-ammo",
+    "title": "Munição",
+    "group": "pickups",
+    "alt": "Renderização de munição a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "pickup-damage",
+    "title": "Melhoria de dano",
+    "group": "pickups",
+    "alt": "Renderização de melhoria de dano a partir do modelo do jogo",
+    "note": "Material laranja interno recuperado do histórico de autoria para a cópia documental; geometria e demais materiais atuais preservados."
+  },
+  {
+    "id": "pickup-fire-rate",
+    "title": "Melhoria de cadência",
+    "group": "pickups",
+    "alt": "Renderização de melhoria de cadência a partir do modelo do jogo",
+    "note": "Materiais e texturas incorporados no arquivo."
+  },
+  {
+    "id": "highrise-structure",
+    "title": "Estrutura de Highrise",
+    "group": "map",
+    "alt": "Renderização de estrutura de highrise a partir do modelo do jogo",
+    "note": "Recorte da estrutura estática, com materiais amarelo, azul e vermelho da autoria e pilares neutros. Não inclui cenário de fundo, objetivos, coletáveis ou colisões."
+  }
+]

@@ -1,0 +1,31 @@
+---
+title: Limitações e possibilidades de evolução
+---
+
+import {Source} from '@site/src/components/Media';
+
+# Limitações e possibilidades de evolução
+
+## Autoridade e comunicação
+
+| Aspecto | Fronteira atual | Possibilidade de evolução |
+| --- | --- | --- |
+| Movimentação | O servidor usa posições enviadas pelo cliente, sem reexecutar integralmente suas entradas | Validar deslocamento e estudar previsão/reconciliação |
+| Cadência | O RPC de tiro consome munição, mas não impõe o mesmo intervalo local | Aplicar a regra também no servidor |
+| Timestamp de disparo | A referência é fornecida pelo cliente, sem validação antitrapaça completa | Definir e validar uma janela temporal aceitável |
+| Interpolação | O fator não é explicitamente limitado entre zero e um | Tratar falta de par e extrapolação de forma explícita |
+| Histórico | Consulta discreta, limitada e sem interpolação histórica | Rever resolução, seleção e tratamento da ausência de amostras |
+
+Essas evoluções são propostas, não funcionalidades já implementadas. Mudanças de autoridade ou protocolo exigem revisar os contratos e os consumidores nos dois projetos.
+
+## Partidas e mapa
+
+Salas aceitam entrada apenas em IDLE; a versão atual não permite entrada em um confronto iniciado. A quantidade de participantes também depende dos pontos de nascimento e da preparação da sala. Rever entrada tardia exige tratar mapa, jogadores, inventário, objetivos e estado atual para quem chega.
+
+`MAX_CLIENTS` e `MAX_LOBBIES` são limites configurados. Não representam capacidade de desempenho comprovada. As predefinições normais e os ajustes experimentais do piloto têm finalidades diferentes.
+
+## Capacidade e validação
+
+Os limites configurados não equivalem à capacidade medida. Os ensaios locais do relatório não comprovam fluidez gráfica nem capacidade da VPS. Testes com processos isolados, rede controlada e repetições permitiriam ampliar a avaliação.
+
+<Source paths={['initial_project/Server/server/lobby.gd', 'initial_project/Client/server/lobby.gd', 'initial_project/Client/player/local_weapon_holder.gd', 'docs/report/capitulos/cap-desenvolvimento-resultados.tex', '.github/workflows/docs.yml']} />

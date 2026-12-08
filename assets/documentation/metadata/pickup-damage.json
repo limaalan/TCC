@@ -1,0 +1,29 @@
+{
+  "id": "pickup-damage",
+  "title": "Melhoria de dano",
+  "rotateX": 90,
+  "faceOverride": "yellow",
+  "materialOverrides": {
+    "inner": "assets/documentation/materials/pickup-damage-inner.tres"
+  },
+  "sources": [
+    "initial_project/Client/assets/meus_assets/damage_pickup/import/damage_pickup.glb",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png",
+    "assets/documentation/materials/pickup-damage-inner.tres"
+  ],
+  "blender": "5.0.1",
+  "glbBytes": 19124,
+  "glbSha256": "189ab7d9d46e12789e95b6e27ff762930475e2cde60b78965de7587a6e881f28",
+  "vertices": 448,
+  "triangles": 192,
+  "renderSize": [
+    1920,
+    1440
+  ],
+  "normalizedMaxDimension": 2,
+  "sourcesSha256": {
+    "initial_project/Client/assets/meus_assets/damage_pickup/import/damage_pickup.glb": "0ba6b4cdddd69ebd4d5a2fd472a09f71c1392585e05c5a85e8fdce097c24d626",
+    "initial_project/Client/assets/meus_assets/shared/textures/happy_face_yellow.png": "271c8c9013b3fdb797e45c08429ce7eae9159a4a165d6c5bf4bb39d43b29779c",
+    "assets/documentation/materials/pickup-damage-inner.tres": "c90a473b5a01c777cd38c9c39b6519147431e3b1ddb2ae1ee97b887c3fbdc084"
+  }
+}

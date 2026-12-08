@@ -1,0 +1,94 @@
+.main {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 2.5rem var(--ifm-spacing-horizontal) 4rem;
+}
+
+.introduction h1 {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.introduction > p {
+  max-width: 49rem;
+  margin-bottom: 1rem;
+  color: var(--site-muted);
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: .9rem;
+}
+
+.sections {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: 1rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--site-ink);
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.card h2 {
+  margin: 0;
+  font-family: var(--ifm-font-family-base);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.card p {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.cardLink {
+  margin-top: auto;
+  color: var(--ifm-color-primary);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.card:hover .cardLink {text-decoration: underline;}
+
+.playerIcon,
+.technicalIcon {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.playerIcon {color: var(--ifm-color-primary);}
+.technicalIcon {color: var(--site-red-text);}
+
+@media (min-width: 600px) {
+  .sections {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}

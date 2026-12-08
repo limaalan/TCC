@@ -1,0 +1,39 @@
+---
+title: Replicação de movimento
+---
+
+# Replicação de movimento
+
+import {Source} from '@site/src/components/Media';
+
+O cliente calcula o próprio deslocamento imediatamente e envia seu estado ao servidor. O servidor reúne os estados recebidos e os distribui aos demais clientes.
+
+```mermaid
+sequenceDiagram
+  participant A as Cliente A
+  participant S as Servidor
+  participant B as Cliente B
+  A->>A: Calcula movimento local
+  A->>S: Posição, orientação e animação
+  S->>S: Valida formato e atualiza representação
+  S->>B: Snapshot do mundo
+  B->>B: Interpola representação remota
+```
+
+## Estado local
+
+O jogador local processa entrada, gravidade, salto, corrida e colisões. A câmera acompanha esse movimento sem esperar a confirmação do servidor. O estado inclui posição, rotação do corpo, inclinação da cabeça e animação.
+
+## Distribuição
+
+O cliente envia seu estado em cada ciclo de física. O servidor identifica o remetente, valida o payload e atualiza a representação correspondente. A cada três ciclos de física, distribui o estado do mundo: cerca de **20 snapshots/s** com física a 60 Hz.
+
+A frequência de snapshots é independente da taxa de quadros renderizados. Estados enviados regularmente podem chegar com atraso ou irregularidade.
+
+## Apresentação remota
+
+O cliente receptor mantém um buffer de estados e apresenta os jogadores remotos em um instante ligeiramente anterior ao presente. Esse atraso permite calcular posições intermediárias, em vez de saltar para cada novo snapshot.
+
+A [simulação de interpolação](./interpolation.mdx) permite observar essa diferença.
+
+<Source paths={["initial_project/Client/player/local/player_local.gd","initial_project/Client/server/lobby.gd","initial_project/Client/player/remote/player_remote.gd","initial_project/Server/server/lobby.gd","initial_project/shared/net/net_payloads.gd"]} />

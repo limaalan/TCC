@@ -1,0 +1,57 @@
+---
+title: Arquitetura e repositório
+---
+
+# Arquitetura e repositório
+
+import {Source} from '@site/src/components/Media';
+
+O cliente recebe comandos e apresenta a partida; o servidor administra conexões, salas e regras. Os projetos compartilham definições de dados, mas executam de forma independente.
+
+```mermaid
+flowchart LR
+  A["Cliente: entrada e apresentação"] <-->|"ENet / UDP"| B["Servidor: salas e regras"]
+  C["shared: contratos e configurações"] --> A
+  C --> B
+  A --> D["Interface, áudio e jogadores remotos"]
+  B --> E["Combate, recursos e pontuação"]
+```
+
+## Organização do repositório
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `initial_project/Client/` | Entrada, movimento local, menus, áudio e apresentação |
+| `initial_project/Server/` | Conexões, salas, regras, colisões e combate |
+| `initial_project/shared/` | Payloads, enums, configurações e catálogo de armas |
+| `docs/` | Guias e relatório acadêmico |
+| `scripts/`, `docker/`, `compose*.yaml` | Build, testes e distribuição |
+| `.github/workflows/` | CI e publicação |
+| `website/` | Portal de documentação |
+
+## Módulos principais
+
+Os caminhos são relativos a `initial_project/`.
+
+| Sistema | Ponto de entrada |
+| --- | --- |
+| Conexões e salas | `server/server.gd` em cada projeto |
+| Partida e replicação | `server/lobby.gd` em cada projeto |
+| Jogador local | `Client/player/local/player_local.gd` |
+| Regras | `Server/game_modes/` |
+| Armas e inventário | `shared/weapons/` |
+| Coletáveis e melhorias | `Server/player/pickups/`, `shared/powerups/` |
+| Mapas | `maps/` em cada projeto |
+| Interface | `Client/ui/` |
+| Áudio | `Client/game/audio/` |
+| Contratos | `shared/net/` |
+
+Os dois projetos iniciam em `game/main_game.tscn`. No cliente, o gerenciador de cenas abre o menu; no servidor, o autoload inicializa a rede. Ambos possuem classes de lobby e autoloads com nomes iguais, mas implementações próprias.
+
+## Código compartilhado
+
+`Client/shared` e `Server/shared` apontam para a origem comum no desenvolvimento. O builder materializa os arquivos em cada exportação. Edite apenas `initial_project/shared/` para manter os contratos compatíveis.
+
+A [divisão de autoridade](./network.mdx#quem-decide-o-quê) detalha quem calcula ou confirma cada alteração.
+
+<Source paths={["initial_project/Client/project.godot","initial_project/Server/project.godot","initial_project/Client/game/local_game_scene_manager.gd","initial_project/Server/server/server.gd","initial_project/Server/server/lobby.gd","initial_project/shared","initial_project/Client/game/client_names.gd"]} />

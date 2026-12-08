@@ -1,0 +1,7 @@
+node_modules/
+build/
+.docusaurus/
+.cache/
+docs/technical/reference/
+src/data/weapons.json
+*.log
