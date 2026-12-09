@@ -7,7 +7,7 @@
 
 O jogo desenvolvido organiza confrontos entre duas equipes em uma arena tridimensional. O participante informa seu nome, escolhe um modo de jogo e aguarda a formação da partida. Após o carregamento do mapa e a escolha de arma, passa a controlar seu personagem, podendo buscar recursos, enfrentar o adversário e disputar o objetivo do modo. A partida termina conforme suas regras, e uma tela apresenta os resultados por equipe e por jogador.
 
-O personagem começa com 100 pontos de vida. Ao chegar a zero, ele é removido da partida. Se ela continuar, o jogador aguarda cinco segundos para escolher uma arma e voltar à arena com um novo inventário.
+O personagem começa com 100 pontos de vida. Ao chegar a zero, ele é removido da partida. Se ela continuar, o jogador aguarda cinco segundos para escolher uma arma e voltar à arena com o inventário reinicializado: munição inicial da arma escolhida, saldo zero para as demais armas e duas granadas.
 
 \subsection{Controles e movimentação}\label{sec:5.1.2}
 
@@ -60,7 +60,7 @@ O gerenciador de cenas abre o menu principal quando o cliente inicia. A formaç�
 \fonte{elaboração própria}
 \end{figure}
 
-A Figura~\ref{fig:menu-resultado} mostra as telas de entrada e resultado da partida.
+A Figura~\ref{fig:menu-resultado} apresenta o menu principal, no qual o jogador escolhe o modo e solicita uma partida, e a tela de resultado, exibida após seu encerramento.
 
 \begin{figure}[htbp]
 \centering
@@ -81,16 +81,6 @@ A Figura~\ref{fig:menu-resultado} mostra as telas de entrada e resultado da part
 O jogador pode participar de \textit{Team Deathmatch} (TDM) ou \textit{King of the Hill} (KOTH). Em TDM, a equipe pontua quando um adversário morre, inclusive por queda. Em KOTH, a equipe ganha um ponto por segundo enquanto ocupa sozinha a zona demarcada no mapa. A pontuação fica suspensa quando a zona está vazia ou quando há jogadores das duas equipes na área.
 
 Na configuração padrão adotada, as partidas utilizam uma meta de 20 pontos e duração máxima de 300 segundos. Ao atingir a meta ou terminar o tempo, o jogo apresenta a equipe vencedora e os dados individuais dos participantes.
-
-A Figura~\ref{fig:hud-koth} mostra a zona de captura. A marcação (5) identifica o indicador de controle, que na imagem mostra o domínio da equipe vermelha.
-
-\begin{figure}[htbp]
-\centering
-\caption{Zona de King of the Hill e indicação da equipe controladora}
-\label{fig:hud-koth}
-\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figuras/tcc2/hud-koth-anotada.png}
-\fonte{captura do jogo desenvolvido, com marcação explicativa de autoria própria}
-\end{figure}
 
 \subsection{Armas, granadas e recursos da arena}\label{sec:5.1.5}
 
@@ -131,6 +121,16 @@ Espingarda & 18 & 6 & 0,8 s & Não & 18 / 36 \\
 A interface exibida durante a partida (\textit{heads-up display}, ou HUD) informa vida, equipe, arma equipada, munição, granadas e efeitos temporários. Também apresenta o tempo, o placar e, em KOTH, o estado da zona de controle.
 
 A Figura~\ref{fig:hud-geral} mostra a barra de vida e o ícone da equipe (1), o placar e o tempo restante (2), a quantidade de granadas e a munição disponível (3) e a pontuação necessária para vencer a partida (4). As Figuras~\ref{fig:hud-koth} e~\ref{fig:hud-buffs} detalham a zona de KOTH e os efeitos temporários.
+
+A Figura~\ref{fig:hud-koth} mostra a zona de captura. A marcação (5) identifica o indicador de controle, que na imagem mostra o domínio da equipe vermelha.
+
+\begin{figure}[htbp]
+\centering
+\caption{Zona de King of the Hill e indicação da equipe controladora}
+\label{fig:hud-koth}
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figuras/tcc2/hud-koth-anotada.png}
+\fonte{captura do jogo desenvolvido, com marcação explicativa de autoria própria}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
@@ -246,7 +246,7 @@ position = lerp(old_data[NetKeys.POS],
 
 O Código~\ref{lst:interpolacao-remota} reúne trechos de \texttt{lobby.gd} e \texttt{player\_remote.gd}, ambos do cliente. Os horários dos estados selecionados determinam o peso aplicado às duas posições do jogador remoto.
 
-A Figura~\ref{fig:tcc2-3} compara os dois casos com o mesmo conjunto de snapshots disponíveis, posicionados na linha do tempo pelo timestamp do servidor, e não pelo instante de chegada ao cliente. Sem atraso de apresentação, o instante desejado de 10,000 segundos está além do último estado conhecido, sem um estado posterior para formar o par de interpolação. Com o buffer de 100 milissegundos, o instante de apresentação $R$ passa a ser 9,900 segundos, entre os estados S1 e S2, permitindo calcular uma posição intermediária. Os valores temporais do diagrama são ilustrativos.
+A Figura~\ref{fig:tcc2-3} apresenta quatro snapshots disponíveis, S0 a S3, identificados pelo instante em que foram registrados no servidor. Para interpolar uma posição, o cliente precisa de dois estados que envolvam o instante de apresentação: um anterior e outro posterior. No caso (a), o cliente tenta apresentar o instante atual (10 s), mas o último estado disponível foi registrado em 9,975 s. Falta, portanto, um estado posterior. No caso (b), o cliente apresenta o estado correspondente a 100 ms antes do instante atual (9,900 s). Esse instante está entre S1 e S2, permitindo calcular uma posição intermediária entre as duas posições conhecidas. Os valores temporais são ilustrativos.
 
 \begin{figure}[htbp]
 \centering
@@ -256,7 +256,7 @@ A Figura~\ref{fig:tcc2-3} compara os dois casos com o mesmo conjunto de snapshot
 \fonte{elaboração própria a partir da implementação}
 \end{figure}
 
-O atraso de 100 milissegundos é intencional e pertence à apresentação visual; ele não representa uma medição da latência da conexão. Essa estratégia troca uma pequena quantidade fixa de atraso por maior continuidade visual. Na implementação atual, o fator de interpolação não é limitado explicitamente ao intervalo entre zero e um. Caso não exista um estado posterior adequado, o cálculo não garante que o resultado permaneça estritamente entre os dois snapshots utilizados.
+O atraso de 100 milissegundos é aplicado à apresentação dos estados remotos, não aos comandos de movimento do jogador local. Ele é fixado pela implementação e não representa uma medição da latência da conexão. Essa estratégia troca uma pequena quantidade fixa de atraso por maior continuidade visual. Na implementação atual, o fator de interpolação não é limitado explicitamente ao intervalo entre zero e um. Caso não exista um estado posterior adequado, o cálculo não garante que o resultado permaneça estritamente entre os dois snapshots utilizados.
 
 \subsubsection{Compensação de latência dos disparos}\label{sec:5.2.4.2}
 
@@ -274,7 +274,7 @@ A Figura~\ref{fig:dessincronismo-cs} apresenta um exemplo visual em \textit{Coun
 
 Ao disparar, o cliente envia uma referência temporal ajustada pelo desvio estimado entre os relógios. O servidor mantém um histórico recente dos estados e, ao receber a solicitação, subtrai os 100 milissegundos do buffer de apresentação para determinar o instante que se aproxima daquele exibido ao atirador. Em seguida, reposiciona as representações auxiliares dos jogadores com os dados históricos, aguarda um ciclo de física e executa o raycast nessa configuração.
 
-A Figura~\ref{fig:tcc2-4} ilustra o processo com todos os instantes expressos na referência temporal do servidor. O cliente dispara em 10,000 segundos enquanto apresenta aproximadamente o estado A, associado a 9,900 segundos. No exemplo, a solicitação leva 60 milissegundos para chegar ao servidor, que já está no estado C em 10,060 segundos. A consulta histórica utiliza o timestamp do disparo menos o buffer visual, isto é, $10{,}000 - 0{,}100 = 9{,}900$ segundos, e não o instante de recepção menos esse buffer. Os 60 milissegundos representam apenas o trânsito de ida em um exemplo ilustrativo, não uma medição nem o tempo de ida e volta da conexão. O estado histórico selecionado aproxima a situação apresentada ao atirador; a implementação não interpola os estados desse histórico.
+A Figura~\ref{fig:tcc2-4} ilustra o processo com todos os instantes expressos na referência temporal do servidor. O cliente dispara no instante 10 s (10,000 s no diagrama), enquanto apresenta aproximadamente o estado A, associado ao instante 9,900 s. No exemplo, a solicitação leva 60 milissegundos para chegar ao servidor, que já está no estado C em 10,060 s. A consulta histórica utiliza o timestamp do disparo menos o buffer visual, isto é, $10{,}000 - 0{,}100 = 9{,}900$ s, e não o instante de recepção menos esse buffer. Os 60 milissegundos representam apenas o trânsito de ida em um exemplo ilustrativo, não uma medição nem o tempo de ida e volta da conexão. O estado histórico selecionado aproxima a situação apresentada ao atirador; a implementação não interpola os estados desse histórico.
 
 \begin{figure}[htbp]
 \centering
@@ -361,7 +361,7 @@ O servidor consome a munição antes de calcular o acerto. Primeiro verifica o s
 
 As granadas utilizam uma simulação física no servidor. Após verificar a quantidade disponível, o servidor cria um corpo rígido, aplica o impulso de lançamento e inicia um temporizador. Os valores padrão são dois segundos de duração, impulso de 20, raio de dano de quatro unidades e dano máximo de 150. O personagem inicia com duas granadas e pode obter mais por coleta. A transformação da entidade é distribuída nos snapshots para sua apresentação nos clientes.
 
-Na explosão, o dano diminui com a distância entre a granada e uma referência próxima ao corpo do jogador. O servidor consulta os corpos presentes na área e aplica o dano resultante. Diferentemente dos tiros, esse cálculo não exclui integrantes da mesma equipe nem realiza um teste de oclusão por paredes, de modo que o dano radial segue critérios distintos dos raycasts das armas.
+Na explosão, o dano diminui com a distância entre a granada e uma referência próxima ao corpo do jogador. O servidor consulta os corpos presentes na área e calcula a distância até uma referência situada 0,8 unidade acima da origem de cada personagem. O dano decresce linearmente de 150, no centro, a zero, no limite de quatro unidades, sendo arredondado para o inteiro mais próximo. Por exemplo, a duas unidades do centro, o dano calculado é 75. Diferentemente dos tiros, esse cálculo não exclui integrantes da mesma equipe nem realiza um teste de oclusão por paredes, de modo que o dano radial segue critérios distintos dos raycasts das armas.
 
 \textbf{Munição e coletáveis.}
 
@@ -395,7 +395,7 @@ A Figura~\ref{fig:hud-buffs} apresenta um detalhe desses indicadores. A marcaç�
 
 A interface reúne as informações necessárias para acompanhar a participação na partida, distribuídas entre a HUD geral, o indicador de objetivo e os efeitos temporários ilustrados nas Figuras~\ref{fig:hud-geral}, \ref{fig:hud-koth} e~\ref{fig:hud-buffs}. Cada componente recebe alterações do estado local ou mensagens originadas no servidor, conforme a responsabilidade de cada dado.
 
-O menu principal e a tela de resultado compartilham os mesmos recursos de tema.
+O menu principal e a tela de resultado compartilham recursos de tema da Godot, que definem a aparência dos componentes de interface e mantêm a consistência visual entre as telas.
 
 O controle da pausa considera conflitos entre navegação e ações do personagem. Ao retornar ao jogo, ações como salto, disparo e granada que ainda estiverem pressionadas são bloqueadas até sua liberação. Esse tratamento busca evitar que o mesmo botão utilizado para sair de uma tela produza imediatamente uma ação de combate. A verificação de foco também participa do tratamento da entrada por controle.
 
@@ -486,7 +486,7 @@ Participantes & RTT (ms) & Perda estimada (\%) & Tempo parcial da sala (ms) \\
 \fonte{elaboração própria a partir dos CSVs do ensaio}
 \end{table}
 
-O RTT médio permaneceu próximo de 19 ms nas três rodadas. A estimativa de perda de pacotes confiáveis caiu de 8 para 16 participantes e subiu com 32, quando atingiu 0,324\%. O tempo médio do trecho medido no servidor aumentou 0,322 ms entre 8 e 16 participantes e 1,604 ms entre 16 e 32. O aumento por participante adicional foi maior no segundo intervalo. Com uma rodada por quantidade de participantes, essa comparação descreve o ensaio e deixa a relação entre carga e custo em aberto.
+O RTT médio permaneceu próximo de 19 ms nas três rodadas. Embora a comunicação tenha ocorrido por loopback, o indicador corresponde à estimativa de ida e volta do ENet durante a execução da aplicação, e não apenas ao tempo de propagação de um pacote na interface local. Os valores da tabela correspondem às médias registradas no CSV; o ensaio não isolou o custo do processamento dos processos nem da atualização da rede, portanto não permite atribuir esse atraso a uma causa específica. A estimativa de perda de pacotes confiáveis caiu de 8 para 16 participantes e subiu com 32, quando atingiu 0,324\%. O tempo médio do trecho medido no servidor aumentou 0,322 ms entre 8 e 16 participantes e 1,604 ms entre 16 e 32. O aumento por participante adicional foi maior no segundo intervalo. Com uma rodada por quantidade de participantes, essa comparação descreve o ensaio e deixa a relação entre carga e custo em aberto.
 
 A maior amostra de tempo parcial foi de 0,834 ms, 1,321 ms e 4,471 ms, respectivamente. A frequência média de atualização observada pelos clientes ficou próxima de 20 por segundo nas três rodadas. Na rodada com 32 participantes, houve um intervalo de cerca de um segundo com taxa de aproximadamente 12,8 por segundo.
 
