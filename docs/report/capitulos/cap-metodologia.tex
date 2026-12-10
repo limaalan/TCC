@@ -2,9 +2,9 @@
 
 \section{Processo de desenvolvimento}\label{sec:4.4}
 
-No TCC1, o Double Diamond serviu de referência para o planejamento do jogo. O modelo divide o processo em quatro etapas: descoberta, definição, desenvolvimento e entrega. \cite{DOUBLE-DIAMOND}
+Na etapa de elaboração da proposta deste trabalho (TCC1), o modelo Double Diamond, do Design Council, serviu de referência para o planejamento do jogo. Trata-se de um modelo de processo de design que alterna a exploração de possibilidades e a seleção de soluções. Divide-se em quatro etapas: descoberta do problema, definição do problema, desenvolvimento de alternativas e entrega da solução. \cite{DOUBLE-DIAMOND}
 
-No TCC2, o trabalho foi organizado por funcionalidade. Durante a implementação, o autor registrou em arquivos Markdown como cada sistema funcionava e quais decisões havia tomado. Esses registros serviram de base para o relatório técnico.
+No TCC2, o trabalho foi organizado por funcionalidade. Durante a implementação, o autor registrou em arquivos Markdown como cada sistema funcionava e quais decisões havia tomado. Esses registros serviram de base para a descrição da arquitetura e da implementação. O texto da proposta inicial está disponível no repositório do projeto, conforme indicado no apêndice de documentação técnica.
 
 \section{Ferramentas e tecnologias}\label{sec:4.1}
 
@@ -48,7 +48,7 @@ O teste automatizado iniciou duas instâncias do cliente exportado sem renderiza
 
 \section{Método do ensaio exploratório de carga}\label{sec:ensaio-carga-metodo}
 
-O ensaio comparou o comportamento de uma sala com diferentes quantidades de participantes. A escolha de observar a latência se apoia no trabalho de Claypool e Claypool, que relaciona o atraso na rede à precisão e ao tempo disponível para agir em jogos de combate. \cite{CLAYPOOL-LATENCIA-2010}
+O ensaio comparou o comportamento de uma sala de partida com diferentes quantidades de participantes. O jogo reúne duas equipes em uma arena tridimensional, na qual os participantes se movimentam, combatem e disputam objetivos; no modo avaliado, a pontuação depende da ocupação de uma zona de controle. A escolha de observar a latência se apoia no trabalho de Claypool e Claypool, que relaciona o atraso na rede à precisão e ao tempo disponível para agir em jogos de combate. \cite{CLAYPOOL-LATENCIA-2010}
 
 O servidor e os clientes rodaram no computador da Tabela~\ref{tab:computador-ensaio}. Os clientes se conectaram ao endereço local \texttt{127.0.0.1}, sem passar por uma rede externa. Os projetos rodaram na Godot 4.5.1 em modo \textit{headless}, sem renderização gráfica, com limite de 60 quadros por segundo em cada processo.
 

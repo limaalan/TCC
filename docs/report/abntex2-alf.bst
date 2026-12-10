@@ -762,8 +762,8 @@ FUNCTION {format.date}
 	{ "existe o campo month (mês) mas não o campo year (ano) em " cite$ * warning$ month}
       if$}
     { month empty$
-	{ year n.dashify}
-	{ month " " * year * }
+	{ year n.dashify extra.label *}
+	{ month " " * year * extra.label * }
       if$}
   if$
 }
