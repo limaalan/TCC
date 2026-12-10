@@ -144,7 +144,7 @@ Sons, recuo, efeitos de disparo e impacto e alterações visuais dos personagens
 
 \input{capitulos/cap-produtos-similares}
 
-\section{Relatório técnico}\label{sec:5.2}
+\section{Arquitetura e implementação}\label{sec:5.2}
 
 \subsection{Organização dos projetos e do código compartilhado}\label{sec:5.2.1}
 
@@ -246,7 +246,7 @@ position = lerp(old_data[NetKeys.POS],
 
 O Código~\ref{lst:interpolacao-remota} reúne trechos de \texttt{lobby.gd} e \texttt{player\_remote.gd}, ambos do cliente. Os horários dos estados selecionados determinam o peso aplicado às duas posições do jogador remoto.
 
-A Figura~\ref{fig:tcc2-3} apresenta quatro snapshots disponíveis, S0 a S3, identificados pelo instante em que foram registrados no servidor. Para interpolar uma posição, o cliente precisa de dois estados que envolvam o instante de apresentação: um anterior e outro posterior. No caso (a), o cliente tenta apresentar o instante atual (10 s), mas o último estado disponível foi registrado em 9,975 s. Falta, portanto, um estado posterior. No caso (b), o cliente apresenta o estado correspondente a 100 ms antes do instante atual (9,900 s). Esse instante está entre S1 e S2, permitindo calcular uma posição intermediária entre as duas posições conhecidas. Os valores temporais são ilustrativos.
+A Figura~\ref{fig:tcc2-3} apresenta quatro snapshots disponíveis, S0 a S3, identificados pelo instante em que foram registrados no servidor. Para interpolar uma posição, o cliente precisa de dois estados que envolvam o instante de apresentação: um anterior e outro posterior. No caso (a), o cliente tenta apresentar o instante atual ($t = 10\,\text{s}$), mas o último estado disponível foi registrado em $t = 9{,}975\,\text{s}$. Falta, portanto, um estado posterior. No caso (b), o cliente apresenta o estado correspondente a 100 ms antes do instante atual ($t = 9{,}9\,\text{s}$). Esse instante está entre S1 e S2, permitindo calcular uma posição intermediária entre as duas posições conhecidas. Os valores temporais são ilustrativos.
 
 \begin{figure}[htbp]
 \centering
@@ -274,7 +274,7 @@ A Figura~\ref{fig:dessincronismo-cs} apresenta um exemplo visual em \textit{Coun
 
 Ao disparar, o cliente envia uma referência temporal ajustada pelo desvio estimado entre os relógios. O servidor mantém um histórico recente dos estados e, ao receber a solicitação, subtrai os 100 milissegundos do buffer de apresentação para determinar o instante que se aproxima daquele exibido ao atirador. Em seguida, reposiciona as representações auxiliares dos jogadores com os dados históricos, aguarda um ciclo de física e executa o raycast nessa configuração.
 
-A Figura~\ref{fig:tcc2-4} ilustra o processo com todos os instantes expressos na referência temporal do servidor. O cliente dispara no instante 10 s (10,000 s no diagrama), enquanto apresenta aproximadamente o estado A, associado ao instante 9,900 s. No exemplo, a solicitação leva 60 milissegundos para chegar ao servidor, que já está no estado C em 10,060 s. A consulta histórica utiliza o timestamp do disparo menos o buffer visual, isto é, $10{,}000 - 0{,}100 = 9{,}900$ s, e não o instante de recepção menos esse buffer. Os 60 milissegundos representam apenas o trânsito de ida em um exemplo ilustrativo, não uma medição nem o tempo de ida e volta da conexão. O estado histórico selecionado aproxima a situação apresentada ao atirador; a implementação não interpola os estados desse histórico.
+A Figura~\ref{fig:tcc2-4} ilustra o processo com todos os instantes expressos na referência temporal do servidor. No exemplo, o cliente realiza um disparo no instante $t = 10\,\text{s}$. Como a apresentação dos jogadores remotos possui um atraso de 100 ms, o atirador visualiza aproximadamente o estado A, correspondente ao instante $t = 9{,}9\,\text{s}$. A solicitação chega ao servidor 60 ms depois, no instante $t = 10{,}06\,\text{s}$, quando ele já está no estado C. A consulta histórica utiliza o timestamp do disparo menos o buffer visual, isto é, $t = 10\,\text{s} - 100\,\text{ms} = 9{,}9\,\text{s}$, e não o instante de recepção menos esse buffer. Os 60 milissegundos representam apenas o trânsito de ida em um exemplo ilustrativo, não uma medição nem o tempo de ida e volta da conexão. O estado histórico selecionado aproxima a situação apresentada ao atirador; a implementação não interpola os estados desse histórico.
 
 \begin{figure}[htbp]
 \centering
